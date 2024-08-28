@@ -7,19 +7,21 @@ public class DiceRolls {
      * 表示玩家当前回合骰子的全部结果
      */
 
-    Dice[] rollResult;
-
     enum Dice {
         Red('R'), Blue('B'), Purple('P'), Green('G'), Yellow('Y'), White('W');
-        public final char colour;
-        Dice(char colour) {
-            this.colour = colour;
+        public final char color;
+        Dice(char color) {
+            this.color = color;
         }
     }
 
-    public void roll() {
+    private Dice[] rollResult;
+
+    public Dice[] roll() {
         // 产生一组投骰子结果
+        Dice[] result = new Dice[5];
         // 遍历，随机
+        return result;
     }
 
     public boolean use(Dice colour, int amount) {
@@ -35,11 +37,12 @@ public class DiceRolls {
         return false;
     }
 
-    public void reRoll(/* */) {
-
+    public Dice[] reRoll(Dice[] rollResult) {
+        Dice[] newResult = new Dice[5];
+        return newResult;
     }
 
-    public void changeColour(/* */) {
+    public void changeColour(char originalColor, Dice[] rollResult, char targetColor) {
 
     }
 }

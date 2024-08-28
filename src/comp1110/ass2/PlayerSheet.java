@@ -7,11 +7,11 @@ public class PlayerSheet {
     int[] abilityTracks;
     int[] scoringTrack;
 
-    public void addScore(){
+    public void addScore(int score){
 
     }
 
-    public void markAbilityTracks(){
+    public void markAbilityTracks(char color){
 
     }
 
@@ -24,6 +24,7 @@ public class PlayerSheet {
     }
 
     public void noX(){
+
 
     }
 
