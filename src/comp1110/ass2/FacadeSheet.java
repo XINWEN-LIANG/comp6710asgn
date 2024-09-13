@@ -15,7 +15,7 @@ public class FacadeSheet {
      */
     public boolean use(int x, int y){
         //用掉了第几行第几个
-        //用掉以后打叉
+        //用掉以后打叉z
         return false;
     }
 

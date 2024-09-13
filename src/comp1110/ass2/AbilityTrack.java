@@ -1,6 +1,7 @@
 package comp1110.ass2;
 
-public enum AbilityTrack {;
+public enum AbilityTrack {
+    ;
     private char color; // The color associated with this ability track
     private boolean[] track; // An array representing the track's progress
 
