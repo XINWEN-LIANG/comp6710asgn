@@ -212,7 +212,8 @@ public class GameGUI extends BorderPane {
 	int i = player_selector.getSelectionModel().getSelectedIndex();
 	// System.out.println("i = " + i);
 	if (candidate != null && (i == candidate_index))
-	    building_view.show(i, candidate, false);
+        //TODO 写一个方法返回这个boolean，一个变量装，上一行valid的地方用该变量
+	    building_view.show(i, candidate, false); //TODO valid永远是false
 	else
 	    building_view.show(i);
 	if (i >= 0) {
@@ -454,7 +455,7 @@ public class GameGUI extends BorderPane {
 
     /**
      * Toggle display status of the coat-of-arms on top of a column
-     * @param y The row index. Note that this must be one of 1 or 3.
+     * @param x The row index. Note that this must be one of 1 or 3.
      * @param highlightOn Whether the CoA should be highlighted (shown
      *        in gold colour) or not (shown in black).
      */

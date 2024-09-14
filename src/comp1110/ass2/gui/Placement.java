@@ -71,6 +71,7 @@ public class Placement {
     }
 
     void setBrick(int i) {
+        //TODO
 	if (i < windows.length) {
 	    setNoBrick();
 	    windows[i] = false;

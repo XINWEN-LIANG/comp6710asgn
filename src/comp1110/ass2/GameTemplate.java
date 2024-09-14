@@ -50,7 +50,7 @@ public class GameTemplate extends Application {
 		    gui.setAvailableActions(List.of("Reroll"));
 	    });
 
-	//TODO：需要关心的地方
+	//TODO：需要关心的地方，confirm没有效果
 	gui.setOnConfirm((s) -> {
 		// 获取placement的信息，检查是否能放置（可能已经实现了），再放
 		gui.setMessage("confirm: " + s);
