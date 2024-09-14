@@ -412,6 +412,7 @@ public class GameGUI extends BorderPane {
 	dice_view.selectors().clearSelection();
     }
 
+    //TODO: myself
     /**
      * Get the currently selected dice.
      * @return a list of indices of the currently selected dice.

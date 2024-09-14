@@ -176,6 +176,7 @@ public class BuildingView extends GridPane {
         }
 
         void markPlacement(boolean valid, boolean window) {
+            //TODO: ATTENTION
             border.setVisible(true);
             if (valid) border.setStroke(Color.BLACK);
             else border.setStroke(Color.GRAY);

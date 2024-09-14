@@ -63,6 +63,7 @@ public class Placement {
 
     void rotateClockwise() {
 	rotation = (rotation + 1) % 4;
+    //TODO: 只增加数量，没有变旋转后的结果：1.找到坐标，遍历选中的candidate的rotate后坐标
     }
 
     void setNoBrick() {

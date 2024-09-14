@@ -31,7 +31,7 @@ public class LibraryView extends ListView<Object> {
     public LibraryView() {
         super();
         setOrientation(Orientation.HORIZONTAL);
-        setCellFactory(list -> new TileCell());
+        setCellFactory(list -> new TileCell()); //list是一个装方法的容器，new引入了新方法
 
         // Add a listener to the selectedItemProperty to handle selection changes
         getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
@@ -57,8 +57,8 @@ public class LibraryView extends ListView<Object> {
         public TileView(LibraryItem tile) {
             super();
             Color tileColor = tile.getFXColor();
-            Coordinate ll = tile.getBBoxLL();
-            Coordinate tr = tile.getBBoxTR();
+            Coordinate ll = tile.getBBoxLL(); //low left
+            Coordinate tr = tile.getBBoxTR(); //top right
             int height = tr.getY() - ll.getY();
             for (var coordinate : tile.brickCoords) {
                 Rectangle sq = new Rectangle(SQUARE_WIDTH, SQUARE_WIDTH);
@@ -101,12 +101,16 @@ public class LibraryView extends ListView<Object> {
     }
 
     void setSelected(String tileName) {
+		// 指定投掷筛子后选择的块儿
         for (int i = 0; i < content.size(); i++) {
             if (((LibraryItem)content.get(i)).getName().equals(tileName)) {
                 selected = i;
                 return;
             }
         }
+		//TODO
+		//选不了的情况：1. 被用掉了 2.名字错了 3.和骰子颜色不对
+		//跳出弹框
         // Exception?
     }
 
@@ -143,6 +147,7 @@ public class LibraryView extends ListView<Object> {
 	}
 
 	void rotate() {
+		//顺时针转90度
 	    int tmp = y;
 	    y = -x;
 	    x = tmp;
