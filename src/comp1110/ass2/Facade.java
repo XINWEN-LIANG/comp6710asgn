@@ -122,6 +122,7 @@ public enum Facade {
      * @param times the number of 90-degree clockwise rotations to apply.
      */
     public void rotateTimes(int times) {
+        //TODO: D2C stage
         for (int i = 0; i < times % 4; i++) {
             rotate();
         }

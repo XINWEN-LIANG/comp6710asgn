@@ -84,7 +84,7 @@ public class Player {
      *
      * @return Returns true if the facade was successfully drawn, false otherwise.
      */
-    public boolean draw(Facade facade, int row, int col, int rotateTimes, PlayerSheet playerSheet) {
+    public boolean draw(Facade facade, int x, int y, int rotateTimes, PlayerSheet playerSheet) {
         // 回合阶段2 绘制facade
         // TODO: D2C-2
         //根据放置的方块旋转，先转再放，以最左下角的点坐标印上去
@@ -98,9 +98,9 @@ public class Player {
         int buildingWidth = building[0].length;
 
         // 边界检查
-        if (row < 0 || col < 0
-                || row + shapeHeight > buildingHeight
-                || col + shapeWidth > buildingWidth) {
+        if (x < 0 || y < 0
+                || x + shapeHeight > buildingHeight
+                || y + shapeWidth > buildingWidth) {
             return false;
         }
 
@@ -108,8 +108,8 @@ public class Player {
         for (int i = shapeHeight - 1; i >= 0; i--) {
             for (int j = 0; j < shapeWidth; j++) {
                 if (shape[i][j] == 1) { // 只检查形状中的非空格子
-                    int placeRow = row + i;
-                    int placeCol = col + j;
+                    int placeRow = x + i;
+                    int placeCol = y + j;
 
                     // 重叠检查
                     if (building[placeRow][placeCol] != ' ') {
@@ -131,13 +131,12 @@ public class Player {
         for (int i = 0; i < shapeHeight; i++) {
             for (int j = 0; j < shapeWidth; j++) {
                 if (shape[i][j] == 1) {
-                    int boardRow = row + i;
-                    int boardCol = col + j;
+                    int boardRow = x + i;
+                    int boardCol = y + j;
                     building[boardRow][boardCol] = 'X'; // No need to consider the char at this stage so use 'X'
                 }
             }
         }
-
         return true;
     }
 
