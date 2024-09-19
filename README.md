@@ -577,7 +577,7 @@ methods for at least two test cases, that test the functionality of some
 		tile = "Y3", x = 1, y = 1, rotation = 3 (not valid)
 
 You should write your test methods in a dedicated test class, called
-`D2CTest`.
+`comp1110.ass2.D2CTest`.
 
 Note: Your tests should **not** interact with the GUI (i.e., should
 not create the visual display for the test cases), but should

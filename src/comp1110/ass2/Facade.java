@@ -5,7 +5,27 @@ public enum Facade {
     R3("R3", new int[][]{{0, 1}, {1, 1}}),
     R4a("R4a", new int[][]{{1, 1}, {1, 1}}, 0, 0),
     R4b("R4a", new int[][]{{1, 1}, {1, 1}}, 0, 1),
-    R5("R5", new int[][]{{0, 1, 1}, {1, 1, 1}}, 0, 2);
+    R5("R5", new int[][]{{0, 1, 1}, {1, 1, 1}}, 0, 2),
+    B2("R2", new int[][]{{1}, {1}}),
+    B3("B3", new int[][]{{0, 1}, {1, 1}}),
+    B4L("B4L", new int[][]{{0, 1}, {0, 1}, {1, 1}}, 1, 0),
+    B4R("B4R", new int[][]{{1, 0}, {1, 0}, {1, 1}}, 1, 1),
+    B5("B5", new int[][]{{0, 1, 0}, {0, 1, 0}, {1, 1, 1}}, 1, 2),
+    P2("P2", new int[][]{{1}, {1}}),
+    P3("P3", new int[][]{{1}, {1}, {1}}),
+    P4a("P4a", new int[][]{{1}, {1}, {1}, {1}}, 2, 0),
+    P4b("P4b", new int[][]{{1}, {1}, {1}, {1}}, 2, 1),
+    P5("P5", new int[][]{{1, 1, 1, 1, 1}}, 2, 2),
+    G2("G2", new int[][]{{1}, {1}}),
+    G3("G3", new int[][]{{1}, {1}, {1}}),
+    G4L("G4L", new int[][]{{0, 1}, {1, 1}, {0, 1}}, 3, 0),
+    G4R("G4R", new int[][]{{1, 0}, {1, 1}, {1, 0}}, 3, 1),
+    G5("G5", new int[][]{{0, 1, 0}, {1, 1, 1}, {0, 1, 0}}, 3, 2),
+    Y2("Y2", new int[][]{{1}, {1}}),
+    Y3("Y3", new int[][]{{0, 1}, {1, 1}}),
+    Y4L("Y4L", new int[][]{{0, 1}, {1, 1}, {1, 0}}, 4, 0),
+    Y4R("Y4R", new int[][]{{1, 0}, {1, 1}, {0, 1}}, 4, 1),
+    Y5("Y5", new int[][]{{0, 0, 1}, {1, 1, 1}, {1, 0, 0}}, 4, 2);
     //Other facade
 
 
@@ -41,6 +61,14 @@ public enum Facade {
         this.y = y;
     }
 
+    public int getX() {
+        return this.x;
+    }
+
+    public int getY() {
+        return this.y;
+    }
+
     /**
      * Get the current shape of the facade.
      *
@@ -74,6 +102,7 @@ public enum Facade {
      * Rotates the facade clockwise by 90 degrees.
      */
     public void rotate() {
+        //TODO: D2C stage
         int rows = shape.length;
         int cols = shape[0].length;
         int[][] rotatedShape = new int[cols][rows];

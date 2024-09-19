@@ -1,18 +1,55 @@
 package comp1110.ass2;
 
 import java.util.List;
+import static comp1110.ass2.AbilityTrack.*;
 
 public class PlayerSheet {
     char[][] building;
-    AbilityTrack abilityTracks;
-    int[] scoringTrack;
+    AbilityTrack[] abilityTracks;
+    int score;
+
+    /**
+     * Constructor to create the player sheet.
+     */
+    public PlayerSheet() {
+        this.building = new char[9][5];
+        this.template();
+        this.abilityTracks = new AbilityTrack[]{
+                RED, BLUE, PURPLE, GREEN, YELLOW
+        };
+        this.score = 0;
+    }
+
+    /**
+     * Use a template to overwrite current building with B3 and G4L
+     */
+    private void template() {
+        for (int i = 0; i < building.length; i++) {
+            for (int j = 0; j < building[i].length; j++) {
+                building[i][j] = ' ';
+            }
+        }
+        //According to the D2C requirements to put B3
+        building[8][0] = 'X';
+        building[7][0] = 'O';
+        building[8][1] = 'O';
+        //According to the D2C requirements to put G4L
+        building[7][3] = 'O';
+        building[8][4] = 'X';
+        building[7][4] = 'O';
+        building[6][4] = 'O';
+    }
+
+    public char[][] getBuilding() {
+        return building;
+    }
 
     /**
      * Adds the specified score to the player's total score on the scoring track.
      *
      * @param score The score to add to the player's total.
      */
-    public void addScore(int score){
+    public void addScore(int score) {
     }
 
     /**
@@ -20,38 +57,29 @@ public class PlayerSheet {
      *
      * @param color The color of the ability track to be marked.
      */
-    public void markAbilityTracks(char color){
+    public void markAbilityTracks(char color) {
     }
 
     /**
-     * Marks a grid with an 'X' in a drawn facade
+     * Marks a grid with an 'X' in a drawn facade, other grid in facade are 'O'
      *
      * @param x The x-coordinate of the grid to mark.
      * @param y The y-coordinate of the grid to mark.
      */
-    public void markX(int x, int y){
-    }
-
-    /**
-     * Marks a grid with 'O's in a drawn facade
-     *
-     * @param x The x-coordinate of the grid to mark.
-     * @param y The y-coordinate of the grid to mark.
-     */
-    public void markO(int x, int y){
+    public void markX(int x, int y) {
     }
 
     /**
      * Ability: No X
      * Fill the entire shape with 'O's, i.e., without 'X'
      */
-    public void noX(){
+    public void noX() {
     }
 
     /**
      * Ability: One X
      * Marks a specific with an 'X' legally.
      */
-    public void oneX(){
+    public void oneX() {
     }
 }

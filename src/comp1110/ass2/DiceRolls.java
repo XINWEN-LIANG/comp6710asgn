@@ -1,6 +1,8 @@
 package comp1110.ass2;
 
+import comp1110.ass2.gui.Colour;
 import java.util.Random;
+import static comp1110.ass2.DiceRolls.Dice.*;
 
 public class DiceRolls {
     /**
@@ -18,15 +20,61 @@ public class DiceRolls {
     private Dice[] rollResult;
 
     /**
+     * Constructor to create the dice roll results fixed to three Red, one White, and one Blue dice.
+     */
+    public DiceRolls() {
+        // 在构造器中固定rollResult的值
+        this.rollResult = new Dice[5];
+        template();
+    }
+
+    /**
+     * Use a template to overwrite current roll result
+     */
+    private void template(){
+        rollResult = new Dice[]{Red, Red, Red, White, Blue};
+    }
+
+    /**
+     * Check if there are enough dice to select the selected facade
+     * @param colour The color of the facade
+     * @param requiredAmount The number of that colored dice required
+     * @return
+     */
+    public boolean checkAmount(Colour colour, int requiredAmount) {
+        //TODO: D2C stage
+        int colorCount = 0; //The number of dices in the selected color
+        int whiteCount = 0; //The number of dices in white
+
+        for (Dice dice : rollResult) {
+            // Check if the dice is white
+            if (dice == Dice.White) {
+                whiteCount++;
+            }
+            // Check if current dice is the same with selected color
+            else if (dice.color == colour.name().charAt(0)) {
+                colorCount++;
+            }
+        }
+
+        //Check if total available dices are greater than required amount
+        if (colorCount + whiteCount >= requiredAmount) {
+            return true;
+        }
+        return false;
+    }
+
+    /**
      * Roll a set of dice and returns the result.
      *
      * @return An array of Dice representing the result of the roll.
      */
     public Dice[] roll() {
-        // 产生一组投骰子结果
-        Dice[] result = new Dice[5];
-        // 遍历，随机
-        return result;
+//        // 产生一组投骰子结果
+//        Dice[] result = new Dice[5];
+//        // 遍历，随机
+//        return result;
+        return rollResult;
     }
 
     /**
