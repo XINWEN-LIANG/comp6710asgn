@@ -10,7 +10,7 @@ public class Game {
      */
     public Game() {
         this.facadeSheet = new FacadeSheet(); //A shared FacadeSheet
-        this.player = new Player(1, new PlayerSheet()); // 创建一个玩家实例
+        this.player = new Player(1, new PlayerSheet());
         this.player = new Player(2, new PlayerSheet());
     }
 
