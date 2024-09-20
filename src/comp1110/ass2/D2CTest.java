@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class D2CTest {
     PlayerSheet playerSheet = new PlayerSheet();
     Player player = new Player(1, playerSheet);
+    Player player2 = new Player(2, playerSheet);
 
     @Test
     public void testValidFacade() {

@@ -89,15 +89,17 @@ public class Player {
         // TODO: D2C-2
         //根据放置的方块旋转，先转再放，以最左下角的点坐标印上去
 
+        // Rotate first and get rotated shape
         facade.rotateTimes(rotateTimes);
         int[][] shape = facade.getShape();
+        // Get the height and width of facade and building
         int shapeHeight = shape.length;
         int shapeWidth = shape[0].length;
         char[][] building = playerSheet.getBuilding();
         int buildingHeight = building.length;
         int buildingWidth = building[0].length;
 
-        // 边界检查
+        // Check if out of boarder
         if (x < 0 || y < 0
                 || x + shapeHeight > buildingHeight
                 || y + shapeWidth > buildingWidth) {
@@ -105,29 +107,32 @@ public class Player {
         }
 
         boolean support = false;
+        // Iterate all grid in the selected facade
         for (int i = shapeHeight - 1; i >= 0; i--) {
             for (int j = 0; j < shapeWidth; j++) {
-                if (shape[i][j] == 1) { // 只检查形状中的非空格子
+                if (shape[i][j] == 1) { // Only check if the grid has occupied
                     int placeRow = x + i;
                     int placeCol = y + j;
 
-                    // 重叠检查
+                    // Check of overlapping
                     if (building[placeRow][placeCol] != ' ') {
                         return false;
                     }
 
-                    // 支撑检查：下缘必须要有支撑
+                    // Check if the grid has support
                     if (placeRow == 0 || building[placeRow - 1][placeCol] != ' ') {
-                        support = true; // 至少有一个格子满足支撑条件
+                        support = true; // At least one has support
                     }
                 }
             }
         }
 
+        // If no grid has support, invalid draw
         if (!support) {
             return false;
         }
 
+        // Go through all check, draw the facade on the building
         for (int i = 0; i < shapeHeight; i++) {
             for (int j = 0; j < shapeWidth; j++) {
                 if (shape[i][j] == 1) {
