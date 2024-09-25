@@ -159,17 +159,28 @@ public class Player {
 
     /**
      * Ability: Bonus
-     * The player could use bonus to add a specific color dice
+     * The player can use this bonus to temporarily add a specific color dice without modifying the actual dice result.
+     * This ability can only be used twice per turn.
+     *
+     * @param color The color of the virtual dice to add.
+     * @param useTimes The number of times the bonus has been used in the current turn.
+     * @return True if the bonus was successfully activated, false if the maximum number of uses (2) has been reached.
      */
-    public void activateBonus() {
+    public void activateBonus(Colour color, int useTimes) {
     }
 
     /**
      * Ability: Use Again
      * Allows the player to reuse a facade shape that has already been marked on their facade block.
      * This can be drawn again in their building.
+     *
+     * @param facade The facade that the player wishes to use again.
+     * @param playerSheet The player's sheet where the facade will be drawn.
+     * @param x The x-coordinate on the player sheet where the facade will be placed.
+     * @param y The y-coordinate on the player sheet where the facade will be placed.
+     * @param rotateTimes The number of 90-degree rotations to apply before placing the facade.
      */
-    public void useAgain() {
+    public void useAgain(Facade facade, PlayerSheet playerSheet, int x, int y, int rotateTimes) {
         // 达到什么条件触发这个特殊能力
         // draw();
     }

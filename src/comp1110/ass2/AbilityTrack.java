@@ -41,11 +41,12 @@ public enum AbilityTrack {
     }
 
     /**
-     * Checks if the symbols (star or plus) have been unlocked on this ability track.
+     * Checks if a specific index in the track has been unlocked.
      *
-     * @return Returns true if any special symbols (like stars or plus signs) have been unlocked, false otherwise.
+     * @param index The index to check in the ability track.
+     * @return Returns true if the section at the given index is unlocked, false otherwise.
      */
-    public boolean isUnlocked() {
+    public boolean isUnlocked(int index) {
         return false;
     }
 

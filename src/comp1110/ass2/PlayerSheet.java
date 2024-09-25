@@ -47,9 +47,15 @@ public class PlayerSheet {
     /**
      * Adds the specified score to the player's total score on the scoring track.
      *
-     * @param score The score to add to the player's total.
+     * @param index The score to add to the player's total. //FIXME
      */
-    public void addScore(int score) {
+    public void addScore(char[][] building, int index) {
+        // 普通情况：某一行/列满了就加分
+        // 特殊情况1：只有o
+        int scoreToAdd = 0;
+        boolean isRow = building[index].length == 5;
+
+        this.score += scoreToAdd;
     }
 
     /**
@@ -74,6 +80,7 @@ public class PlayerSheet {
      * Fill the entire shape with 'O's, i.e., without 'X'
      */
     public void noX() {
+        // 将X抹掉以后，再调用一次addScore();
     }
 
     /**

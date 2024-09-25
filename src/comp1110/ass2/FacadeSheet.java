@@ -32,7 +32,7 @@ public class FacadeSheet {
      *
      * @param x The x-coordinate of the finiteFacade position.
      * @param y The y-coordinate of the finiteFacade position.
-     * @return True if the position has been used; false otherwise.
+     * @return True if the position is used
      */
     public boolean isUsed(int x, int y){
         //实际为了useAgain服务
