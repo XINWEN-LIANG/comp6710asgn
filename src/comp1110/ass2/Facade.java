@@ -78,26 +78,6 @@ public enum Facade {
         return shape;
     }
 
-//    /**
-//     * Flips the facade horizontally.
-//     */
-//    public void flip() {
-//        int rows = shape.length;
-//        int cols = shape[0].length;
-//        if (rows == 1 || cols == 1) {
-//            return;
-//        }
-//        int[][] flippedShape = new int[rows][cols];
-//
-//        for (int i = 0; i < rows; i++) {
-//            for (int j = 0; j < cols; j++) {
-//                flippedShape[i][cols - 1 - j] = shape[i][j];
-//            }
-//        }
-//
-//        this.shape = flippedShape;
-//    }
-
     /**
      * Rotates the facade clockwise by 90 degrees.
      */

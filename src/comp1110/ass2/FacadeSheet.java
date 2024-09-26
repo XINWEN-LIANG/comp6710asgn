@@ -24,7 +24,17 @@ public class FacadeSheet {
     public boolean use(int x, int y){
         //用掉了第几行第几个
         //用掉以后打叉
-        return true;
+
+        if (x < 0 || x >= 3 || y < 0 || y >= 5) { // Check the boarder
+            return false;
+        }
+
+        if (finiteFacade[x][y]) {
+            return false;
+        }
+
+        finiteFacade[x][y] = true; // Mark the position as used
+        return finiteFacade[x][y];
     }
 
     /**
@@ -36,6 +46,11 @@ public class FacadeSheet {
      */
     public boolean isUsed(int x, int y){
         //实际为了useAgain服务
-        return true;
+        if (x < 0 || x >= 3 || y < 0 || y >= 5) {
+            return false;
+        }
+
+        // Return the state of the specified position
+        return finiteFacade[x][y];
     }
 }

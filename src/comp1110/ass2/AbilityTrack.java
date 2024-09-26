@@ -1,22 +1,24 @@
 package comp1110.ass2;
 
+import comp1110.ass2.gui.Colour;
+
 import java.util.Map;
 
 public enum AbilityTrack {
 
-    RED('R', new boolean[9],
+    RED(Colour.RED, new boolean[9],
             Map.of(0, AbilityType.PLUS, 1, AbilityType.STAR, 2, AbilityType.PLUS, 3, AbilityType.STAR,
                     4, AbilityType.STAR, 5, AbilityType.STAR, 8, AbilityType.GET2POINTS)),
-    BLUE('B', new boolean[9],
+    BLUE(Colour.BLUE, new boolean[9],
             Map.of(0, AbilityType.PLUS, 1, AbilityType.STAR, 3, AbilityType.STAR, 4, AbilityType.PLUS,
                     5, AbilityType.STAR, 8, AbilityType.GET2POINTS)),
-    PURPLE('P', new boolean[9],
+    PURPLE(Colour.PURPLE, new boolean[9],
             Map.of(0, AbilityType.PLUS, 2, AbilityType.STAR, 3, AbilityType.PLUS, 4, AbilityType.STAR,
                     6, AbilityType.STAR, 8, AbilityType.GET2POINTS)),
-    GREEN('G', new boolean[9],
+    GREEN(Colour.GREEN, new boolean[9],
             Map.of(0, AbilityType.PLUS, 3, AbilityType.STAR, 4, AbilityType.PLUS, 6, AbilityType.STAR,
                     7, AbilityType.STAR, 8, AbilityType.GET2POINTS)),
-    YELLOW('Y', new boolean[9],
+    YELLOW(Colour.YELLOW, new boolean[9],
             Map.of(0, AbilityType.PLUS, 2, AbilityType.STAR, 3, AbilityType.PLUS, 5, AbilityType.STAR,
                     6, AbilityType.STAR, 8, AbilityType.GET2POINTS));
 
@@ -24,7 +26,7 @@ public enum AbilityTrack {
         STAR, PLUS, GET2POINTS
     }
 
-    private char color;
+    private Colour color;
     private boolean[] track;
     private Map<Integer, AbilityType> specialAbilities; //The index of array and its special ability
 
@@ -34,10 +36,21 @@ public enum AbilityTrack {
      * @param track The status of the ability track; each element means whether the section is activated
      * @param specialAbilities The integers associate with their corresponding ability types
      */
-    AbilityTrack(char color, boolean[] track, Map<Integer, AbilityType> specialAbilities) {
+    AbilityTrack(Colour color, boolean[] track, Map<Integer, AbilityType> specialAbilities) {
         this.color = color;
         this.track = track;
         this.specialAbilities = specialAbilities;
+    }
+
+    /**
+     * Sets the track status for this ability track.
+     *
+     * @param track The new track status to set.
+     */
+    public void setTrack(boolean[] track) {
+        if (track != null && track.length == this.track.length) {
+            System.arraycopy(track, 0, this.track, 0, track.length);
+        }
     }
 
     /**
@@ -46,8 +59,9 @@ public enum AbilityTrack {
      * @param index The index to check in the ability track.
      * @return Returns true if the section at the given index is unlocked, false otherwise.
      */
-    public boolean isUnlocked(int index) {
-        return false;
+    public boolean isUnlocked(Colour color, int index) {
+        AbilityTrack track = AbilityTrack.valueOf(color.name()); // Identify the selected color ability track
+        return track.track[index];
     }
 
     /**
