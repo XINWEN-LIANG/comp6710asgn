@@ -24,7 +24,6 @@ public class FacadeSheet {
     public boolean use(int x, int y){
         //用掉了第几行第几个
         //用掉以后打叉
-
         if (x < 0 || x >= 3 || y < 0 || y >= 5) { // Check the boarder
             return false;
         }

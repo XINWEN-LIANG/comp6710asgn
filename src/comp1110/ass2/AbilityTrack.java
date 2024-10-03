@@ -71,6 +71,11 @@ public enum AbilityTrack {
      * @return Returns true if the ability track is completely filled, false otherwise.
      */
     public boolean isFull() {
+        for (int i = 0; i < track.length; i++) {
+            if (track[i] == true){
+                return true;
+            }
+        }
         return false;
     }
 }

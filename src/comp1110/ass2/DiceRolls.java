@@ -17,23 +17,9 @@ public class DiceRolls {
         }
     }
 
+    private Player player;
     private Dice[] rollResult;
-
-    /**
-     * Constructor to create the dice roll results fixed to three Red, one White, and one Blue dice.
-     */
-    public DiceRolls() {
-        // 在构造器中固定rollResult的值
-        this.rollResult = new Dice[5];
-        template();
-    }
-
-    /**
-     * Use a template to overwrite current roll result
-     */
-    private void template(){
-        rollResult = new Dice[]{Red, Red, Red, White, Blue};
-    }
+    private static final Random random = new Random();
 
     /**
      * Check if there are enough dice to select the selected facade
@@ -74,6 +60,11 @@ public class DiceRolls {
 //        Dice[] result = new Dice[5];
 //        // 遍历，随机
 //        return result;
+        Dice[] result = new Dice[5];
+        for (int i = 0; i < result.length; i++) {
+            result[i] = Dice.values()[random.nextInt(6)];
+        }
+        rollResult = result;
         return rollResult;
     }
 
@@ -84,10 +75,14 @@ public class DiceRolls {
      * @param amount The number of dice of that color to use.
      * @return True if the dice were successfully used; false otherwise.
      */
-    public boolean use(Dice colour, int amount) {
+    public boolean use(Player player, Facade facade,Dice colour, int amount) {
         // 根据若干个某颜色骰子，用于选facades
         // 需要记录已消耗的颜色点数
         // return表示是否成功消耗
+        int availableDice = 0;
+        if(player.chooseFacade(facade)){
+            availableDice = facade.name.charAt(1) - '0';
+        }
         return false;
     }
 
