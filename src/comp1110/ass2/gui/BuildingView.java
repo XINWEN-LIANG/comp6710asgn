@@ -10,7 +10,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.StrokeLineJoin;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Displays a Building.
@@ -31,18 +33,18 @@ public class BuildingView extends GridPane {
 
     public BuildingView(int width, int height) {
         super();
-	this.width = width;
-	this.height = height;
+        this.width = width;
+        this.height = height;
         grid = new SquareView[width][height];
-	content = new Square[GameGUI.MAX_N_PLAYERS][width][height];
-	showColCoA = new boolean[GameGUI.MAX_N_PLAYERS][width];
-	showRowCoA = new boolean[GameGUI.MAX_N_PLAYERS][height];
+        content = new Square[GameGUI.MAX_N_PLAYERS][width][height];
+        showColCoA = new boolean[GameGUI.MAX_N_PLAYERS][width];
+        showRowCoA = new boolean[GameGUI.MAX_N_PLAYERS][height];
         for (int x = 0; x < width; x++)
             for (int y = 0; y < height; y++) {
                 grid[x][y] = new SquareView(SQUARE_SIZE);
                 add(grid[x][y], x, height - y);
-		for (int i = 0; i < GameGUI.MAX_N_PLAYERS; i++)
-		    content[i][x][y] = new Square();
+                for (int i = 0; i < GameGUI.MAX_N_PLAYERS; i++)
+                    content[i][x][y] = new Square();
             }
         topRow = new ImageView[width];
         for (int x = 0; x < width; x++) {
@@ -105,15 +107,15 @@ public class BuildingView extends GridPane {
     void show(int player) {
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-		if (player < 0)
-		    grid[x][y].setState(false, false, Color.WHITE);
-		else {
-		    Square square = content[player][x][y];
-		    grid[x][y].setState(square.isFilled(),
-					square.hasWindow(),
-					square.getFXColor());
-		}
-	    }
+                if (player < 0)
+                    grid[x][y].setState(false, false, Color.WHITE);
+                else {
+                    Square square = content[player][x][y];
+                    grid[x][y].setState(square.isFilled(),
+                            square.hasWindow(),
+                            square.getFXColor());
+                }
+            }
         }
 
         for (int x : List.of(1, 3)) {
@@ -128,13 +130,51 @@ public class BuildingView extends GridPane {
 
     void show(int player, Placement p, boolean valid) {
         show(player);
-	var mark = new LibraryView.LibraryItem(p);
+        var mark = new LibraryView.LibraryItem(p);
+        valid = true;
+
+        Map<Integer, Integer> map = new HashMap<>();
+        int min_Y = Integer.MAX_VALUE;
+        for (int i = 0; i < mark.getSize(); i++) {
+            int x = p.getX() + mark.getX(i);
+            int y = p.getY() + mark.getY(i);
+//            if (0 <= x && x < grid.length)
+//                if (0 <= y && y < grid[x].length)
+//                    grid[x][y].markPlacement(valid, p.getWindow(i));
+//        }
+            if (content[player][x][y].colour != Colour.WHITE) {
+                valid = false;
+            }
+            if (!map.containsKey(x)) {
+                map.put(x, y);
+            } else if (map.get(x) > y) {
+                map.put(x, y);
+            }
+        }
+
+        boolean suppoprt = false;
+        for (int cx : map.keySet()) {
+            int cy = map.get(cx);
+            if (cy == 0) {
+                suppoprt = true;
+                break;
+            } else if (cy - 1 >= 0 && content[player][cx][cy - 1].colour != Colour.WHITE) {
+                suppoprt = true;
+                break;
+            }
+        }
+
+        if (valid && !suppoprt) {
+            valid = false;
+        }
+
         for (int i = 0; i < mark.getSize(); i++) {
             int x = p.getX() + mark.getX(i);
             int y = p.getY() + mark.getY(i);
             if (0 <= x && x < grid.length)
-                if (0 <= y && y < grid[x].length)
+                if (0 <= y && y < grid[x].length) {
                     grid[x][y].markPlacement(valid, p.getWindow(i));
+                }
         }
     }
 
@@ -182,17 +222,17 @@ public class BuildingView extends GridPane {
     }
 
     void setSquare(int p, int x, int y, Colour colour, boolean window) {
-	if (colour != Colour.WHITE)
-	    content[p][x][y] = new Square(window, colour);
-	else
-	    content[p][x][y] = new Square();
+        if (colour != Colour.WHITE)
+            content[p][x][y] = new Square(window, colour);
+        else
+            content[p][x][y] = new Square();
     }
 
     void setRowCoA(int player, int y, boolean highlightOn) {
-	showRowCoA[player][y] = highlightOn;
+        showRowCoA[player][y] = highlightOn;
     }
 
     void setColumnCoA(int player, int x, boolean highlightOn) {
-	showColCoA[player][x] = highlightOn;
+        showColCoA[player][x] = highlightOn;
     }
 }

@@ -33,8 +33,11 @@ public class GameTemplate extends Application {
 	gui.setOnTilePlaced((p) -> {
 		String tileName = p.getTileName();
 		gui.setMessage("tile placed: " + p);
-//		Player currentPlayer = new Player()
-//		boolean canPlace = chooseT
+//		if (!currentPlayer.chooseTile(p)) {
+//			// 如果不符合规则，结束游戏
+//			gui.endGame(new int[4]);
+//			return;
+//		}
 
 		if (p.getTileName().equals("R5")) //写出规则，candidate不能选的情况
 		    gui.endGame(new int[4]);

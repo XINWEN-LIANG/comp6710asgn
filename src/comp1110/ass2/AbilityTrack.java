@@ -7,23 +7,23 @@ import java.util.Map;
 public enum AbilityTrack {
 
     RED(Colour.RED, new boolean[9],
-            Map.of(0, AbilityType.PLUS, 1, AbilityType.STAR, 2, AbilityType.PLUS, 3, AbilityType.STAR,
-                    4, AbilityType.STAR, 5, AbilityType.STAR, 8, AbilityType.GET2POINTS)),
+            Map.of(0, AbilityType.PLUS, 1, AbilityType.REROLL, 2, AbilityType.PLUS, 3, AbilityType.REROLL,
+                    4, AbilityType.REROLL, 5, AbilityType.REROLL, 8, AbilityType.GET2POINTS)),
     BLUE(Colour.BLUE, new boolean[9],
-            Map.of(0, AbilityType.PLUS, 1, AbilityType.STAR, 3, AbilityType.STAR, 4, AbilityType.PLUS,
-                    5, AbilityType.STAR, 8, AbilityType.GET2POINTS)),
+            Map.of(0, AbilityType.PLUS, 1, AbilityType.NO_X, 3, AbilityType.NO_X, 4, AbilityType.PLUS,
+                    5, AbilityType.NO_X, 8, AbilityType.GET2POINTS)),
     PURPLE(Colour.PURPLE, new boolean[9],
-            Map.of(0, AbilityType.PLUS, 2, AbilityType.STAR, 3, AbilityType.PLUS, 4, AbilityType.STAR,
-                    6, AbilityType.STAR, 8, AbilityType.GET2POINTS)),
+            Map.of(0, AbilityType.PLUS, 2, AbilityType.ONE_X, 3, AbilityType.PLUS, 4, AbilityType.ONE_X,
+                    6, AbilityType.ONE_X, 8, AbilityType.GET2POINTS)),
     GREEN(Colour.GREEN, new boolean[9],
-            Map.of(0, AbilityType.PLUS, 3, AbilityType.STAR, 4, AbilityType.PLUS, 6, AbilityType.STAR,
-                    7, AbilityType.STAR, 8, AbilityType.GET2POINTS)),
+            Map.of(0, AbilityType.PLUS, 3, AbilityType.COLORCHANGE, 4, AbilityType.PLUS, 6, AbilityType.COLORCHANGE,
+                    7, AbilityType.COLORCHANGE, 8, AbilityType.GET2POINTS)),
     YELLOW(Colour.YELLOW, new boolean[9],
-            Map.of(0, AbilityType.PLUS, 2, AbilityType.STAR, 3, AbilityType.PLUS, 5, AbilityType.STAR,
-                    6, AbilityType.STAR, 8, AbilityType.GET2POINTS));
+            Map.of(0, AbilityType.PLUS, 2, AbilityType.USEAGAIN, 3, AbilityType.PLUS, 5, AbilityType.USEAGAIN,
+                    6, AbilityType.USEAGAIN, 8, AbilityType.GET2POINTS));
 
     public enum AbilityType {
-        STAR, PLUS, GET2POINTS
+        PLUS, GET2POINTS, REROLL, NO_X, ONE_X, COLORCHANGE, USEAGAIN
     }
 
     private Colour color;
@@ -60,8 +60,8 @@ public enum AbilityTrack {
      * @return Returns true if the section at the given index is unlocked, false otherwise.
      */
     public boolean isUnlocked(Colour color, int index) {
-        AbilityTrack track = AbilityTrack.valueOf(color.name()); // Identify the selected color ability track
-        return track.track[index];
+        AbilityTrack selectedTrack = AbilityTrack.valueOf(color.name()); // Identify the selected color ability track
+        return selectedTrack.track[index];
     }
 
     /**

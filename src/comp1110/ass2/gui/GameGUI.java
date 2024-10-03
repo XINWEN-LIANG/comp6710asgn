@@ -37,7 +37,8 @@ public class GameGUI extends BorderPane {
     static final int MEDIUM_FONT_SIZE = 18;
     static final int SMALL_FONT_SIZE = 12;
 
-    private static final Border boxBorder = new Border(new BorderStroke(Color.GREY, BorderStrokeStyle.SOLID, new CornerRadii(5), BorderStroke.MEDIUM));
+    private static final Border boxBorder = new Border(new BorderStroke(Color.GREY, BorderStrokeStyle.SOLID,
+            new CornerRadii(5), BorderStroke.MEDIUM));
 
     // GUI components
     private Label current_player_view;
@@ -99,20 +100,19 @@ public class GameGUI extends BorderPane {
         controls.getChildren().add(gsPane);
         Button b_start = new Button("Start");
         b_start.setOnAction(e -> {
-		Toggle np_selected = np.getSelectedToggle();
-		boolean[] isAI = new boolean[4];
-		for (int i = 0; i < 4; i++)
-		    isAI[i] = ((CheckBox) (aiPane.getChildren().get(i + 1))).isSelected();
-		String gameString = initStateString.getText();
-		if (gameString.length() > 0) {
-		    doStart(0, gameString, isAI);
-		}
-		else if (np_selected != null) {
-		    int n = (Integer) np_selected.getUserData();
-		    // System.out.println("selected " + n + " players");
-		    doStart(n, null, isAI);
-		}
-	    });
+            Toggle np_selected = np.getSelectedToggle();
+            boolean[] isAI = new boolean[4];
+            for (int i = 0; i < 4; i++)
+                isAI[i] = ((CheckBox) (aiPane.getChildren().get(i + 1))).isSelected();
+            String gameString = initStateString.getText();
+            if (gameString.length() > 0) {
+                doStart(0, gameString, isAI);
+            } else if (np_selected != null) {
+                int n = (Integer) np_selected.getUserData();
+                // System.out.println("selected " + n + " players");
+                doStart(n, null, isAI);
+            }
+        });
         controls.getChildren().add(b_start);
         game_setup_controls = controls;
     }
@@ -127,11 +127,11 @@ public class GameGUI extends BorderPane {
         control_view.getChildren().add(current_player_controls);
         player_selector.getSelectionModel().select(0);
         player_selector.getSelectionModel().selectedIndexProperty().addListener(
-            (property, old_value, new_value) -> {
-		showState();
-	    });
-	if (onStartGame != null)
-	    onStartGame.accept(nPlayers, isAI);
+                (property, old_value, new_value) -> {
+                    showState();
+                });
+        if (onStartGame != null)
+            onStartGame.accept(nPlayers, isAI);
         showState();
     }
 
@@ -145,21 +145,21 @@ public class GameGUI extends BorderPane {
         // header.setAlignment(Pos.CENTER);
         controls.add(header, 0, 0, 2, 1);
         GridPane.setHalignment(header, HPos.CENTER);
-	for (int i = 0; (i < finalScores.length) && (i < 4); i++) {
-	    Text player_i = new Text("Player" + Integer.toString(i));
-	    controls.add(player_i, 0, 1 + i, 1, 1);
-	    GridPane.setHalignment(player_i, HPos.LEFT);
-	    Text score_i = new Text(Integer.toString(finalScores[i]));
-	    controls.add(score_i, 1, 1 + i, 1, 1);
-	    GridPane.setHalignment(score_i, HPos.RIGHT);
-	}
+        for (int i = 0; (i < finalScores.length) && (i < 4); i++) {
+            Text player_i = new Text("Player" + Integer.toString(i));
+            controls.add(player_i, 0, 1 + i, 1, 1);
+            GridPane.setHalignment(player_i, HPos.LEFT);
+            Text score_i = new Text(Integer.toString(finalScores[i]));
+            controls.add(score_i, 1, 1 + i, 1, 1);
+            GridPane.setHalignment(score_i, HPos.RIGHT);
+        }
         Button b_again = new Button("Play again");
         b_again.setOnAction(e -> {
-		control_view.getChildren().clear();
-		control_view.getChildren().add(game_setup_controls);
-		showState();
-	    });
-	int n = Math.min(finalScores.length, 4);
+            control_view.getChildren().clear();
+            control_view.getChildren().add(game_setup_controls);
+            showState();
+        });
+        int n = Math.min(finalScores.length, 4);
         controls.add(b_again, 0, n + 1, 2, 1);
         GridPane.setHalignment(b_again, HPos.CENTER);
         Button b_quit = new Button("Quit");
@@ -176,40 +176,39 @@ public class GameGUI extends BorderPane {
         controls.setPadding(new Insets(3, 3, 3, 3));
         // b_reroll = new Button("Reroll");
         // controls.add(b_reroll, 0, 0);
-	// b_reroll.setOnAction((e) -> {
-	// 	if (onReroll != null)
-	// 	    onReroll.accept(b_reroll.getText());
-	//     });
+        // b_reroll.setOnAction((e) -> {
+        // 	if (onReroll != null)
+        // 	    onReroll.accept(b_reroll.getText());
+        //     });
         b_confirm = new Button("Confirm (player #)");
         controls.add(b_confirm, 0, 1);
-	b_confirm.setOnAction((e) -> {
-		if (candidate != null) {
-		    Placement tmp = candidate;
-		    candidate = null;
-		    library_view.clearSelection();
-		    if (onTilePlaced != null)
-			onTilePlaced.accept(tmp);
-		    showState();
-		}
-		else if (onConfirm != null) {
-		    onConfirm.accept(b_confirm.getText());
-		}
-	    });
+        b_confirm.setOnAction((e) -> {
+            if (candidate != null) {
+                Placement tmp = candidate;
+                candidate = null;
+                library_view.clearSelection();
+                if (onTilePlaced != null)
+                    onTilePlaced.accept(tmp);
+                showState();
+            } else if (onConfirm != null) {
+                onConfirm.accept(b_confirm.getText());
+            }
+        });
         b_pass = new Button("Pass (player #)");
         controls.add(b_pass, 0, 2);
-	b_pass.setOnAction((e) -> {
-		if (onPass != null) {
-		    onPass.accept(b_pass.getText());
-		}
-	    });
+        b_pass.setOnAction((e) -> {
+            if (onPass != null) {
+                onPass.accept(b_pass.getText());
+            }
+        });
         b_colour_change = new MenuButton("Action...");
         // for (int i = 0; i < 5; i++) {
         //     Colour c = Colour.values()[i];
         //     MenuItem toC = new MenuItem("to " + c.toString());
-	//     toC.setOnAction((e) -> {
-	// 	    if (onColourChange != null)
-	// 		onColourChange.accept(toC.getText());
-	// 	});
+        //     toC.setOnAction((e) -> {
+        // 	    if (onColourChange != null)
+        // 		onColourChange.accept(toC.getText());
+        // 	});
         //     // coa_XX.setTextFill(c.getFXColor());
         //     b_colour_change.getItems().add(toC);
         // }
@@ -218,15 +217,15 @@ public class GameGUI extends BorderPane {
     }
 
     private void showState() {
-	int i = player_selector.getSelectionModel().getSelectedIndex();
-	// System.out.println("i = " + i);
-	if (candidate != null && (i == candidate_index))
-	    building_view.show(i, candidate, false);
-	else
-	    building_view.show(i);
-	if (i >= 0) {
-	    player_view.show(i);
-	}
+        int i = player_selector.getSelectionModel().getSelectedIndex();
+        // System.out.println("i = " + i);
+        if (candidate != null && (i == candidate_index))
+            building_view.show(i, candidate, false);
+        else
+            building_view.show(i);
+        if (i >= 0) {
+            player_view.show(i);
+        }
     }
 
     private void makeMainLayout() {
@@ -262,54 +261,71 @@ public class GameGUI extends BorderPane {
                 final int fx = x;
                 final int fy = y;
                 building_view.getSquare(x, y).setOnMouseClicked(e -> {
-			if (candidate != null) {
-			    if (e.getButton() == MouseButton.SECONDARY) {
-				// interaction_state.setBrick(fx, fy);
-			    }
-			    else {
-				candidate.setPosition(fx, fy);
-			    }
-			    showState();
-			}
-			building_view.requestFocus();
-		    });
+                    if (candidate != null) {
+                        if (e.getButton() == MouseButton.SECONDARY) {
+                            // interaction_state.setBrick(fx, fy);
+                        } else {
+                            candidate.setPosition(fx, fy);
+                        }
+                        showState();
+                    }
+                    building_view.requestFocus();
+                });
             }
 
         building_view.setOnKeyPressed(e -> {
-		if (candidate == null) {
-		    e.consume();
-		    return;
-		}
-		switch (e.getCode()) {
+            if (candidate == null) {
+                e.consume();
+                return;
+            }
+            switch (e.getCode()) {
                 case RIGHT -> {
-		    candidate.movePosition(1, 0);
-		    showState();
-		}
-                case LEFT -> {
-		    candidate.movePosition(-1, 0);
-		    showState();
-		}
-                case UP -> {
-		    candidate.movePosition(0, 1);
-		    showState();
-		}
-                case DOWN -> {
-		    candidate.movePosition(0, -1);
-		    showState();
-		}
-                case SPACE, R -> {
-		    candidate.rotateClockwise();
+                    candidate.movePosition(1, 0);
                     showState();
                 }
-                case DIGIT0, NUMPAD0 -> { candidate.setNoBrick(); showState(); }
-                case DIGIT1, NUMPAD1 -> { candidate.setBrick(0); showState(); }
-                case DIGIT2, NUMPAD2 -> { candidate.setBrick(1); showState(); }
-                case DIGIT3, NUMPAD3 -> { candidate.setBrick(2); showState(); }
-                case DIGIT4, NUMPAD4 -> { candidate.setBrick(3); showState(); }
-                case DIGIT5, NUMPAD5 -> { candidate.setBrick(4); showState(); }
-		}
-		e.consume();
-	    });
+                case LEFT -> {
+                    candidate.movePosition(-1, 0);
+                    showState();
+                }
+                case UP -> {
+                    candidate.movePosition(0, 1);
+                    showState();
+                }
+                case DOWN -> {
+                    candidate.movePosition(0, -1);
+                    showState();
+                }
+                case SPACE, R -> {
+                    candidate.rotateClockwise();
+                    showState();
+                }
+                case DIGIT0, NUMPAD0 -> {
+                    candidate.setNoBrick();
+                    showState();
+                }
+                case DIGIT1, NUMPAD1 -> {
+                    candidate.setBrick(0);
+                    showState();
+                }
+                case DIGIT2, NUMPAD2 -> {
+                    candidate.setBrick(1);
+                    showState();
+                }
+                case DIGIT3, NUMPAD3 -> {
+                    candidate.setBrick(2);
+                    showState();
+                }
+                case DIGIT4, NUMPAD4 -> {
+                    candidate.setBrick(3);
+                    showState();
+                }
+                case DIGIT5, NUMPAD5 -> {
+                    candidate.setBrick(4);
+                    showState();
+                }
+            }
+            e.consume();
+        });
 
         left.getChildren().add(player_pane);
         VBox.setVgrow(player_pane, Priority.ALWAYS);
@@ -325,19 +341,18 @@ public class GameGUI extends BorderPane {
         library_view.setPrefHeight(200);
         library_view.setBorder(boxBorder);
         library_view.setPadding(new Insets(2, 2, 2, 2));
-	library_view.setOnSelectionChanged((tile) -> {
-		if (tile != null) {
-		    candidate = new Placement(tile, library_view.getItemSize(tile), 0, 0, 0);
-		    if (tile.equals("S1O")) candidate.setNoBrick();
-		    candidate_index = player_selector.getSelectionModel().getSelectedIndex();
-		}
-		else {
-		    candidate = null;
-		}
-		if (onTileSelected != null)
-		    onTileSelected.accept(tile);
-		showState();
-	    });
+        library_view.setOnSelectionChanged((tile) -> {
+            if (tile != null) {
+                candidate = new Placement(tile, library_view.getItemSize(tile), 0, 0, 0);
+                if (tile.equals("S1O")) candidate.setNoBrick();
+                candidate_index = player_selector.getSelectionModel().getSelectedIndex();
+            } else {
+                candidate = null;
+            }
+            if (onTileSelected != null)
+                onTileSelected.accept(tile);
+            showState();
+        });
         right.getChildren().add(library_view);
         price_view = new FlowPane();
         price_view.setAlignment(Pos.CENTER_LEFT);
@@ -366,10 +381,10 @@ public class GameGUI extends BorderPane {
     public static final int WINDOW_WIDTH = 1200;
     public static final int WINDOW_HEIGHT = 700;
     public static final int MAX_N_PLAYERS = 4;
-    
+
     public GameGUI() {
-	super(); // BorderPane no-arg constructor
-	makeMainLayout();
+        super(); // BorderPane no-arg constructor
+        makeMainLayout();
         makeSetupControls();
         makePlayerControls();
         control_view.getChildren().add(game_setup_controls);
@@ -381,7 +396,7 @@ public class GameGUI extends BorderPane {
      * Set text in the message field at the top.
      */
     public void setMessage(String msg) {
-	current_player_view.setText(msg);
+        current_player_view.setText(msg);
     }
 
     /**
@@ -389,9 +404,9 @@ public class GameGUI extends BorderPane {
      * This will also clear any current selection.
      */
     public void setAvailableTiles(List<String> tiles) {
-	candidate = null;
-	library_view.clearSelection();
-	library_view.show(tiles);
+        candidate = null;
+        library_view.clearSelection();
+        library_view.show(tiles);
     }
 
     /**
@@ -401,8 +416,8 @@ public class GameGUI extends BorderPane {
      * from the building view.
      */
     public void clearTileSelection() {
-	candidate = null;
-	library_view.clearSelection();
+        candidate = null;
+        library_view.clearSelection();
     }
 
     /**
@@ -410,8 +425,8 @@ public class GameGUI extends BorderPane {
      * This will also clear any current dice selection.
      */
     public void setAvailableDice(List<String> colours) {
-	dice_view.selectors().clearSelection();
-	dice_view.show(colours);
+        dice_view.selectors().clearSelection();
+        dice_view.show(colours);
     }
 
     /**
@@ -419,60 +434,64 @@ public class GameGUI extends BorderPane {
      * in the dice view, but will unselect any currently selected dice.
      */
     public void clearDiceSelection() {
-	dice_view.selectors().clearSelection();
+        dice_view.selectors().clearSelection();
     }
 
     /**
      * Get the currently selected dice.
+     *
      * @return a list of indices of the currently selected dice.
      */
     public List<Integer> getSelectedDice() {
-	return dice_view.selectors().getSelection();
+        return dice_view.selectors().getSelection();
     }
 
     /**
      * Set the square at (x,y) in the specified player's building
      * facade to show the specified colour and window
-     *
+     * <p>
      * Use colour = "White" and window = false to make a square empty.
+     *
      * @param player The player whose building should be updated
-     *        (0 to number of players - 1).
-     * @param x The x position (column) of the square (0-4)
-     * @param y The y position (row) of the square (0-8)
+     *               (0 to number of players - 1).
+     * @param x      The x position (column) of the square (0-4)
+     * @param y      The y position (row) of the square (0-8)
      * @param colour The colour to show. Must be one of the strings
-     *        "Red", "Blue", "Purple", "Green", "Yellow", "Gray", or
-     *        "White". The colour can be abbreviated to the initial
-     *        letter only.
+     *               "Red", "Blue", "Purple", "Green", "Yellow", "Gray", or
+     *               "White". The colour can be abbreviated to the initial
+     *               letter only.
      * @param window true iff the square should show a window, false
-     *        if it should not.
+     *               if it should not.
      */
     public void setFacadeSquare(int player, int x, int y, String colour, boolean window) {
-	Colour c = Colour.getColour(colour);
-	building_view.setSquare(player, x, y, c, window);
+        Colour c = Colour.getColour(colour);
+        building_view.setSquare(player, x, y, c, window);
     }
 
     /**
      * Toggle display status of the coat-of-arms next to a row.
-     * @param player The player whose building should be updated
-     *        (0 to number of players - 1).
-     * @param y The row index. Note that this must be one of 1, 3 or 5.
+     *
+     * @param player      The player whose building should be updated
+     *                    (0 to number of players - 1).
+     * @param y           The row index. Note that this must be one of 1, 3 or 5.
      * @param highlightOn Whether the CoA should be highlighted (shown
-     *        in gold colour) or not (shown in black).
+     *                    in gold colour) or not (shown in black).
      */
     public void setRowCoA(int player, int y, boolean highlightOn) {
-	building_view.setRowCoA(player, y, highlightOn);
+        building_view.setRowCoA(player, y, highlightOn);
     }
 
     /**
      * Toggle display status of the coat-of-arms on top of a column
-     * @param player The player whose building should be updated
-     *        (0 to number of players - 1).
-     * @param y The row index. Note that this must be one of 1 or 3.
+     *
+     * @param player      The player whose building should be updated
+     *                    (0 to number of players - 1).
+     * @param x           The row index. Note that this must be one of 1 or 3.
      * @param highlightOn Whether the CoA should be highlighted (shown
-     *        in gold colour) or not (shown in black).
+     *                    in gold colour) or not (shown in black).
      */
     public void setColumnCoA(int player, int x, boolean highlightOn) {
-	building_view.setColumnCoA(player, x, highlightOn);
+        building_view.setColumnCoA(player, x, highlightOn);
     }
 
     /**
@@ -485,37 +504,39 @@ public class GameGUI extends BorderPane {
     /**
      * Set/update the information to be shown for one of a player's
      * ability tracks.
-     * @param player The player whose ability track should be updated
-     *        (0 to number of players - 1).
-     * @param colour The colour of the track. Must be one of "Red",
-     *        "Blue", "Purple", "Green" or "Yellow".
-     * @param nMarked Number to be shown in the "X" column.
-     * @param nBonusAvailable Number to show in the "Avail/+" column.
+     *
+     * @param player            The player whose ability track should be updated
+     *                          (0 to number of players - 1).
+     * @param colour            The colour of the track. Must be one of "Red",
+     *                          "Blue", "Purple", "Green" or "Yellow".
+     * @param nMarked           Number to be shown in the "X" column.
+     * @param nBonusAvailable   Number to show in the "Avail/+" column.
      * @param nAbilityAvailable Number to show in the "Avail/star" column.
-     * @param nBonusToNext Number to show in the "Next/+" column.
-     * @param nAbilityToNext Number to show in the "Next/star" column.
+     * @param nBonusToNext      Number to show in the "Next/+" column.
+     * @param nAbilityToNext    Number to show in the "Next/star" column.
      */
     public void setTrackInfo(int player, String colour, int nMarked,
-			     int nBonusAvailable, int nAbilityAvailable,
-			     int nBonusToNext, int nAbilityToNext) {
-	player_view.setTrackInfo(player, colour, nMarked,
-				 nBonusAvailable, nAbilityAvailable,
-				 nBonusToNext, nAbilityToNext);
+                             int nBonusAvailable, int nAbilityAvailable,
+                             int nBonusToNext, int nAbilityToNext) {
+        player_view.setTrackInfo(player, colour, nMarked,
+                nBonusAvailable, nAbilityAvailable,
+                nBonusToNext, nAbilityToNext);
     }
 
     /**
      * Clear track selection.
      */
     public void clearTrackSelection() {
-	player_view.getTrackSelectors().clearSelection();
+        player_view.getTrackSelectors().clearSelection();
     }
 
     /**
      * Get the currently selected ability track(s).
+     *
      * @return a list of indices of the currently selected track(s).
      */
     public List<Integer> getSelectedTracks() {
-	return player_view.getTrackSelectors().getSelection();
+        return player_view.getTrackSelectors().getSelection();
     }
 
     /**
@@ -525,9 +546,9 @@ public class GameGUI extends BorderPane {
      * quit or play again.
      */
     public void endGame(int[] finalScores) {
-	Pane gameOverControls = makeGameOverControls(finalScores);
-	control_view.getChildren().clear();
-	control_view.getChildren().add(gameOverControls);
+        Pane gameOverControls = makeGameOverControls(finalScores);
+        control_view.getChildren().clear();
+        control_view.getChildren().add(gameOverControls);
     }
 
     /**
@@ -535,21 +556,21 @@ public class GameGUI extends BorderPane {
      * being shown in the left part of the GUI.
      */
     public int getSelectedPlayer() {
-	int i = player_selector.getSelectionModel().getSelectedIndex();
-	return i;
+        int i = player_selector.getSelectionModel().getSelectedIndex();
+        return i;
     }
 
     /**
      * Set the list of actions to appear in the "Action..." menu.
      */
     public void setAvailableActions(List<String> actions) {
-	b_colour_change.getItems().clear();
-	for (String s : actions) {
+        b_colour_change.getItems().clear();
+        for (String s : actions) {
             MenuItem act = new MenuItem(s);
-	    act.setOnAction((e) -> {
-		    if (onGameAction != null)
-			onGameAction.accept(act.getText());
-		});
+            act.setOnAction((e) -> {
+                if (onGameAction != null)
+                    onGameAction.accept(act.getText());
+            });
             b_colour_change.getItems().add(act);
         }
     }
@@ -559,8 +580,8 @@ public class GameGUI extends BorderPane {
      * the current decision belongs to player i.
      */
     public void setControlPlayer(int i) {
-	b_confirm.setText("Confirm (player " + Integer.toString(i) + ")");
-	b_pass.setText("Pass (player " + Integer.toString(i) + ")");
+        b_confirm.setText("Confirm (player " + Integer.toString(i) + ")");
+        b_pass.setText("Pass (player " + Integer.toString(i) + ")");
     }
 
     // register event callbacks
@@ -574,7 +595,7 @@ public class GameGUI extends BorderPane {
      * can ignore the second argument.)
      */
     public void setOnStartGame(BiConsumer<Integer, boolean[]> handler) {
-	onStartGame = handler;
+        onStartGame = handler;
     }
 
     /**
@@ -582,13 +603,13 @@ public class GameGUI extends BorderPane {
      * from the "tile library" (on the top-right in the display). The
      * handler will receive one argument, which is the name of the
      * tile.
-     *
+     * <p>
      * The selected tile will be displayed as a "candidate" (outline)
      * on the building display of the currently selected player's
      * score sheet.
      */
     public void setOnTileSelected(Consumer<String> handler) {
-	onTileSelected = handler;
+        onTileSelected = handler;
     }
 
     /**
@@ -599,7 +620,7 @@ public class GameGUI extends BorderPane {
      * placement.
      */
     public void setOnTilePlaced(Consumer<Placement> handler) {
-	onTilePlaced = handler;
+        onTilePlaced = handler;
     }
 
     /**
@@ -613,7 +634,7 @@ public class GameGUI extends BorderPane {
      * currently selected dice.
      */
     public void setOnDiceSelectionChanged(IntConsumer handler) {
-	dice_view.selectors().setOnSelectionChanged(handler);
+        dice_view.selectors().setOnSelectionChanged(handler);
     }
 
     /**
@@ -627,7 +648,7 @@ public class GameGUI extends BorderPane {
      * of currently selected tracks.
      */
     public void setOnTrackSelectionChanged(IntConsumer handler) {
-	player_view.getTrackSelectors().setOnSelectionChanged(handler);
+        player_view.getTrackSelectors().setOnSelectionChanged(handler);
     }
 
     /**
@@ -638,7 +659,7 @@ public class GameGUI extends BorderPane {
      * current label of the button.
      */
     public void setOnConfirm(Consumer<String> handler) {
-	onConfirm = handler;
+        onConfirm = handler;
     }
 
     /**
@@ -647,7 +668,7 @@ public class GameGUI extends BorderPane {
      * the current label of the button.
      */
     public void setOnPass(Consumer<String> handler) {
-	onPass = handler;
+        onPass = handler;
     }
 
     /**
@@ -656,7 +677,7 @@ public class GameGUI extends BorderPane {
      * argument, which is the label of the menu item.
      */
     public void setOnGameAction(Consumer<String> handler) {
-	onGameAction = handler;
+        onGameAction = handler;
     }
 
     // /**
