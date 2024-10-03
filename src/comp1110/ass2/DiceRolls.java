@@ -2,7 +2,6 @@ package comp1110.ass2;
 
 import comp1110.ass2.gui.Colour;
 import java.util.Random;
-import static comp1110.ass2.DiceRolls.Dice.*;
 
 public class DiceRolls {
     /**
@@ -75,13 +74,13 @@ public class DiceRolls {
      * @param amount The number of dice of that color to use.
      * @return True if the dice were successfully used; false otherwise.
      */
-    public boolean use(Player player, Facade facade,Dice colour, int amount) {
+    public boolean use(Player player, Tile tile, Dice colour, int amount) {
         // 根据若干个某颜色骰子，用于选facades
         // 需要记录已消耗的颜色点数
         // return表示是否成功消耗
         int availableDice = 0;
-        if(player.chooseFacade(facade)){
-            availableDice = facade.name.charAt(1) - '0';
+        if(player.chooseTile(tile)){
+            availableDice = tile.name.charAt(1) - '0';
         }
         return false;
     }

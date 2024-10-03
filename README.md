@@ -107,7 +107,7 @@ course, first check if the same question has already been answered).
 
 The game can be played by 2-4 players. Each player has their own
 _score sheet_, on which they will mark the progress in building their
-building facade, and completing and using their ability/bonus tracks.
+building tile, and completing and using their ability/bonus tracks.
 There is also a common _facade sheet_, which shows the available
 tiles.
 
@@ -115,12 +115,12 @@ Players take turns. Each turn, the current player rolls five dice with
 six different colours: red, blue, purple, green, yellow and white.
 The white colour acts as a wildcard (can represent any colour the
 player wants). The player then uses the dice to choose an available
-tile from the facade sheet, and places (draws) that tile on their
+tile from the tile sheet, and places (draws) that tile on their
 building (see description of placement rules below). Tiles of size two
 and three are available in unlimited supply, but the larger tiles
 (four and five) can only be used once (except with the use of special
 abilities, see below): when a player uses one of those tiles, it is
-crossed out on the facade sheet.
+crossed out on the tile sheet.
 Next, all of the other players select one of the remaining dice (not
 used by the player to pick a tile), and mark off one box on their
 corresponding _ability track_ (again, if a white die remains, it is
@@ -129,7 +129,7 @@ The turn then passes to the next player.
 
 ### Placing tiles
 
-Each tile added to a player's building facade must not overlap with
+Each tile added to a player's building tile must not overlap with
 any tile already placed, and at least one square of the tile must
 "rest on" (i.e., be immediately above) a square that is already filled,
 or the base of the building.
@@ -170,7 +170,7 @@ The special abilities have different effects, depending on their colour:
 *   The green ability allows the player to change any number of dice
 	that have the same colour to another colour of their choice.
 *   The yellow ability allows the player to pick one of the single-use
-	(size four or five) tiles from the facade sheet even if that tile
+	(size four or five) tiles from the tile sheet even if that tile
 	has already been used.
 
 Note that each unlocked ability (star on the track) can be used only once,
@@ -185,7 +185,7 @@ other players select an ability track to mark. The player can also reroll
 several times, as long as they have unlocked and unused red abilities
 remaining. Likewise, a a player can use the purple (or purple and blue
 combination) to place an extra single-square tile either before or after
-picking and placing a tile from the facade sheet, and can place as many
+picking and placing a tile from the tile sheet, and can place as many
 extra single-square tiles as their available abilities allow.
 
 Some rows and columns on the player's building are marked with a
@@ -222,7 +222,7 @@ design deliverable (week 6). An image of the GUI is shown below:
 ![the GUI in play](assets/screenshot.png)
 
 The GUI has elements that represent all the components of the game: the
-available dice, the selectable tiles from the facade sheet, and each
+available dice, the selectable tiles from the tile sheet, and each
 player's score sheet, and has functionality that lets the user interact
 with them, for example, to select dice, select and place tiles, and so
 on. However, the GUI implements none of the game's rules or logic. For
@@ -452,7 +452,7 @@ A tile placement consists of five pieces of information:
 *   The tile _name_. The names of the different tiles are shown in the
 	image below:
 
-	![facade sheet with tile names](assets/tile-names.png)
+	![tile sheet with tile names](assets/tile-names.png)
 
 	Note that the blue, green and yellow size 4 tiles each have a "left"
 	and a "right" version, but the red and purple do not.
@@ -473,7 +473,7 @@ A tile placement consists of five pieces of information:
 	box at its specified rotation.
 
 *   A rotation. The rotation is an integer from 0 to 3. Rotation 0 is
-	the tile as shown in the facade sheet (image above). Each increment
+	the tile as shown in the tile sheet (image above). Each increment
 	means a clockwise rotation by 90 degrees, that is, a rotation of 1
 	means the tile is turned on its right side, a rotation of 2 means the
 	tile is upside-down, and a rotation of 3 means the tile is turned on

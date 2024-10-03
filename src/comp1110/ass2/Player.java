@@ -1,6 +1,5 @@
 package comp1110.ass2;
 
-import comp1110.ass2.DiceRolls;
 import comp1110.ass2.gui.Colour;
 
 public class Player {
@@ -23,15 +22,15 @@ public class Player {
     }
 
     /**
-     * Choose a facade based on the dice roll results.
-     * Phase 1 of the turn: Selects a facade using the given dice results.
+     * Choose a tile based on the dice roll results.
+     * Phase 1 of the turn: Selects a tile using the given dice results.
      *
-     * @return Returns true if a facade was successfully chosen, false otherwise.
+     * @return Returns true if a tile was successfully chosen, false otherwise.
      */
-    public boolean chooseFacade(Facade facade /** , facadeSheet facadesheet */) {
+    public boolean chooseTile(Tile tile /** , facadeSheet facadesheet */) {
         //TODO: D2C-1
-        //Analyze the color of the facade
-        char colorChar = facade.name.charAt(0);
+        //Analyze the color of the tile
+        char colorChar = tile.name.charAt(0);
         Colour colour;
         switch (colorChar) {
             case 'R':
@@ -54,12 +53,12 @@ public class Player {
         }
 
         //The number of that colored dice required to get the tile
-        int requiredAmount = facade.name.charAt(1) - '0';
+        int requiredAmount = tile.name.charAt(1) - '0';
 
 //        //Check if the tile is in finite use area and has already been used
 //        boolean isFinite = requiredAmount > 3;
 //
-//        if (isFinite && facadeSheet.isUsed(facade.getX(), facade.getY())) {
+//        if (isFinite && facadeSheet.isUsed(tile.getX(), tile.getY())) {
 //            return false;
 //        }
 
@@ -68,9 +67,9 @@ public class Player {
 
 //            //Check if the tile is in finite use area, mark that position
 //            if (isFinite) {
-//                facadeSheet.use(facade.getX(), facade.getY());
+//                facadeSheet.use(tile.getX(), tile.getY());
 //            }
-//            //FIXME: The finite facades checkout and need to implement relevant function.
+//            //FIXME: The finite tiles checkout and need to implement relevant function.
 //            //Not at this stage
 
             return true;
@@ -79,20 +78,20 @@ public class Player {
     }
 
     /**
-     * Draw the selected facade on the player sheet.
-     * Phase 2 of the turn: Draws the facade shape onto the building.
+     * Draw the selected tile on the player sheet.
+     * Phase 2 of the turn: Draws the tile onto the building.
      *
-     * @return Returns true if the facade was successfully drawn, false otherwise.
+     * @return Returns true if the tile was successfully drawn, false otherwise.
      */
-    public boolean draw(Facade facade, int x, int y, int rotateTimes, PlayerSheet playerSheet) {
-        // 回合阶段2 绘制facade
+    public boolean draw(Tile tile, int x, int y, int rotateTimes, PlayerSheet playerSheet) {
+        // 回合阶段2 绘制tile
         // TODO: D2C-2
         //根据放置的方块旋转，先转再放，以最左下角的点坐标印上去
 
         // Rotate first and get rotated shape
-        facade.rotateTimes(rotateTimes);
-        int[][] shape = facade.getShape();
-        // Get the height and width of facade and building
+        tile.rotateTimes(rotateTimes);
+        int[][] shape = tile.getShape();
+        // Get the height and width of tile and building
         int shapeHeight = shape.length;
         int shapeWidth = shape[0].length;
         char[][] building = playerSheet.getBuilding();
@@ -107,7 +106,7 @@ public class Player {
         }
 
         boolean support = false;
-        // Iterate all grid in the selected facade
+        // Iterate all grid in the selected tile
         for (int i = shapeHeight - 1; i >= 0; i--) {
             for (int j = 0; j < shapeWidth; j++) {
                 if (shape[i][j] == 1) { // Only check if the grid has occupied
@@ -132,7 +131,7 @@ public class Player {
             return false;
         }
 
-        // Go through all check, draw the facade on the building
+        // Go through all check, draw the tile on the building
         for (int i = 0; i < shapeHeight; i++) {
             for (int j = 0; j < shapeWidth; j++) {
                 if (shape[i][j] == 1) {
@@ -171,16 +170,16 @@ public class Player {
 
     /**
      * Ability: Use Again
-     * Allows the player to reuse a facade shape that has already been marked on their facade block.
+     * Allows the player to reuse a tile that has already been marked on their tile block.
      * This can be drawn again in their building.
      *
-     * @param facade The facade that the player wishes to use again.
-     * @param playerSheet The player's sheet where the facade will be drawn.
-     * @param x The x-coordinate on the player sheet where the facade will be placed.
-     * @param y The y-coordinate on the player sheet where the facade will be placed.
-     * @param rotateTimes The number of 90-degree rotations to apply before placing the facade.
+     * @param tile The tile that the player wishes to use again.
+     * @param playerSheet The player's sheet where the tile will be drawn.
+     * @param x The x-coordinate on the player sheet where the tile will be placed.
+     * @param y The y-coordinate on the player sheet where the tile will be placed.
+     * @param rotateTimes The number of 90-degree rotations to apply before placing the tile.
      */
-    public void useAgain(Facade facade, PlayerSheet playerSheet, int x, int y, int rotateTimes) {
+    public void useAgain(Tile tile, PlayerSheet playerSheet, int x, int y, int rotateTimes) {
         // 达到什么条件触发这个特殊能力
         // draw();
     }

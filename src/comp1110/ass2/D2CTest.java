@@ -1,6 +1,5 @@
 package comp1110.ass2;
 
-import comp1110.ass2.*;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -13,35 +12,35 @@ public class D2CTest {
 
     @Test
     public void testValidFacade() {
-        assertTrue(player.chooseFacade(Facade.R2));
-        assertTrue(player.chooseFacade(Facade.R3));
-        assertTrue(player.chooseFacade(Facade.R4a));
-        assertTrue(player.chooseFacade(Facade.R4b));
-        assertTrue(player.chooseFacade(Facade.B2));
+        assertTrue(player.chooseTile(Tile.R2));
+        assertTrue(player.chooseTile(Tile.R3));
+        assertTrue(player.chooseTile(Tile.R4a));
+        assertTrue(player.chooseTile(Tile.R4b));
+        assertTrue(player.chooseTile(Tile.B2));
     }
 
     @Test
     public void testInvalidFacade() {
-        assertFalse(player.chooseFacade(Facade.B3));
-        assertFalse(player.chooseFacade(Facade.R5));
-        assertFalse(player.chooseFacade(Facade.P2));
-        assertFalse(player.chooseFacade(Facade.Y3));
-        assertFalse(player.chooseFacade(Facade.G4L));
+        assertFalse(player.chooseTile(Tile.B3));
+        assertFalse(player.chooseTile(Tile.R5));
+        assertFalse(player.chooseTile(Tile.P2));
+        assertFalse(player.chooseTile(Tile.Y3));
+        assertFalse(player.chooseTile(Tile.G4L));
     }
 
     @Test
     public void testOverlap() {
-        assertFalse(player.draw(Facade.Y3, 1, 8, 0, playerSheet));
-        assertFalse(player.draw(Facade.Y3, 2, 8, 3, playerSheet));
+        assertFalse(player.draw(Tile.Y3, 1, 8, 0, playerSheet));
+        assertFalse(player.draw(Tile.Y3, 2, 8, 3, playerSheet));
     }
 
     @Test
     public void testNoSupport() {
-        assertFalse(player.draw(Facade.Y3, 1, 7, 3, playerSheet));
+        assertFalse(player.draw(Tile.Y3, 1, 7, 3, playerSheet));
     }
 
     @Test
     public void testOutOfBoarder() {
-        assertFalse(player.draw(Facade.Y3, 4, 8, 1, playerSheet));
+        assertFalse(player.draw(Tile.Y3, 4, 8, 1, playerSheet));
     }
 }

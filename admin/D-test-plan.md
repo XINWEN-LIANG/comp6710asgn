@@ -27,7 +27,7 @@ color to the target color.
 * `isUnlocked(int index)`: Test if the method correctly checks whether the specific index in the track is unlocked.
 * `isFull()`: Test if the method correctly identifies whether the ability track is fully filled.
 #### Class: `Facade`
-* `rotate()`: Test if the method correctly rotates the facade's shape by 90 degrees clockwise.
+* `rotate()`: Test if the method correctly rotates the tile's shape by 90 degrees clockwise.
 * `rotateTimes(int times)`: Test if the method correctly applies multiple 90-degree clockwise rotations based on the  
 input number of times.
 #### Class: `FacadeSheet`
@@ -47,13 +47,13 @@ building's state for a specific row or column.
 * `oneX(int x, int y)`: Test if the method correctly marks an 'X' at the specified coordinates.
 ### Cannot be tested by calling one method in isolation
 #### Class: `Player`
-* **Condition:** `chooseFacade(Facade facade)` and `draw(Facade facade, int x, int y, int rotateTimes, PlayerSheet playerSheet)`  
-  **Test Scenario**: After a player successfully selects a facade, then it can be correctly placed on the PlayerSheet.  
-  **Test Focus**: Ensure that chooseFacade() returns a valid facade and verify that draw() can correctly place the facade  
-in a valid position based on the selected facade.
+* **Condition:** `chooseFacade(Facade tile)` and `draw(Facade tile, int x, int y, int rotateTimes, PlayerSheet playerSheet)`  
+  **Test Scenario**: After a player successfully selects a tile, then it can be correctly placed on the PlayerSheet.  
+  **Test Focus**: Ensure that chooseFacade() returns a valid tile and verify that draw() can correctly place the tile  
+in a valid position based on the selected tile.
 #### Class: `FacadeSheet`
 * **Condition:** `use(int x, int y)` and `isUsed(int x, int y)`  
   **Test Scenario**: After marking a specific position with the use() method, calling isUsed() on the same position should  
 return true.  
-  **Test Focus**: Ensure that use() correctly updates the internal state of finite facade and ensure that isUsed() accurately  
+  **Test Focus**: Ensure that use() correctly updates the internal state of finite tile and ensure that isUsed() accurately  
 reflects whether a position has been marked as used.

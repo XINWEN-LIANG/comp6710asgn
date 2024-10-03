@@ -1,6 +1,6 @@
 package comp1110.ass2;
 
-public enum Facade {
+public enum Tile {
     R2("R2", new int[][]{{1}, {1}}),
     R3("R3", new int[][]{{0, 1}, {1, 1}}),
     R4a("R4a", new int[][]{{1, 1}, {1, 1}}, 0, 0),
@@ -41,7 +41,7 @@ public enum Facade {
      * @param name  The name of the facade.
      * @param shape A 2D array representing the shape of the facade.
      */
-    Facade(String name, int[][] shape) {
+    Tile(String name, int[][] shape) {
         this.name = name;
         this.shape = shape;
     }
@@ -55,7 +55,7 @@ public enum Facade {
      * @param x     The x-coordinate on facade sheet
      * @param y     The x-coordinate on facade sheet
      */
-    Facade(String name, int[][] shape, int x, int y) {
+    Tile(String name, int[][] shape, int x, int y) {
         this(name, shape);
         this.x = x;
         this.y = y;

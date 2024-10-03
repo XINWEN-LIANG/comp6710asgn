@@ -29,8 +29,8 @@ public class D2DTest {
 
     @Test
     public void testRotate(){
-        Facade.B4R.rotateTimes(1); // The rotated status will not return to initial, just for D2D
-        int[][] afterShape = Facade.B4R.getShape();
+        Tile.B4R.rotateTimes(1); // The rotated status will not return to initial, just for D2D
+        int[][] afterShape = Tile.B4R.getShape();
         int[][] expectedShape = {{1, 1, 1}, {1, 0, 0}};
         assertArrayEquals(afterShape, expectedShape);
     }

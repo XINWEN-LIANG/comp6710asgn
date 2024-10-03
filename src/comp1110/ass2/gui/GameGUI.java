@@ -109,7 +109,7 @@ public class GameGUI extends BorderPane {
 		}
 		else if (np_selected != null) {
 		    int n = (Integer) np_selected.getUserData();
-		    //System.out.println("selected " + n + " players");
+		    // System.out.println("selected " + n + " players");
 		    doStart(n, null, isAI);
 		}
 	    });

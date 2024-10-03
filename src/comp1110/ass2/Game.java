@@ -15,17 +15,17 @@ public class Game {
     }
 
     //Just for check in main method
-    public void checkFacadeUsability(Facade facade) {
-        boolean canUse = player.chooseFacade(facade);
-        System.out.println("Can use facade " + facade.name + ": " + player.chooseFacade(facade));
+    public void checkFacadeUsability(Tile tile) {
+        boolean canUse = player.chooseTile(tile);
+        System.out.println("Can use facade " + tile.name + ": " + player.chooseTile(tile));
     }
 
     public static void main(String[] args) {
         Game game = new Game();
 
         //Just check by printing
-        game.checkFacadeUsability(Facade.B2);
-        game.checkFacadeUsability(Facade.R4b);
-        game.checkFacadeUsability(Facade.Y3);
+        game.checkFacadeUsability(Tile.B2);
+        game.checkFacadeUsability(Tile.R4b);
+        game.checkFacadeUsability(Tile.Y3);
     }
 }
