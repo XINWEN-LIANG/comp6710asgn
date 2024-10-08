@@ -1,49 +1,59 @@
 package comp1110.ass2;
 
+import comp1110.ass2.gui.Colour;
+
+import java.util.Arrays;
+
+import static java.lang.System.arraycopy;
+
 public enum Tile {
-    R2("R2", new int[][]{{1}, {1}}),
-    R3("R3", new int[][]{{0, 1}, {1, 1}}),
-    R4a("R4a", new int[][]{{1, 1}, {1, 1}}, 0, 0),
-    R4b("R4b", new int[][]{{1, 1}, {1, 1}}, 0, 1),
-    R5("R5", new int[][]{{0, 1, 1}, {1, 1, 1}}, 0, 2),
-    B2("R2", new int[][]{{1}, {1}}),
-    B3("B3", new int[][]{{0, 1}, {1, 1}}),
-    B4L("B4L", new int[][]{{0, 1}, {0, 1}, {1, 1}}, 1, 0),
-    B4R("B4R", new int[][]{{1, 0}, {1, 0}, {1, 1}}, 1, 1),
-    B5("B5", new int[][]{{0, 1, 0}, {0, 1, 0}, {1, 1, 1}}, 1, 2),
-    P2("P2", new int[][]{{1}, {1}}),
-    P3("P3", new int[][]{{1}, {1}, {1}}),
-    P4a("P4a", new int[][]{{1}, {1}, {1}, {1}}, 2, 0),
-    P4b("P4b", new int[][]{{1}, {1}, {1}, {1}}, 2, 1),
-    P5("P5", new int[][]{{1, 1, 1, 1, 1}}, 2, 2),
-    G2("G2", new int[][]{{1}, {1}}),
-    G3("G3", new int[][]{{1}, {1}, {1}}),
-    G4L("G4L", new int[][]{{0, 1}, {1, 1}, {0, 1}}, 3, 0),
-    G4R("G4R", new int[][]{{1, 0}, {1, 1}, {1, 0}}, 3, 1),
-    G5("G5", new int[][]{{0, 1, 0}, {1, 1, 1}, {0, 1, 0}}, 3, 2),
-    Y2("Y2", new int[][]{{1}, {1}}),
-    Y3("Y3", new int[][]{{0, 1}, {1, 1}}),
-    Y4L("Y4L", new int[][]{{0, 1}, {1, 1}, {1, 0}}, 4, 0),
-    Y4R("Y4R", new int[][]{{1, 0}, {1, 1}, {0, 1}}, 4, 1),
-    Y5("Y5", new int[][]{{0, 0, 1}, {1, 1, 1}, {1, 0, 0}}, 4, 2);
-    //Other facade
+    R2("R2", Colour.RED, new int[][]{{1}, {1}}),
+    R3("R3", Colour.RED, new int[][]{{0, 1}, {1, 1}}),
+    R4a("R4a", Colour.RED, new int[][]{{1, 1}, {1, 1}}, 0, 0),
+    R4b("R4b", Colour.RED, new int[][]{{1, 1}, {1, 1}}, 0, 1),
+    R5("R5", Colour.RED, new int[][]{{0, 1, 1}, {1, 1, 1}}, 0, 2),
+    B2("B2", Colour.BLUE, new int[][]{{1}, {1}}),
+    B3("B3", Colour.BLUE, new int[][]{{0, 1}, {1, 1}}),
+    B4L("B4L", Colour.BLUE, new int[][]{{0, 1}, {0, 1}, {1, 1}}, 1, 0),
+    B4R("B4R", Colour.BLUE, new int[][]{{1, 0}, {1, 0}, {1, 1}}, 1, 1),
+    B5("B5", Colour.BLUE, new int[][]{{0, 1, 0}, {0, 1, 0}, {1, 1, 1}}, 1, 2),
+    P2("P2", Colour.PURPLE, new int[][]{{1}, {1}}),
+    P3("P3", Colour.PURPLE, new int[][]{{1}, {1}, {1}}),
+    P4a("P4a", Colour.PURPLE, new int[][]{{1}, {1}, {1}, {1}}, 2, 0),
+    P4b("P4b", Colour.PURPLE, new int[][]{{1}, {1}, {1}, {1}}, 2, 1),
+    P5("P5", Colour.PURPLE, new int[][]{{1, 1, 1, 1, 1}}, 2, 2),
+    G2("G2", Colour.GREEN, new int[][]{{1}, {1}}),
+    G3("G3", Colour.GREEN, new int[][]{{1}, {1}, {1}}),
+    G4L("G4L", Colour.GREEN, new int[][]{{0, 1}, {1, 1}, {0, 1}}, 3, 0),
+    G4R("G4R", Colour.GREEN, new int[][]{{1, 0}, {1, 1}, {1, 0}}, 3, 1),
+    G5("G5", Colour.GREEN, new int[][]{{0, 1, 0}, {1, 1, 1}, {0, 1, 0}}, 3, 2),
+    Y2("Y2", Colour.YELLOW, new int[][]{{1}, {1}}),
+    Y3("Y3", Colour.YELLOW, new int[][]{{0, 1}, {1, 1}}),
+    Y4L("Y4L", Colour.YELLOW, new int[][]{{0, 1}, {1, 1}, {1, 0}}, 4, 0),
+    Y4R("Y4R", Colour.YELLOW, new int[][]{{1, 0}, {1, 1}, {0, 1}}, 4, 1),
+    Y5("Y5", Colour.YELLOW, new int[][]{{0, 0, 1}, {1, 1, 1}, {1, 0, 0}}, 4, 2);
 
 
-    public final String name; // Name of the facade, represents a specific facade
-    private int[][] shape; // 2D array representing the shape of the facade
+    public final String name; // Name of the tile, represents a specific tile
+    public final Colour color; // Color of the tile
+    private final int[][] shape; // 2D array representing the shape of the tile
 
-    private int x; // The x-coordinate on facade sheet
-    private int y; // The y-coordinate on facade sheet
+    private final Integer x; // The x-coordinate on facade sheet
+    private final Integer y; // The y-coordinate on facade sheet
 
     /**
-     * Constructor to create a Facade with a name and shape.
+     * Constructor to create a Tile with a name and shape.
      *
-     * @param name  The name of the facade.
-     * @param shape A 2D array representing the shape of the facade.
+     * @param name  The name of the tile.
+     * @param color The color of the tile
+     * @param shape A 2D array representing the shape of the tile.
      */
-    Tile(String name, int[][] shape) {
+    Tile(String name, Colour color, int[][] shape) {
         this.name = name;
+        this.color = color;
         this.shape = shape;
+        this.x = null;
+        this.y = null;
     }
 
     /**
@@ -51,14 +61,21 @@ public enum Tile {
      * x and y coordinate particularly indicates the position on finite facade sheet
      *
      * @param name  The name of the facade.
+     * @param color The color of the tile
      * @param shape A 2D array representing the shape of the facade.
      * @param x     The x-coordinate on facade sheet
      * @param y     The x-coordinate on facade sheet
      */
-    Tile(String name, int[][] shape, int x, int y) {
-        this(name, shape);
+    Tile(String name, Colour color, int[][] shape, Integer x, Integer y) {
+        this.name = name;
+        this.color = color;
+        this.shape = shape;
         this.x = x;
         this.y = y;
+    }
+
+    public Colour getColor() {
+        return color;
     }
 
     public int getX() {
@@ -92,8 +109,7 @@ public enum Tile {
                 rotatedShape[j][rows - 1 - i] = shape[i][j];
             }
         }
-
-        this.shape = rotatedShape;
+        arraycopy(rotatedShape, 0, shape, 0, rotatedShape.length);
     }
 
     /**
@@ -105,6 +121,21 @@ public enum Tile {
         //TODO: D2C stage
         for (int i = 0; i < times % 4; i++) {
             rotate();
+        }
+    }
+
+    public static void main(String[] args) {
+        Tile tile = Tile.B5;
+        System.out.println("Original shape of tile:");
+        for (int[] row : tile.getShape()) {
+            System.out.println(Arrays.toString(row));
+        }
+
+        tile.rotateTimes(2);
+
+        System.out.println("Shape of tile after rotating:");
+        for (int[] row : tile.getShape()) {
+            System.out.println(Arrays.toString(row));
         }
     }
 }

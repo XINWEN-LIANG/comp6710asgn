@@ -10,11 +10,20 @@ public class DiceRolls {
      */
 
     enum Dice {
-        Red('R'), Blue('B'), Purple('P'), Green('G'), Yellow('Y'), White('W');
-        public final char color;
+        Red(Colour.RED),
+        Blue(Colour.BLUE),
+        Purple(Colour.PURPLE),
+        Green(Colour.GREEN),
+        Yellow(Colour.YELLOW),
+        White(Colour.WHITE);
+        public final Colour color;
 
-        Dice(char color) {
+        Dice(Colour color) {
             this.color = color;
+        }
+
+        public Colour getColor() {
+            return this.color;
         }
     }
 
@@ -28,34 +37,38 @@ public class DiceRolls {
         diceUsed = new boolean[5];
     }
 
+    public Dice[] getDiceShow() {
+        return this.roll();
+    }
+
     /**
      * Check if there are enough dice to select the selected facade
      *
-     * @param colour         The color of the facade
+     * @param color          The color of the facade
      * @param requiredAmount The number of that colored dice required
      * @return
      */
-    public boolean checkAmount(Colour colour, int requiredAmount) {
-        //TODO: D2C stage
+    public boolean checkAmount(Colour color, int requiredAmount) {
         int colorCount = 0; //The number of dices in the selected color
         int whiteCount = 0; //The number of dices in white
 
         for (Dice dice : rollResult) {
+            if (dice == null) {
+                continue; // 如果 dice 为 null，跳过当前循环，防止空指针异常
+            }
+
             // Check if the dice is white
             if (dice == Dice.White) {
                 whiteCount++;
             }
             // Check if current dice is the same with selected color
-            else if (dice.color == colour.name().charAt(0)) {
+            else if (dice.getColor() == color) {
                 colorCount++;
             }
         }
 
-        //Check if total available dices are greater than required amount
-        if (colorCount + whiteCount >= requiredAmount) {
-            return true;
-        }
-        return false;
+        // Check if total available dices are greater than required amount
+        return colorCount + whiteCount >= requiredAmount;
     }
 
     /**
@@ -80,7 +93,7 @@ public class DiceRolls {
     /**
      * Consumes a certain number of dice of a specific color to select facades.
      *
-     * @param tile The tile player want to draw
+     * @param tile   The tile player want to draw
      * @param colour The color of the dice to be used.
      * @return True if the dice were successfully used; false otherwise.
      */
@@ -139,7 +152,7 @@ public class DiceRolls {
      * @param originalColor The original color of the dice to be changed.
      * @param targetColor   The new target color player wants to change.
      */
-    public void changeColour(char originalColor, char targetColor) {
+    public void changeColour(Colour originalColor, Colour targetColor) {
         for (int i = 0; i < rollResult.length; i++) {
             if (rollResult[i].color == originalColor && diceUsed[i] == false) {
                 rollResult[i] = Dice.valueOf(String.valueOf(targetColor).toUpperCase());

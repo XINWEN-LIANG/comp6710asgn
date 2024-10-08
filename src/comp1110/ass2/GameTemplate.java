@@ -6,11 +6,16 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.util.ArrayList;
 import java.util.List;
+import comp1110.ass2.DiceRolls.*;
 
 public class GameTemplate extends Application {
 
     GameGUI gui;
+	Player currentPlayer;
+	private FacadeSheet facadeSheet;
+	DiceRolls diceRolls = new DiceRolls();
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -22,22 +27,25 @@ public class GameTemplate extends Application {
 
 	// The following are only provided as examples; you should
 	// replace them with your own.
-	
+
 	gui.setOnStartGame((np, isAI) -> {
 		gui.setMessage("start new game with " + np + " players");
-		gui.setAvailableTiles(List.of("R2", "R3", "R4", "R5", "B2", "B3", "B4L", "B4R", "B5"));
-		gui.setAvailableDice(List.of("Red", "White", "Blue", "Red", "Red"));
+		facadeSheet = new FacadeSheet(); // 初始化 FacadeSheet
+		Dice[] rollResult = diceRolls.roll();
+		currentPlayer = new Player(1, new PlayerSheet(), diceRolls); // 初始化当前玩家
+		List<String> diceColors = new ArrayList<>();
+		for (Dice dice : rollResult) {
+			diceColors.add(dice.name()); // 使用 dice.name() 获取颜色名称
+		}
+		gui.setAvailableDice(diceColors);
+		List<String> availableTiles = currentPlayer.getAvailableTiles(facadeSheet);
+		gui.setAvailableTiles(availableTiles);
 		gui.setAvailableActions(List.of("Reroll", "Give up"));
 	    });
 
 	gui.setOnTilePlaced((p) -> {
 		String tileName = p.getTileName();
 		gui.setMessage("tile placed: " + p);
-//		if (!currentPlayer.chooseTile(p)) {
-//			// 如果不符合规则，结束游戏
-//			gui.endGame(new int[4]);
-//			return;
-//		}
 
 		if (p.getTileName().equals("R5")) //写出规则，candidate不能选的情况
 		    gui.endGame(new int[4]);

@@ -7,25 +7,26 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class D2CTest {
     PlayerSheet playerSheet = new PlayerSheet();
-    Player player = new Player(1, playerSheet);
-    Player player2 = new Player(2, playerSheet);
+    FacadeSheet facadeSheet = new FacadeSheet();
+    Player player = new Player(1, playerSheet, new DiceRolls());
+    Player player2 = new Player(2, playerSheet, new DiceRolls());
 
     @Test
     public void testValidFacade() {
-        assertTrue(player.chooseTile(Tile.R2));
-        assertTrue(player.chooseTile(Tile.R3));
-        assertTrue(player.chooseTile(Tile.R4a));
-        assertTrue(player.chooseTile(Tile.R4b));
-        assertTrue(player.chooseTile(Tile.B2));
+        assertTrue(player.chooseTile(Tile.R2, facadeSheet));
+        assertTrue(player.chooseTile(Tile.R3, facadeSheet));
+        assertTrue(player.chooseTile(Tile.R4a, facadeSheet));
+        assertTrue(player.chooseTile(Tile.R4b, facadeSheet));
+        assertTrue(player.chooseTile(Tile.B2, facadeSheet));
     }
 
     @Test
     public void testInvalidFacade() {
-        assertFalse(player.chooseTile(Tile.B3));
-        assertFalse(player.chooseTile(Tile.R5));
-        assertFalse(player.chooseTile(Tile.P2));
-        assertFalse(player.chooseTile(Tile.Y3));
-        assertFalse(player.chooseTile(Tile.G4L));
+        assertFalse(player.chooseTile(Tile.B3, facadeSheet));
+        assertFalse(player.chooseTile(Tile.R5, facadeSheet));
+        assertFalse(player.chooseTile(Tile.P2, facadeSheet));
+        assertFalse(player.chooseTile(Tile.Y3, facadeSheet));
+        assertFalse(player.chooseTile(Tile.G4L, facadeSheet));
     }
 
     @Test

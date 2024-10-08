@@ -2,23 +2,20 @@ package comp1110.ass2;
 
 import comp1110.ass2.gui.Colour;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Player {
     int playerNumber;
     int score;
     PlayerSheet playerSheet;
     DiceRolls diceResult;
 
-    /**
-     * Constructs a Player with the specified player number, initial score, and player sheet.
-     *
-     * @param playerNumber The unique number identifying the player.
-     * @param playerSheet  Each player has one playersheet on own.
-     */
-    public Player(int playerNumber, PlayerSheet playerSheet) {
+    public Player(int playerNumber, PlayerSheet playerSheet, DiceRolls diceResult) {
         this.playerNumber = playerNumber;
-        this.score = 0;
         this.playerSheet = playerSheet;
-        this.diceResult = new DiceRolls(); //In D2C stage, dice result is fixed.
+        this.diceResult = diceResult;
+        this.score = 0;
     }
 
     /**
@@ -27,54 +24,52 @@ public class Player {
      *
      * @return Returns true if a tile was successfully chosen, false otherwise.
      */
-    public boolean chooseTile(Tile tile /** , facadeSheet facadesheet */) {
-        //TODO: D2C-1
+    public boolean chooseTile(Tile tile, FacadeSheet facadeSheet ) {
         //Analyze the color of the tile
-        char colorChar = tile.name.charAt(0);
-        Colour colour;
-        switch (colorChar) {
-            case 'R':
-                colour = Colour.RED;
-                break;
-            case 'B':
-                colour = Colour.BLUE;
-                break;
-            case 'P':
-                colour = Colour.PURPLE;
-                break;
-            case 'G':
-                colour = Colour.GREEN;
-                break;
-            case 'Y':
-                colour = Colour.YELLOW;
-                break;
-            default:
-                return false;
-        }
+        Colour colour = tile.getColor();
 
         //The number of that colored dice required to get the tile
         int requiredAmount = tile.name.charAt(1) - '0';
 
-//        //Check if the tile is in finite use area and has already been used
-//        boolean isFinite = requiredAmount > 3;
-//
-//        if (isFinite && facadeSheet.isUsed(tile.getX(), tile.getY())) {
-//            return false;
-//        }
+        //Check if the tile is in finite use area and has already been used
+        boolean isFinite = requiredAmount > 3;
+        if (isFinite && facadeSheet.isUsed(tile.getX(), tile.getY())) {
+            return false;
+        }
 
         //Check if the current player has a sufficient number of dice
         if (diceResult.checkAmount(colour, requiredAmount)) {
 
-//            //Check if the tile is in finite use area, mark that position
-//            if (isFinite) {
-//                facadeSheet.use(tile.getX(), tile.getY());
-//            }
-//            //FIXME: The finite tiles checkout and need to implement relevant function.
-//            //Not at this stage
-
+            //Check if the tile is in finite use area, mark that position
+            if (isFinite) {
+                facadeSheet.use(tile.getX(), tile.getY());
+            }
             return true;
         }
         return false;
+    }
+
+    public List<String> getAvailableTiles(FacadeSheet facadeSheet /** DiceRolls.Dice selectedDice, DiceRolls diceRolls*/) {
+        List<String> availableTiles = new ArrayList<>();
+        for (Tile tile : Tile.values()) {
+            // 获取 Tile 的颜色
+            Colour colour = tile.getColor();
+
+            // 确定所需的骰子数量
+            int requiredAmount = tile.name.charAt(1) - '0';
+
+            // 检查该 Tile 是否在有限使用区域，并且是否已被使用
+            boolean isFinite = requiredAmount > 3;
+            if (isFinite && facadeSheet.isUsed(tile.getX(), tile.getY())) {
+                continue; // 该 Tile 已被使用，无法再选择
+            }
+
+            // 检查当前玩家是否有足够数量的骰子
+            if (diceResult.checkAmount(colour, requiredAmount)) {
+                availableTiles.add(tile.name);
+            }
+        }
+        return availableTiles;
     }
 
     /**
