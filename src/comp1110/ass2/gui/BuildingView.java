@@ -134,7 +134,6 @@ public class BuildingView extends GridPane {
         valid = true;
 
         Map<Integer, Integer> map = new HashMap<>();
-        int min_Y = Integer.MAX_VALUE;
         for (int i = 0; i < mark.getSize(); i++) {
             int x = p.getX() + mark.getX(i);
             int y = p.getY() + mark.getY(i);

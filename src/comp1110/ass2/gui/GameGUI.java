@@ -342,6 +342,7 @@ public class GameGUI extends BorderPane {
         library_view.setBorder(boxBorder);
         library_view.setPadding(new Insets(2, 2, 2, 2));
         library_view.setOnSelectionChanged((tile) -> {
+            //TODO 选择tile，点击以后就调用了这个方法
             if (tile != null) {
                 candidate = new Placement(tile, library_view.getItemSize(tile), 0, 0, 0);
                 if (tile.equals("S1O")) candidate.setNoBrick();

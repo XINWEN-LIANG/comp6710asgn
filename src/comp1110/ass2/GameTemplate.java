@@ -40,7 +40,7 @@ public class GameTemplate extends Application {
 		gui.setAvailableDice(diceColors);
 		List<String> availableTiles = currentPlayer.getAvailableTiles(facadeSheet);
 		gui.setAvailableTiles(availableTiles);
-		gui.setAvailableActions(List.of("Reroll", "Give up"));
+		gui.setAvailableActions(List.of("Bonus","Change Color","ReRoll","Use Again", "Give up"));
 	    });
 
 	gui.setOnTilePlaced((p) -> {

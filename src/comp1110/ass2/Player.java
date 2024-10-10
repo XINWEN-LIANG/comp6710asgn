@@ -49,7 +49,7 @@ public class Player {
         return false;
     }
 
-    public List<String> getAvailableTiles(FacadeSheet facadeSheet /** DiceRolls.Dice selectedDice, DiceRolls diceRolls*/) {
+    public List<String> getAvailableTiles(FacadeSheet facadeSheet) {
         List<String> availableTiles = new ArrayList<>();
         for (Tile tile : Tile.values()) {
             // 获取 Tile 的颜色

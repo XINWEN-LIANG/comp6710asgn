@@ -35,23 +35,24 @@ public class LibraryView extends ListView<Object> {
 
         // Add a listener to the selectedItemProperty to handle selection changes
         getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
-		if (newSelection == null) {
-		    selected = -1;
-		    if (onSelectionChanged != null) {
-			onSelectionChanged.accept(null);
-		    }
-		}
-		else {
-		    selected = content.indexOf(newSelection);
-		    if (onSelectionChanged != null) {
-			onSelectionChanged.accept(((LibraryItem)newSelection).getName());
-		    }
-		}
-	    });
+            if (newSelection == null) {
+                selected = -1;
+                if (onSelectionChanged != null) {
+                    onSelectionChanged.accept(null);
+                }
+            } else {
+                selected = content.indexOf(newSelection);
+                if (onSelectionChanged != null) {
+                    onSelectionChanged.accept(((LibraryItem) newSelection).getName());
+                }
+            }
+        });
         setItems(content);
     }
 
-    /** View for Tiles. */
+    /**
+     * View for Tiles.
+     */
     private static class TileView extends GridPane {
 
         public TileView(LibraryItem tile) {
@@ -74,8 +75,8 @@ public class LibraryView extends ListView<Object> {
             // calling super here is very important - don't skip this!
             super.updateItem(item, empty);
             if (item != null) {
-                setText(((LibraryItem)item).getName());
-                setGraphic(new TileView((LibraryItem)item));
+                setText(((LibraryItem) item).getName());
+                setGraphic(new TileView((LibraryItem) item));
             } else {
                 setText(null);
                 setGraphic(null);
@@ -87,238 +88,244 @@ public class LibraryView extends ListView<Object> {
     void show(List<String> tileNames) {
         content.clear();
         for (var name : tileNames) {
+            System.out.println(name);
             content.add(new LibraryItem(name));
         }
     }
 
     void setOnSelectionChanged(Consumer<String> cb) {
+        // TODO 选tile的时候改变的一个行为
         onSelectionChanged = cb;
     }
 
     void clearSelection() {
         selected = -1;
-	getSelectionModel().clearSelection();
+        getSelectionModel().clearSelection();
     }
 
     void setSelected(String tileName) {
-		// 指定投掷筛子后选择的块儿
+        // 指定投掷筛子后选择的块儿
         for (int i = 0; i < content.size(); i++) {
-            if (((LibraryItem)content.get(i)).getName().equals(tileName)) {
+            if (((LibraryItem) content.get(i)).getName().equals(tileName)) {
                 selected = i;
                 return;
             }
         }
-		//TODO
-		//选不了的情况：1. 被用掉了 2.名字错了 3.和骰子颜色不对
-		//跳出弹框
+        //TODO
+        //选不了的情况：1. 被用掉了 2.名字错了 3.和骰子颜色不对
+        //跳出弹框
         // Exception?
     }
 
     String getSelected() {
-	if (0 <= selected && selected < content.size())
-	    return ((LibraryItem)content.get(selected)).getName();
-	else
-	    return null;
+        if (0 <= selected && selected < content.size())
+            return ((LibraryItem) content.get(selected)).getName();
+        else
+            return null;
     }
 
     int getItemSize(String name) {
-	return LibraryItem.tiles.get(name)[0].length;
+        return LibraryItem.tiles.get(name)[0].length;
     }
 
     LibraryItem getItem(String name) {
-	return new LibraryItem(name);
+        return new LibraryItem(name);
     }
 
     static class Coordinate {
-	private int x;
-	private int y;
+        private int x;
+        private int y;
 
-	Coordinate(int x, int y) {
-	    this.x = x;
-	    this.y = y;
-	}
+        Coordinate(int x, int y) {
+            this.x = x;
+            this.y = y;
+        }
 
-	int getX() {
-	    return x;
-	}
+        int getX() {
+            return x;
+        }
 
-	int getY() {
-	    return y;
-	}
+        int getY() {
+            return y;
+        }
 
-	void rotate() {
-		//顺时针转90度
-	    int tmp = y;
-	    y = -x;
-	    x = tmp;
-	}
+        void rotate() {
+            //顺时针转90度
+            int tmp = y;
+            y = -x;
+            x = tmp;
+        }
 
-	void shift(int dx, int dy) {
-	    x += dx;
-	    y += dy;
-	}
+        void shift(int dx, int dy) {
+            x += dx;
+            y += dy;
+        }
 
-	@Override
-	public String toString() {
-	    return "(" + x + "," + y + ")";
-	}
+        @Override
+        public String toString() {
+            return "(" + x + "," + y + ")";
+        }
 
-	@Override
-	public boolean equals(Object o) {
-	    if (this == o) return true;
-	    if (o == null || getClass() != o.getClass()) return false;
-	    Coordinate that = (Coordinate) o;
-	    return x == that.x && y == that.y;
-	}
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (o == null || getClass() != o.getClass()) return false;
+            Coordinate that = (Coordinate) o;
+            return x == that.x && y == that.y;
+        }
 
-	@Override
-	public int hashCode() {
-	    return Objects.hash(x, y);
-	}
+        @Override
+        public int hashCode() {
+            return Objects.hash(x, y);
+        }
 
     }
 
     static class LibraryItem {
-	String name;
-	List<Coordinate> brickCoords; // ordered
-	boolean[] windows; // ith break is window (O)/[ ] here, else X/no pattern here
-	private int rotation = 0; // 0-3
+        String name;
+        List<Coordinate> brickCoords; // ordered
+        boolean[] windows; // ith break is window (O)/[ ] here, else X/no pattern here
+        private int rotation = 0; // 0-3
 
-	LibraryItem(String name) {
-	    this.name = name;
-	    var coordinates = tiles.get(name);
-	    this.brickCoords = fromCoordArrays(coordinates[0], coordinates[1]);
-	    this.windows = new boolean[this.getSize()];
-	    this.setBrick(0); // default all windows except 1st brick
-	    if (name.equals("S1O")) this.setAllWindows(true);
-	}
+        LibraryItem(String name) {
+            this.name = name;
+            var coordinates = tiles.get(name);
+            this.brickCoords = fromCoordArrays(coordinates[0], coordinates[1]);
+            this.windows = new boolean[this.getSize()];
+            this.setBrick(0); // default all windows except 1st brick
+            if (name.equals("S1O")) this.setAllWindows(true);
+        }
 
-	LibraryItem(Placement p) {
-	    name = p.tileName;
-	    var coordinates = tiles.get(name);
-	    this.brickCoords = fromCoordArrays(coordinates[0], coordinates[1]);
-	    this.windows = new boolean[this.getSize()];
-	    this.setBrick(0); // default all windows except 1st brick
-	    if (name.equals("S1O")) this.setAllWindows(true);
-	    for (int k = 0; k < p.getRotation(); k++)
-		this.rotateAndShift();
-	}
+        LibraryItem(Placement p) {
+            name = p.tileName;
+            var coordinates = tiles.get(name);
+            this.brickCoords = fromCoordArrays(coordinates[0], coordinates[1]);
+            this.windows = new boolean[this.getSize()];
+            this.setBrick(0); // default all windows except 1st brick
+            if (name.equals("S1O")) this.setAllWindows(true);
+            for (int k = 0; k < p.getRotation(); k++)
+                this.rotateAndShift();
+        }
 
-	static int[][] l2 = new int[][]{{0, 0}, {0, 1}};
-	static int[][] l3 = new int[][]{{0, 0, 0}, {0, 1, 2}};
-	static int[][] a3 = new int[][]{{0, 1, 1}, {0, 0, 1}};
-	static int[][] s1 = new int[][]{{0}, {0}};
+        static int[][] l2 = new int[][]{{0, 0}, {0, 1}};
+        static int[][] l3 = new int[][]{{0, 0, 0}, {0, 1, 2}};
+        static int[][] a3 = new int[][]{{0, 1, 1}, {0, 0, 1}};
+        static int[][] s1 = new int[][]{{0}, {0}};
 
-	static Map<String, int[][]> tiles = Map.ofEntries
-	    ( // Red
-	     Map.entry("R2", l2),
-	     Map.entry("R3", a3),
-	     Map.entry("R4", new int[][]{{0, 0, 1, 1}, {0, 1, 0, 1}}), // x2
-	     Map.entry("R5", new int[][]{{0, 1, 1, 2, 2}, {0, 0, 1, 0, 1}}),
-	     // Blue
-	     Map.entry("B2", l2),
-	     Map.entry("B3", a3),
-	     Map.entry("B4L", new int[][]{{0, 1, 1, 1}, {0, 0, 1, 2}}),
-	     Map.entry("B4R", new int[][]{{0, 0, 0, 1}, {0, 1, 2, 0}}),
-	     Map.entry("B5", new int[][]{{0, 1, 1, 1, 2}, {0, 0, 1, 2, 0}}),
-	     // Purple
-	     Map.entry("P2", l2),
-	     Map.entry("P3", l3),
-	     Map.entry("P4", new int[][]{{0, 0, 0, 0}, {0, 1, 2, 3}}), // x2
-	     Map.entry("P5", new int[][]{{0, 1, 2, 3, 4}, {0, 0, 0, 0, 0}}),
-	     // Green
-	     Map.entry("G2", l2),
-	     Map.entry("G3", l3), // TODO fix bug
-	     Map.entry("G4L", new int[][]{{0, 1, 1, 1}, {1, 0, 1, 2}}),
-	     Map.entry("G4R", new int[][]{{0, 0, 0, 1}, {0, 1, 2, 1}}),
-	     Map.entry("G5", new int[][]{{0, 1, 1, 1, 2}, {1, 0, 1, 2, 1}}),
-	     // Yellow
-	     Map.entry("Y2", l2),
-	     Map.entry("Y3", a3),
-	     Map.entry("Y4L", new int[][]{{0, 0, 1, 1}, {0, 1, 1, 2}}),
-	     Map.entry("Y4R", new int[][]{{0, 0, 1, 1}, {1, 2, 0, 1}}),
-	     Map.entry("Y5", new int[][]{{0, 0, 1, 2, 2}, {0, 1, 1, 1, 2}}),
-	     // Special tiles ("S" -> Colour.GRAY)
-	     Map.entry("S1X", s1), // [X] fixed
-	     Map.entry("S1O", s1)  // [O] fixed - bonus
-	      );
+        static Map<String, int[][]> tiles = Map.ofEntries
+                ( // Red
+                        Map.entry("R2", l2),
+                        Map.entry("R3", a3),
+                        //Map.entry("R4", new int[][]{{0, 0, 1, 1}, {0, 1, 0, 1}}), // x2
+                        Map.entry("R4a", new int[][]{{0, 0, 1, 1}, {0, 1, 0, 1}}),
+                        Map.entry("R4b", new int[][]{{0, 0, 1, 1}, {0, 1, 0, 1}}),
+                        Map.entry("R5", new int[][]{{0, 1, 1, 2, 2}, {0, 0, 1, 0, 1}}),
+                        // Blue
+                        Map.entry("B2", l2),
+                        Map.entry("B3", a3),
+                        Map.entry("B4L", new int[][]{{0, 1, 1, 1}, {0, 0, 1, 2}}),
+                        Map.entry("B4R", new int[][]{{0, 0, 0, 1}, {0, 1, 2, 0}}),
+                        Map.entry("B5", new int[][]{{0, 1, 1, 1, 2}, {0, 0, 1, 2, 0}}),
+                        // Purple
+                        Map.entry("P2", l2),
+                        Map.entry("P3", l3),
+                        //Map.entry("P4", new int[][]{{0, 0, 0, 0}, {0, 1, 2, 3}}), // x2
+                        Map.entry("P4a", new int[][]{{0, 0, 0, 0}, {0, 1, 2, 3}}),
+                        Map.entry("P4b", new int[][]{{0, 0, 0, 0}, {0, 1, 2, 3}}),
+                        Map.entry("P5", new int[][]{{0, 1, 2, 3, 4}, {0, 0, 0, 0, 0}}),
+                        // Green
+                        Map.entry("G2", l2),
+                        Map.entry("G3", l3), // TODO fix bug
+                        Map.entry("G4L", new int[][]{{0, 1, 1, 1}, {1, 0, 1, 2}}),
+                        Map.entry("G4R", new int[][]{{0, 0, 0, 1}, {0, 1, 2, 1}}),
+                        Map.entry("G5", new int[][]{{0, 1, 1, 1, 2}, {1, 0, 1, 2, 1}}),
+                        // Yellow
+                        Map.entry("Y2", l2),
+                        Map.entry("Y3", a3),
+                        Map.entry("Y4L", new int[][]{{0, 0, 1, 1}, {0, 1, 1, 2}}),
+                        Map.entry("Y4R", new int[][]{{0, 0, 1, 1}, {1, 2, 0, 1}}),
+                        Map.entry("Y5", new int[][]{{0, 0, 1, 2, 2}, {0, 1, 1, 1, 2}}),
+                        // Special tiles ("S" -> Colour.GRAY)
+                        Map.entry("S1X", s1), // [X] fixed
+                        Map.entry("S1O", s1)  // [O] fixed - bonus
+                );
 
-	String getName() {
-	    return this.name;
-	}
+        String getName() {
+            return this.name;
+        }
 
-	int getSize() {
-	    return this.brickCoords.size();
-	}
+        int getSize() {
+            return this.brickCoords.size();
+        }
 
-	int getRotation() {
-	    return this.rotation;
-	}
+        int getRotation() {
+            return this.rotation;
+        }
 
-	void rotate() {
-	    for (Coordinate c : brickCoords)
-		c.rotate();
-	    rotation = (rotation + 1) % 4;
-	}
+        void rotate() {
+            for (Coordinate c : brickCoords)
+                c.rotate();
+            rotation = (rotation + 1) % 4;
+        }
 
-	void rotateAndShift() {
-	    Coordinate ll0 = getBBoxLL();
-	    rotate();
-	    Coordinate ll1 = getBBoxLL();
-	    shift(ll0.getX() - ll1.getX(), ll0.getY() - ll1.getY());
-	}
+        void rotateAndShift() {
+            Coordinate ll0 = getBBoxLL();
+            rotate();
+            Coordinate ll1 = getBBoxLL();
+            shift(ll0.getX() - ll1.getX(), ll0.getY() - ll1.getY());
+        }
 
-	void shift(int dx, int dy) {
-	    for (Coordinate c : brickCoords)
-		c.shift(dx, dy);
-	}
+        void shift(int dx, int dy) {
+            for (Coordinate c : brickCoords)
+                c.shift(dx, dy);
+        }
 
-	static List<Coordinate> fromCoordArrays(int[] xCoords, int[] yCoords) {
-	    List<Coordinate> coordinates = new ArrayList<>();
-	    for (int i = 0; i < xCoords.length; i++) {
-		coordinates.add(new Coordinate(xCoords[i], yCoords[i]));
-	    }
-	    return coordinates;
-	}
+        static List<Coordinate> fromCoordArrays(int[] xCoords, int[] yCoords) {
+            List<Coordinate> coordinates = new ArrayList<>();
+            for (int i = 0; i < xCoords.length; i++) {
+                coordinates.add(new Coordinate(xCoords[i], yCoords[i]));
+            }
+            return coordinates;
+        }
 
-	Coordinate getBBoxLL() {
-	    List<Coordinate> coordinates = this.brickCoords;
-	    int minX = coordinates.stream().mapToInt(Coordinate::getX).min().orElse(Integer.MAX_VALUE);
-	    int minY = coordinates.stream().mapToInt(Coordinate::getY).min().orElse(Integer.MAX_VALUE);
-	    return new Coordinate(minX, minY);
-	}
+        Coordinate getBBoxLL() {
+            List<Coordinate> coordinates = this.brickCoords;
+            int minX = coordinates.stream().mapToInt(Coordinate::getX).min().orElse(Integer.MAX_VALUE);
+            int minY = coordinates.stream().mapToInt(Coordinate::getY).min().orElse(Integer.MAX_VALUE);
+            return new Coordinate(minX, minY);
+        }
 
-	Coordinate getBBoxTR() {
-	    List<Coordinate> coordinates = this.brickCoords;
-	    int maxX = coordinates.stream().mapToInt(Coordinate::getX).max().orElse(Integer.MIN_VALUE);
-	    int maxY = coordinates.stream().mapToInt(Coordinate::getY).max().orElse(Integer.MIN_VALUE);
-	    return new Coordinate(maxX, maxY);
-	}
+        Coordinate getBBoxTR() {
+            List<Coordinate> coordinates = this.brickCoords;
+            int maxX = coordinates.stream().mapToInt(Coordinate::getX).max().orElse(Integer.MIN_VALUE);
+            int maxY = coordinates.stream().mapToInt(Coordinate::getY).max().orElse(Integer.MIN_VALUE);
+            return new Coordinate(maxX, maxY);
+        }
 
-	int getX(int i) {
-	    return this.brickCoords.get(i).getX();
-	}
+        int getX(int i) {
+            return this.brickCoords.get(i).getX();
+        }
 
-	int getY(int i) {
-	    return this.brickCoords.get(i).getY();
-	}
+        int getY(int i) {
+            return this.brickCoords.get(i).getY();
+        }
 
-	Color getFXColor() {
-	    if (this.name.startsWith("S"))
-		return Colour.GRAY.getFXColor();
-	    return Colour.getColour(this.name.substring(0, 1)).getFXColor();
-	}
+        Color getFXColor() {
+            if (this.name.startsWith("S"))
+                return Colour.GRAY.getFXColor();
+            return Colour.getColour(this.name.substring(0, 1)).getFXColor();
+        }
 
-	void setBrick(int i) {
-	    for (int j = 0; j < this.getSize(); j++)
-		windows[j] = (j != i);
-	}
+        void setBrick(int i) {
+            for (int j = 0; j < this.getSize(); j++)
+                windows[j] = (j != i);
+        }
 
-	void setAllWindows(boolean on) {
-	    for (int j = 0; j < this.getSize(); j++) {
-		windows[j] = on;
-	    }
-	}
+        void setAllWindows(boolean on) {
+            for (int j = 0; j < this.getSize(); j++) {
+                windows[j] = on;
+            }
+        }
     }
 
 }

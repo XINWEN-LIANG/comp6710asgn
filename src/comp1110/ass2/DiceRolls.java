@@ -123,10 +123,9 @@ public class DiceRolls {
     public boolean pick(Dice colour) {
         // 回合第三步的 其他玩家选取颜色的行为
         // return表示是否有该颜色
-
         // Check if there is at least one available dice of the selected color is not used
         for (int i = 0; i < 5; i++) {
-            if (diceUsed[i] == false && rollResult[i] == colour) {
+            if (!diceUsed[i] && rollResult[i] == colour) {
                 return true;
             }
         }
