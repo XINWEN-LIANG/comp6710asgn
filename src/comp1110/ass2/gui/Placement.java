@@ -1,5 +1,7 @@
 package comp1110.ass2.gui;
 
+import comp1110.ass2.Tile;
+
 import java.util.Arrays;
 
 public class Placement {
@@ -77,5 +79,4 @@ public class Placement {
             windows[i] = false;
         }
     }
-
 }

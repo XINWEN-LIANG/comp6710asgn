@@ -14,8 +14,20 @@ public class Player {
     public Player(int playerNumber, PlayerSheet playerSheet, DiceRolls diceResult) {
         this.playerNumber = playerNumber;
         this.playerSheet = playerSheet;
-        this.diceResult = diceResult;
+        this.diceResult = new DiceRolls();
         this.score = 0;
+    }
+
+    public int getPlayerNumber() {
+        return playerNumber;
+    }
+
+    public int getScore() {
+        return score;
+    }
+
+    public PlayerSheet getPlayerSheet() {
+        return playerSheet;
     }
 
     /**
@@ -49,28 +61,28 @@ public class Player {
         return false;
     }
 
-    public List<String> getAvailableTiles(FacadeSheet facadeSheet) {
-        List<String> availableTiles = new ArrayList<>();
-        for (Tile tile : Tile.values()) {
-            // 获取 Tile 的颜色
-            Colour colour = tile.getColor();
-
-            // 确定所需的骰子数量
-            int requiredAmount = tile.name.charAt(1) - '0';
-
-            // 检查该 Tile 是否在有限使用区域，并且是否已被使用
-            boolean isFinite = requiredAmount > 3;
-            if (isFinite && facadeSheet.isUsed(tile.getX(), tile.getY())) {
-                continue; // 该 Tile 已被使用，无法再选择
-            }
-
-            // 检查当前玩家是否有足够数量的骰子
-            if (diceResult.checkAmount(colour, requiredAmount)) {
-                availableTiles.add(tile.name);
-            }
-        }
-        return availableTiles;
-    }
+//    public List<String> getAvailableTiles(FacadeSheet facadeSheet) {
+//        List<String> availableTiles = new ArrayList<>();
+//        for (Tile tile : Tile.values()) {
+//            // 获取 Tile 的颜色
+//            Colour colour = tile.getColor();
+//
+//            // 确定所需的骰子数量
+//            int requiredAmount = tile.name.charAt(1) - '0';
+//
+//            // 检查该 Tile 是否在有限使用区域，并且是否已被使用
+//            boolean isFinite = requiredAmount > 3;
+//            if (isFinite && facadeSheet.isUsed(tile.getX(), tile.getY())) {
+//                continue; // 该 Tile 已被使用，无法再选择
+//            }
+//
+//            // 检查当前玩家是否有足够数量的骰子
+//            if (diceResult.checkAmount(colour, requiredAmount)) {
+//                availableTiles.add(tile.name);
+//            }
+//        }
+//        return availableTiles;
+//    }
 
     /**
      * Draw the selected tile on the player sheet.
@@ -84,8 +96,8 @@ public class Player {
         //根据放置的方块旋转，先转再放，以最左下角的点坐标印上去
 
         // Rotate first and get rotated shape
-        tile.rotateTimes(rotateTimes);
-        int[][] shape = tile.getShape();
+//        tile.rotateTimes(rotateTimes);
+        int[][] shape = tile.rotateTimes(rotateTimes);
         // Get the height and width of tile and building
         int shapeHeight = shape.length;
         int shapeWidth = shape[0].length;
@@ -102,11 +114,11 @@ public class Player {
 
         boolean support = false;
         // Iterate all grid in the selected tile
-        for (int i = shapeHeight - 1; i >= 0; i--) {
+        for (int i = 0; i < shapeHeight; i++) {
             for (int j = 0; j < shapeWidth; j++) {
                 if (shape[i][j] == 1) { // Only check if the grid has occupied
-                    int placeRow = x + i;
-                    int placeCol = y + j;
+                    int placeRow = y + i;
+                    int placeCol = x + j;
 
                     // Check of overlapping
                     if (building[placeRow][placeCol] != ' ') {
@@ -130,8 +142,8 @@ public class Player {
         for (int i = 0; i < shapeHeight; i++) {
             for (int j = 0; j < shapeWidth; j++) {
                 if (shape[i][j] == 1) {
-                    int boardRow = x + i;
-                    int boardCol = y + j;
+                    int boardRow = y + i;
+                    int boardCol = x + j;
                     building[boardRow][boardCol] = 'X'; // No need to consider the char at this stage so use 'X'
                 }
             }

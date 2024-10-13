@@ -62,11 +62,15 @@ public class GameGUI extends BorderPane {
     private Consumer<String> onConfirm;
     private Consumer<String> onPass;
     private Consumer<String> onGameAction;
-    //private Consumer<String> onReroll;
-    //private Consumer<String> onColourChange;
+    private Consumer<String> onReroll;
+    private Consumer<String> onColourChange;
 
     private Placement candidate = null;
     private int candidate_index = -1;
+
+    public Placement getCandidate() {
+        return candidate;
+    }
 
     private void makeSetupControls() {
         VBox controls = new VBox();
@@ -109,7 +113,7 @@ public class GameGUI extends BorderPane {
                 doStart(0, gameString, isAI);
             } else if (np_selected != null) {
                 int n = (Integer) np_selected.getUserData();
-                // System.out.println("selected " + n + " players");
+                //System.out.println("selected " + n + " players");
                 doStart(n, null, isAI);
             }
         });
@@ -174,12 +178,12 @@ public class GameGUI extends BorderPane {
         controls.setHgap(3);
         controls.setVgap(3);
         controls.setPadding(new Insets(3, 3, 3, 3));
-        // b_reroll = new Button("Reroll");
-        // controls.add(b_reroll, 0, 0);
-        // b_reroll.setOnAction((e) -> {
-        // 	if (onReroll != null)
-        // 	    onReroll.accept(b_reroll.getText());
-        //     });
+         b_reroll = new Button("Reroll");
+         controls.add(b_reroll, 0, 0);
+         b_reroll.setOnAction((e) -> {
+         	if (onReroll != null)
+         	    onReroll.accept(b_reroll.getText());
+             });
         b_confirm = new Button("Confirm (player #)");
         controls.add(b_confirm, 0, 1);
         b_confirm.setOnAction((e) -> {
@@ -192,6 +196,7 @@ public class GameGUI extends BorderPane {
                 showState();
             } else if (onConfirm != null) {
                 onConfirm.accept(b_confirm.getText());
+                showState();
             }
         });
         b_pass = new Button("Pass (player #)");
@@ -199,6 +204,7 @@ public class GameGUI extends BorderPane {
         b_pass.setOnAction((e) -> {
             if (onPass != null) {
                 onPass.accept(b_pass.getText());
+                showState();
             }
         });
         b_colour_change = new MenuButton("Action...");
@@ -226,6 +232,10 @@ public class GameGUI extends BorderPane {
         if (i >= 0) {
             player_view.show(i);
         }
+    }
+
+    public void updateBuilding() {
+        showState();
     }
 
     private void makeMainLayout() {
@@ -342,7 +352,6 @@ public class GameGUI extends BorderPane {
         library_view.setBorder(boxBorder);
         library_view.setPadding(new Insets(2, 2, 2, 2));
         library_view.setOnSelectionChanged((tile) -> {
-            //TODO 选择tile，点击以后就调用了这个方法
             if (tile != null) {
                 candidate = new Placement(tile, library_view.getItemSize(tile), 0, 0, 0);
                 if (tile.equals("S1O")) candidate.setNoBrick();
@@ -352,7 +361,7 @@ public class GameGUI extends BorderPane {
             }
             if (onTileSelected != null)
                 onTileSelected.accept(tile);
-            showState();
+            updateBuilding();
         });
         right.getChildren().add(library_view);
         price_view = new FlowPane();
@@ -562,6 +571,16 @@ public class GameGUI extends BorderPane {
     }
 
     /**
+     * Set the player whose score sheet should be shown in the left part
+     * of the GUI.
+     *
+     * @param player The player to display (0 to number of players - 1).
+     */
+    public void setSelectedPlayer(int player) {
+        player_selector.getSelectionModel().select(player);
+    }
+
+    /**
      * Set the list of actions to appear in the "Action..." menu.
      */
     public void setAvailableActions(List<String> actions) {
@@ -571,6 +590,7 @@ public class GameGUI extends BorderPane {
             act.setOnAction((e) -> {
                 if (onGameAction != null)
                     onGameAction.accept(act.getText());
+                showState();
             });
             b_colour_change.getItems().add(act);
         }
@@ -635,7 +655,10 @@ public class GameGUI extends BorderPane {
      * currently selected dice.
      */
     public void setOnDiceSelectionChanged(IntConsumer handler) {
-        dice_view.selectors().setOnSelectionChanged(handler);
+        dice_view.selectors().setOnSelectionChanged((i) -> {
+            handler.accept(i);
+            showState();
+        });
     }
 
     /**
@@ -649,7 +672,10 @@ public class GameGUI extends BorderPane {
      * of currently selected tracks.
      */
     public void setOnTrackSelectionChanged(IntConsumer handler) {
-        player_view.getTrackSelectors().setOnSelectionChanged(handler);
+        player_view.getTrackSelectors().setOnSelectionChanged((i) -> {
+            handler.accept(i);
+            showState();
+        });
     }
 
     /**
@@ -681,23 +707,23 @@ public class GameGUI extends BorderPane {
         onGameAction = handler;
     }
 
-    // /**
-    //  * Set the event handler to be called when the "Reroll" button is
-    //  * pressed. The event handler will receive one argument, which is
-    //  * the current label of the button.
-    //  */
-    // public void setOnReroll(Consumer<String> handler) {
-    // 	onReroll = handler;
-    // }
+     /**
+      * Set the event handler to be called when the "Reroll" button is
+      * pressed. The event handler will receive one argument, which is
+      * the current label of the button.
+      */
+     public void setOnReroll(Consumer<String> handler) {
+     	onReroll = handler;
+     }
 
-    // /**
-    //  * Set the event handler to be called when an item from the "Change"
-    //  * menu button is select The event handler will receive one argument,
-    //  * which is the label of the item (i.e., one of "to Red", "to Blue",
-    //  * etc)
-    //  */
-    // public void setOnColourChange(Consumer<String> handler) {
-    // 	onColourChange = handler;
-    // }
+     /**
+      * Set the event handler to be called when an item from the "Change"
+      * menu button is select The event handler will receive one argument,
+      * which is the label of the item (i.e., one of "to Red", "to Blue",
+      * etc)
+      */
+     public void setOnColourChange(Consumer<String> handler) {
+     	onColourChange = handler;
+     }
 
 }

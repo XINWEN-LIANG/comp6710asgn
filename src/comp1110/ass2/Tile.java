@@ -4,8 +4,6 @@ import comp1110.ass2.gui.Colour;
 
 import java.util.Arrays;
 
-import static java.lang.System.arraycopy;
-
 public enum Tile {
     R2("R2", Colour.RED, new int[][]{{1}, {1}}),
     R3("R3", Colour.RED, new int[][]{{0, 1}, {1, 1}}),
@@ -92,13 +90,19 @@ public enum Tile {
      * @return a copy of the 2D array representing the facade's shape.
      */
     public int[][] getShape() {
-        return shape;
+        int[][] copy = new int[shape.length][];
+        for (int i = 0; i < shape.length; i++) {
+            copy[i] = Arrays.copyOf(shape[i], shape[i].length);
+        }
+        return copy;
     }
 
     /**
      * Rotates the facade clockwise by 90 degrees.
+     *
+     * @return
      */
-    public void rotate() {
+    public int[][] rotate(int[][] shape) {
         //TODO: D2C stage
         int rows = shape.length;
         int cols = shape[0].length;
@@ -109,7 +113,7 @@ public enum Tile {
                 rotatedShape[j][rows - 1 - i] = shape[i][j];
             }
         }
-        arraycopy(rotatedShape, 0, shape, 0, rotatedShape.length);
+        return rotatedShape;
     }
 
     /**
@@ -117,15 +121,26 @@ public enum Tile {
      *
      * @param times the number of 90-degree clockwise rotations to apply.
      */
-    public void rotateTimes(int times) {
-        //TODO: D2C stage
+    public int[][] rotateTimes(int times) {
+        int[][] currentShape = getShape();
         for (int i = 0; i < times % 4; i++) {
-            rotate();
+            currentShape = rotate(currentShape);
         }
+        return currentShape;
     }
 
     public static void main(String[] args) {
         Tile tile = Tile.B5;
+
+
+        for (int i = 0; i < tile.getShape().length; i++) {
+            for (int j = 0; j < tile.getShape()[i].length; j++) {
+                System.out.print(tile.getShape()[i][j] + " ");
+            }
+            System.out.println();  // 换行
+        }
+
+
         System.out.println("Original shape of tile:");
         for (int[] row : tile.getShape()) {
             System.out.println(Arrays.toString(row));

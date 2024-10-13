@@ -88,7 +88,7 @@ public class LibraryView extends ListView<Object> {
     void show(List<String> tileNames) {
         content.clear();
         for (var name : tileNames) {
-            System.out.println(name);
+            // System.out.println(name);
             content.add(new LibraryItem(name));
         }
     }
@@ -181,7 +181,7 @@ public class LibraryView extends ListView<Object> {
 
     }
 
-    static class LibraryItem {
+    public static class LibraryItem {
         String name;
         List<Coordinate> brickCoords; // ordered
         boolean[] windows; // ith break is window (O)/[ ] here, else X/no pattern here
@@ -196,7 +196,7 @@ public class LibraryView extends ListView<Object> {
             if (name.equals("S1O")) this.setAllWindows(true);
         }
 
-        LibraryItem(Placement p) {
+        public LibraryItem(Placement p) {
             name = p.tileName;
             var coordinates = tiles.get(name);
             this.brickCoords = fromCoordArrays(coordinates[0], coordinates[1]);

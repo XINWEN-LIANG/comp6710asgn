@@ -2,6 +2,7 @@ package comp1110.ass2;
 
 import comp1110.ass2.gui.Colour;
 
+import java.util.List;
 import java.util.Random;
 
 public class DiceRolls {
@@ -9,7 +10,7 @@ public class DiceRolls {
      * Represents all the results of the dice rolls in the current turn for a player.
      */
 
-    enum Dice {
+    public enum Dice {
         Red(Colour.RED),
         Blue(Colour.BLUE),
         Purple(Colour.PURPLE),
@@ -90,6 +91,10 @@ public class DiceRolls {
         return rollResult;
     }
 
+    public Dice[] getRollResult() {
+        return rollResult;
+    }
+
     /**
      * Consumes a certain number of dice of a specific color to select facades.
      *
@@ -138,10 +143,12 @@ public class DiceRolls {
      * @param index The index of the dice to be re-rolled in the rollResult array.
      * @return The new Dice color after re-rolling.
      */
-    public Dice reRoll(int index) {
-        DiceRolls diceRolls = new DiceRolls();
-        diceRolls.roll();
-        return rollResult[index];
+    public void reRoll(List<Integer> index) {
+        for (int i : index) {
+            // 重新投每个指定的骰子
+            rollResult[i] = Dice.values()[random.nextInt(6)];
+            diceUsed[i] = false;
+        }
     }
 
     /**
@@ -153,7 +160,7 @@ public class DiceRolls {
      */
     public void changeColour(Colour originalColor, Colour targetColor) {
         for (int i = 0; i < rollResult.length; i++) {
-            if (rollResult[i].color == originalColor && diceUsed[i] == false) {
+            if (rollResult[i].color == originalColor && !diceUsed[i]) {
                 rollResult[i] = Dice.valueOf(String.valueOf(targetColor).toUpperCase());
                 break; // Change only one dice
             }

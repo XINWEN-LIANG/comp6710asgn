@@ -13,31 +13,15 @@ public class PlayerSheet {
      */
     public PlayerSheet() {
         this.building = new char[9][5];
-        this.template();
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 5; j++) {
+                building[i][j] = ' '; // 初始状态为空白
+            }
+        }
         this.abilityTracks = new AbilityTrack[]{
                 RED, BLUE, PURPLE, GREEN, YELLOW
         };
         this.score = 0;
-    }
-
-    /**
-     * Use a template to overwrite current building with B3 and G4L
-     */
-    private void template() {
-        for (int i = 0; i < building.length; i++) {
-            for (int j = 0; j < building[i].length; j++) {
-                building[i][j] = ' ';
-            }
-        }
-        //According to the D2C requirements to put B3
-        building[8][0] = 'X';
-        building[7][0] = 'O';
-        building[8][1] = 'O';
-        //According to the D2C requirements to put G4L
-        building[7][3] = 'O';
-        building[8][4] = 'X';
-        building[7][4] = 'O';
-        building[6][4] = 'O';
     }
 
     public char[][] getBuilding() {
@@ -72,7 +56,8 @@ public class PlayerSheet {
      * @param x The x-coordinate of the grid to mark.
      * @param y The y-coordinate of the grid to mark.
      */
-    public void markX(int x, int y) {
+    public void markGrid(int x, int y) {
+        building[y][x] = 'X';
     }
 
     /**

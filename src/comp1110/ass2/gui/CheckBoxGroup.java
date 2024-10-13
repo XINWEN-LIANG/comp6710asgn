@@ -43,6 +43,17 @@ public class CheckBoxGroup {
         return sel;
     }
 
+    public void setSelectedDice(List<Integer> indices) {
+        inhibitSelectionEvent = true; // 禁止触发选择事件，以避免不必要的回调
+        clearSelection(); // 先清除所有的选择状态
+        for (int index : indices) {
+            if (index >= 0 && index < selectors.length) {
+                selectors[index].setSelected(true);
+            }
+        }
+        inhibitSelectionEvent = false; // 允许触发选择事件
+    }
+
     public void enableRange(int from, int to) {
         for (int i = from; i < to; i++) {
             this.selectors[i].setDisable(false);
