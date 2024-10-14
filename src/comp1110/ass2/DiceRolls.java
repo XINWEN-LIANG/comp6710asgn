@@ -1,45 +1,95 @@
 package comp1110.ass2;
 
-import comp1110.ass2.gui.Colour;
-
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 public class DiceRolls {
     /**
-     * Represents all the results of the dice rolls in the current turn for a player.
+     * Represents all the results of the dice rolls in the current turn for a
+     * player.
      */
 
-    public enum Dice {
-        Red(Colour.RED),
-        Blue(Colour.BLUE),
-        Purple(Colour.PURPLE),
-        Green(Colour.GREEN),
-        Yellow(Colour.YELLOW),
-        White(Colour.WHITE);
-        public final Colour color;
+    Dice[] diceArray;
+    boolean[] diceSelection;
+    int diceCount;
+    private Random randomizer = new Random();
 
-        Dice(Colour color) {
-            this.color = color;
-        }
+    public DiceRolls(Dice[] dices) { // debug only
+        this.diceCount = dices.length;
+        this.diceArray = Arrays.copyOf(dices, diceCount);
+        this.diceSelection = new boolean[dices.length];
+    }
 
-        public Colour getColor() {
-            return this.color;
+    public DiceRolls(int diceCount) {
+        this.diceCount = diceCount;
+        this.diceArray = new Dice[diceCount];
+        this.diceSelection = new boolean[diceCount];
+    }
+
+    public int getDiceCount() {
+        return this.diceCount;
+    }
+
+    public List<GameColor> getDiceColors() {
+        return Arrays.stream(this.diceArray).map(Dice::getColor).collect(Collectors.toUnmodifiableList());
+    }
+
+    public boolean[] getDiceSelection() {
+        return Arrays.copyOf(this.diceSelection, diceCount);
+    }
+
+    public void setDiceSelection(boolean[] selection) {
+        if (selection.length < this.diceCount)
+            return;
+        for (int i = 0; i < this.diceCount; i++) {
+            this.diceSelection[i] = selection[i];
         }
     }
 
-    private Player player;
-    private Dice[] rollResult;
-    private boolean[] diceUsed;
-    private static final Random random = new Random();
-
-    public DiceRolls() {
-        rollResult = new Dice[5];
-        diceUsed = new boolean[5];
+    public void setDiceSelection(List<Boolean> selection) {
+        if (selection.size() < this.diceCount)
+            return;
+        for (int i = 0; i < this.diceCount; i++) {
+            if (selection.get(i) != null)
+                this.diceSelection[i] = selection.get(i);
+        }
     }
 
-    public Dice[] getDiceShow() {
-        return this.roll();
+    public Map<GameColor, Integer> analyzeSelection() {
+        int whiteCount = 0;
+        HashMap<GameColor, Integer> colorMap = new HashMap<>();
+        for (GameColor color : GameColor.values())
+            colorMap.put(color, 0);
+
+        for (int i = 0; i < this.diceCount; i++) {
+            if (this.diceSelection[i]) {
+                GameColor diceColor = this.diceArray[i].getColor();
+                if (diceColor == GameColor.WHITE)
+                    whiteCount++;
+                else
+                    colorMap.put(diceColor, colorMap.get(diceColor) + 1);
+            }
+        }
+        for (GameColor color : GameColor.values())
+            colorMap.put(color, colorMap.get(color) + whiteCount);
+
+        return colorMap;
+    }
+
+    public Map<GameColor, Integer> applySelection(boolean[] selection) {
+        this.applySelection(selection);
+        return this.analyzeSelection();
+    }
+
+    public Map<GameColor, Integer> applySelection(List<Boolean> selection) {
+        this.applySelection(selection);
+        return this.analyzeSelection();
     }
 
     /**
@@ -49,50 +99,57 @@ public class DiceRolls {
      * @param requiredAmount The number of that colored dice required
      * @return
      */
-    public boolean checkAmount(Colour color, int requiredAmount) {
-        int colorCount = 0; //The number of dices in the selected color
-        int whiteCount = 0; //The number of dices in white
-
-        for (Dice dice : rollResult) {
-            if (dice == null) {
-                continue; // 如果 dice 为 null，跳过当前循环，防止空指针异常
-            }
-
-            // Check if the dice is white
-            if (dice == Dice.White) {
-                whiteCount++;
-            }
-            // Check if current dice is the same with selected color
-            else if (dice.getColor() == color) {
+    public boolean checkAmount(GameColor color, int requiredAmount) {
+        int colorCount = 0; // The number of dices in the selected color
+        // int whiteCount = 0; // The number of dices in white
+        for (Dice dice : this.diceArray) {
+            // Check if current dice is the same with selected color or white
+            if (dice.getColor() == GameColor.WHITE || dice.getColor() == color)
                 colorCount++;
-            }
         }
-
         // Check if total available dices are greater than required amount
-        return colorCount + whiteCount >= requiredAmount;
+        return colorCount >= requiredAmount;
     }
 
     /**
      * Roll a set of dice and returns the result.
-     *
-     * @return An array of Dice representing the result of the roll.
      */
-    public Dice[] roll() {
-//        // 产生一组投骰子结果
-//        Dice[] result = new Dice[5];
-//        // 遍历，随机
-//        return result;
-        Dice[] result = new Dice[5];
-        for (int i = 0; i < result.length; i++) {
-            result[i] = Dice.values()[random.nextInt(6)];
-            diceUsed[i] = false;
+    public List<GameColor> roll() {
+        for (int i = 0; i < this.diceCount; i++) {
+            this.diceArray[i].randomColor(this.randomizer);
+            this.diceSelection[i] = false;
         }
-        rollResult = result;
-        return rollResult;
+        return this.getDiceColors();
     }
 
-    public Dice[] getRollResult() {
-        return rollResult;
+    /**
+     * Re-rolls a specific dice at the given index and returns the new color of that
+     * dice.
+     *
+     * @param index The index of the dice to be re-rolled in the rollResult array.
+     */
+
+    public void reRoll(int index) {
+        if (index >= this.diceCount)
+            return;
+        this.diceArray[index].randomColor(this.randomizer);
+    }
+
+    /**
+     * Ability: Color Change
+     * Changes the color of a specific dice in the roll result.
+     *
+     * @param originalColor The original color of the dice to be changed.
+     * @param targetColor   The new target color player wants to change.
+     * @param amount        The amount of dices to change.
+     */
+    public void changeColour(GameColor originalColor, GameColor targetColor, int amount) {
+        for (int i = 0; i < this.diceCount && amount > 0; i++) {
+            if (this.diceArray[i].getColor() == originalColor) {
+                this.diceArray[i].setColor(targetColor);
+                amount--;
+            }
+        }
     }
 
     /**
@@ -102,6 +159,7 @@ public class DiceRolls {
      * @param colour The color of the dice to be used.
      * @return True if the dice were successfully used; false otherwise.
      */
+    @Deprecated
     public boolean use(Tile tile, Dice colour) {
         // 根据若干个某颜色骰子，用于选facades
         // 需要记录已消耗的颜色点数
@@ -110,9 +168,9 @@ public class DiceRolls {
         int usedDice = 0;
         // Check if there are enough available dices (color + white)
         for (int i = 0; i < 5 && usedDice < requiredAmount; i++) {
-            if (diceUsed[i] == false &&
-                    (rollResult[i] == colour || rollResult[i] == Dice.White)) {
-                diceUsed[i] = true; // Mark the dice as used
+            if (diceSelection[i] == false &&
+                    (this.diceArray[i] == colour || this.diceArray[i].getColor() == GameColor.WHITE)) {
+                diceSelection[i] = true; // Mark the dice as used
                 usedDice++;
             }
         }
@@ -123,47 +181,21 @@ public class DiceRolls {
      * Allows other players to pick a dice of a specific color.
      *
      * @param colour The color of the dice to be picked.
-     * @return True if the dice of the specified color is available; false otherwise.
+     * @return True if the dice of the specified color is available; false
+     *         otherwise.
      */
+    @Deprecated
     public boolean pick(Dice colour) {
         // 回合第三步的 其他玩家选取颜色的行为
         // return表示是否有该颜色
-        // Check if there is at least one available dice of the selected color is not used
+        // Check if there is at least one available dice of the selected color is not
+        // used
         for (int i = 0; i < 5; i++) {
-            if (!diceUsed[i] && rollResult[i] == colour) {
+            if (!diceSelection[i] && this.diceArray[i] == colour) {
                 return true;
             }
         }
         return false;
     }
 
-    /**
-     * Re-rolls a specific dice at the given index and returns the new color of that dice.
-     *
-     * @param index The index of the dice to be re-rolled in the rollResult array.
-     * @return The new Dice color after re-rolling.
-     */
-    public void reRoll(List<Integer> index) {
-        for (int i : index) {
-            // 重新投每个指定的骰子
-            rollResult[i] = Dice.values()[random.nextInt(6)];
-            diceUsed[i] = false;
-        }
-    }
-
-    /**
-     * Ability: Color Change
-     * Changes the color of a specific dice in the roll result.
-     *
-     * @param originalColor The original color of the dice to be changed.
-     * @param targetColor   The new target color player wants to change.
-     */
-    public void changeColour(Colour originalColor, Colour targetColor) {
-        for (int i = 0; i < rollResult.length; i++) {
-            if (rollResult[i].color == originalColor && !diceUsed[i]) {
-                rollResult[i] = Dice.valueOf(String.valueOf(targetColor).toUpperCase());
-                break; // Change only one dice
-            }
-        }
-    }
 }
