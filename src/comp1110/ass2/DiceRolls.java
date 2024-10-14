@@ -1,12 +1,10 @@
 package comp1110.ass2;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 public class DiceRolls {
@@ -92,6 +90,23 @@ public class DiceRolls {
         return this.analyzeSelection();
     }
 
+    public boolean setSelectionByTile(FacadeTile tile) {
+        int requiredAmount = tile.getBlockCount();
+        boolean[] selection = new boolean[this.diceCount];
+        for (int i = 0; i < this.diceCount; i++) {
+            if (this.diceArray[i].getColor() == tile.getColor() && requiredAmount > 0) {
+                requiredAmount--;
+                selection[i] = true;
+            }
+        }
+
+        if (requiredAmount > 0)
+            return false;
+
+        System.arraycopy(selection, 0, this.diceSelection, 0, this.diceCount);
+        return true;
+    }
+
     /**
      * Check if there are enough dice to select the selected facade
      *
@@ -160,7 +175,7 @@ public class DiceRolls {
      * @return True if the dice were successfully used; false otherwise.
      */
     @Deprecated
-    public boolean use(Tile tile, Dice colour) {
+    public boolean use(FacadeTile tile, Dice colour) {
         // 根据若干个某颜色骰子，用于选facades
         // 需要记录已消耗的颜色点数
         // return表示是否成功消耗

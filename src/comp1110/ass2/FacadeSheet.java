@@ -1,55 +1,69 @@
 package comp1110.ass2;
 
+import java.util.Map;
 import java.util.HashMap;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import comp1110.ass2.configuration.FacadeSheetConfig;
 
 public class FacadeSheet {
-    private boolean[][] finiteFacade;
-    // A 2D array representing a facade, use boolean to show that if it has been used
+    // private boolean[][] finiteFacade = new boolean[5][3];
+    // A 2D array representing a facade
+    // use boolean to show that if it has been used
 
-    /**
-     * Constructor for the FacadeSheet.
-     * The element in boolean array defaults to false so the constructor can be empty
-     */
-    public FacadeSheet() {
-        finiteFacade = new boolean[5][3];
+    Map<FacadeTile, Integer> tileCount = new HashMap<>(); // > 0 for remain count, -1 for infinite.
+    Map<FacadeTile, Integer> tileOriginalCount = new HashMap<>(); // > 0 for remain count, -1 for infinite.
+
+    public FacadeSheet(FacadeTile[] tiles, int[] tileCount) {
+        int arrayLength = Math.min(tiles.length, tileCount.length);
+        for (int index = 0; index < arrayLength; index++) {
+            this.tileCount.put(tiles[index], tileCount[index]);
+            this.tileOriginalCount.put(tiles[index], tileCount[index]);
+        }
     }
 
     /**
-     * Marks a specific position on the facade as used.
-     *
-     * @param x The x-coordinate of the finiteFacade position.
-     * @param y The y-coordinate of the finiteFacade position.
-     * @return True if the position was successfully marked as used; false if it was already used.
+     * 
+     * @param tile
+     * @return Whether the use action is successful (fail if count == 0).
      */
-    public boolean use(int x, int y){
-        //用掉了第几行第几个
-        //用掉以后打叉
-        if (x < 0 || x >= 3 || y < 0 || y >= 5) { // Check the boarder
+    public boolean use(FacadeTile tile) {
+        int count = this.tileCount.getOrDefault(tile, 0);
+        if (count > 0) {
+            this.tileCount.put(tile, count - 1);
+            return true;
+        } else if (count < 0) { // infinite
+            return true;
+        } else {
             return false;
         }
-
-        if (finiteFacade[x][y]) {
-            return false;
-        }
-
-        finiteFacade[x][y] = true; // Mark the position as used
-        return finiteFacade[x][y];
     }
 
-    /**
-     * Checks if a specific position on the facade has already been used.
-     *
-     * @param x The x-coordinate of the finiteFacade position.
-     * @param y The y-coordinate of the finiteFacade position.
-     * @return True if the position is used
-     */
-    public boolean isUsed(int x, int y){
-        //实际为了useAgain服务
-        if (x < 0 || x >= 3 || y < 0 || y >= 5) {
-            return false;
-        }
+    public boolean isUsed(FacadeTile tile) {
+        if (tileCount.keySet().contains(tile) && !tileCount.get(tile).equals(tileOriginalCount.get(tile)))
+            return true;
+        return false;
+    }
 
-        // Return the state of the specified position
-        return finiteFacade[x][y];
+    public Map<FacadeTile, Integer> getAllRemainTiles() {
+        return new HashMap<>(
+                this.tileCount.entrySet().stream()
+                        .filter((entry) -> entry.getValue() != 0)
+                        .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue)));
+    }
+
+    public int getRemainCount(FacadeTile tile) {
+        return this.tileCount.getOrDefault(tile, 0);
+    }
+
+    public Set<FacadeTile> findRemainTilesByCost(GameColor color, int cost) {
+        return this.tileCount.entrySet().stream()
+                .filter((entry) -> {
+                    FacadeTile tile = entry.getKey();
+                    return entry.getValue() != 0 && tile.getColor() == color && tile.getBlockCount() <= cost;
+                })
+                .map((entry) -> entry.getKey())
+                .collect(Collectors.toUnmodifiableSet());
     }
 }
