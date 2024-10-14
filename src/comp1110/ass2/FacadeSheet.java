@@ -3,6 +3,7 @@ package comp1110.ass2;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.Set;
+import java.util.List;
 import java.util.stream.Collectors;
 
 import comp1110.ass2.configuration.FacadeSheetConfig;
@@ -14,6 +15,14 @@ public class FacadeSheet {
 
     Map<FacadeTile, Integer> tileCount = new HashMap<>(); // > 0 for remain count, -1 for infinite.
     Map<FacadeTile, Integer> tileOriginalCount = new HashMap<>(); // > 0 for remain count, -1 for infinite.
+
+    public FacadeSheet(List<FacadeTile> tiles, List<Integer> tileCount) {
+        int arrayLength = Math.min(tiles.size(), tileCount.size());
+        for (int index = 0; index < arrayLength; index++) {
+            this.tileCount.put(tiles.get(index), tileCount.get(index));
+            this.tileOriginalCount.put(tiles.get(index), tileCount.get(index));
+        }
+    }
 
     public FacadeSheet(FacadeTile[] tiles, int[] tileCount) {
         int arrayLength = Math.min(tiles.length, tileCount.length);
