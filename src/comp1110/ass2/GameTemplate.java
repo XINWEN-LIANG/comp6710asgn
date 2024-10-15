@@ -1,16 +1,16 @@
 package comp1110.ass2;
 
-import comp1110.ass2.gui.*;
-import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
-
 import java.util.ArrayList;
 import java.util.List;
 
-import comp1110.ass2.DiceRolls.*;
+import comp1110.ass2.gui.Colour;
+import comp1110.ass2.gui.GameGUI;
+import comp1110.ass2.gui.LibraryView;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.stage.Stage;
 
 public class GameTemplate extends Application {
 

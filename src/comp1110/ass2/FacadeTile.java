@@ -1,7 +1,8 @@
 package comp1110.ass2;
-import comp1110.ass2.util.Tuple;
 
 import java.util.List;
+
+import comp1110.ass2.util.Tuple;
 
 public class FacadeTile {
     public static final FacadeTile R2 = new FacadeTile("R2", FacadeShape.I_2, GameColor.RED);

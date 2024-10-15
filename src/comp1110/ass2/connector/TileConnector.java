@@ -51,5 +51,3 @@ public class TileConnector {
         return TILE_BI_MAP.get(tile);
     }
 }
-
-}

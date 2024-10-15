@@ -1,12 +1,10 @@
 package comp1110.ass2;
 
-import java.util.Map;
 import java.util.HashMap;
-import java.util.Set;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
-
-import comp1110.ass2.configuration.FacadeSheetConfig;
 
 public class FacadeSheet {
     // private boolean[][] finiteFacade = new boolean[5][3];

@@ -13,11 +13,22 @@ public class Tuple<A, B> {
         return new Tuple<>(a, b);
     }
 
+    public static <A, B> Tuple<A, B> of(Tuple<A, B> t) {
+        return new Tuple<>(t.getItemA(), t.getItemB());
+    }
+
     public A getItemA() {
         return this.itemA;
     }
 
     public B getItemB() {
         return this.itemB;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = this.itemA.hashCode();
+        result = 31 * result + this.itemB.hashCode();
+        return result;
     }
 }

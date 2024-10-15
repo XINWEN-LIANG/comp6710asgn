@@ -1,8 +1,5 @@
 package comp1110.ass2;
 
-import comp1110.ass2.gui.Colour;
-
-import java.util.Map;
 import java.util.Arrays;
 
 public class AbilityTrack {
@@ -68,6 +65,10 @@ public class AbilityTrack {
 
     public GameColor getColor() {
         return this.color;
+    }
+
+    public int getReachedIndex() {
+        return this.reachedIndex;
     }
 
     public int getTrackLength() {
