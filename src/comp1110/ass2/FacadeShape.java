@@ -7,10 +7,12 @@ import java.util.stream.Collectors;
 import comp1110.ass2.util.Tuple;
 
 public enum FacadeShape {
+    // Different shapes of facade tiles
+    // Square
     BLOCK_1(new byte[][] { { 1 } }),
     BLOCK_2(new byte[][] { { 1, 1 },
                            { 1, 1 } }),
-
+    // "I" shape
     I_2(new byte[][] { { 1 },
                        { 1 } }),
     I_3(new byte[][] { { 1 },
@@ -20,8 +22,9 @@ public enum FacadeShape {
                        { 1 },
                        { 1 },
                        { 1 } }),
+    // Horizontal "I" shape
     I_5_H(new byte[][] { { 1, 1, 1, 1, 1 } }),
-
+    // "L" shape
     L_3_L(new byte[][] { { 0, 1 },
                          { 1, 1 } }),
     L_4_L(new byte[][] { { 0, 1 },
@@ -30,7 +33,7 @@ public enum FacadeShape {
     L_4_R(new byte[][] { { 1, 0 },
                          { 1, 0 },
                          { 1, 1 } }),
-
+    // "T" shape
     T_4_H_L(new byte[][] { { 0, 1 },
                            { 1, 1 },
                            { 0, 1 } }),
@@ -40,7 +43,7 @@ public enum FacadeShape {
     T_5_U(new byte[][] { { 0, 1, 0 },
                          { 0, 1, 0 },
                          { 1, 1, 1 } }),
-
+    // "Z" shape
     Z_4_A(new byte[][] { { 0, 1 },
                          { 1, 1 },
                          { 0, 1 } }),
@@ -50,18 +53,18 @@ public enum FacadeShape {
     Z_5(new byte[][] { { 0, 0, 1 }, 
                        { 1, 1, 1 }, 
                        { 1, 0, 0 } }),
-
+    // "P" shape
     P_5(new byte[][] { { 0, 1, 1 }, 
                        { 1, 1, 1 } }),
-
+    // Cross shape
     CROSS_5(new byte[][] { { 0, 1, 0 }, 
                            { 1, 1, 1 }, 
                            { 0, 1, 0 } });
 
-    private byte[][] rawShape;
+    private byte[][] rawShape; // 2D array representing the shape of the facade
     private int width;
     private int height;
-    private int blockCount;
+    private int blockCount; // Total number of blocks in the shape
 
     private ArrayList<Tuple<Integer, Integer>> bakedShape = new ArrayList<>();
 
@@ -70,6 +73,7 @@ public enum FacadeShape {
         this.bakeShape();
     }
 
+    // Method to process the raw shape and determine its dimensions and block positions
     private void bakeShape() {
         this.height = this.rawShape.length;
         this.width = 0;
@@ -77,6 +81,7 @@ public enum FacadeShape {
             if (this.width < row.length)
                 this.width = row.length;
 
+        // Calculate the positions of blocks and count total blocks
         for (int index = 0; index < this.rawShape.length; index++) {
             int y = this.height - index - 1;
             if (this.width < this.rawShape[index].length)
@@ -101,6 +106,7 @@ public enum FacadeShape {
         return blockCount;
     }
 
+    // Getter for the positions of blocks in the shape as an unmodifiable list
     public List<Tuple<Integer, Integer>> getBakedShape() {
         return this.bakedShape.stream().collect(Collectors.toUnmodifiableList());
     }

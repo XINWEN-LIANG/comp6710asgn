@@ -3,7 +3,9 @@ package comp1110.ass2;
 import java.util.Arrays;
 
 public class AbilityTrack implements Cloneable {
+
     public enum CellType {
+        // Enum representing different types of cells on an ability track
         EMPTY, BONUS, ABILITY, GET_2_POINTS;
     }
 
@@ -42,21 +44,35 @@ public class AbilityTrack implements Cloneable {
     // AbilityType.USEAGAIN,
     // 6, AbilityType.USEAGAIN, 8, AbilityType.GET2POINTS));
 
+    /**
+     * Check if there are any cells left to advance to.
+     * @return True if there are cells remaining on the track, false otherwise.
+     */
     public boolean hasNextCell() {
         return this.reachedIndex < this.trackLength - 1;
     }
 
+    /**
+     * Let the player reach next cell on the ability track, if possible.
+     * @return The cell that has been reached
+     */
     public CellType stepOneCell() {
         if (this.hasNextCell()) {
-            this.reachedIndex++;
-            return this.cell[this.reachedIndex];
+            this.reachedIndex++; // Add the reached index
+            return this.cell[this.reachedIndex]; // Return the type of the new reached cell
         }
         return null;
     }
 
+    /**
+     * Get the number of remaining cells of a specific type that have not been reached.
+     * @param type The type of cells to count.
+     * @return The number of remaining cells of the given type.
+     */
     public int getRemainCells(CellType type) {
-        int count = 0;
+        int count = 0; // Initialize count of remaining cells of the given type
         for (int index = this.reachedIndex + 1; this.reachedIndex < this.trackLength; index++) {
+            // Count the remaining cells of the given type
             if (this.cell[index] == type)
                 count++;
         }
@@ -75,6 +91,10 @@ public class AbilityTrack implements Cloneable {
         return this.trackLength;
     }
 
+    /**
+     * Get the type of special ability associated with this track.
+     * @return The ability type associated with the track.
+     */
     public AbilityType getAbilityType() {
         return this.abilityType;
     }
@@ -84,9 +104,14 @@ public class AbilityTrack implements Cloneable {
         return this.cloneTrack();
     }
 
+    /**
+     * Creates a deep copy of the current ability track.
+     * @return A new AbilityTrack object with the same properties as the current track.
+     */
     protected AbilityTrack cloneTrack() {
+        // Create a new AbilityTrack with the same color, cells, and ability type
         AbilityTrack newTrack = new AbilityTrack(this.color, this.cell, this.abilityType);
-        newTrack.reachedIndex = this.reachedIndex;
+        newTrack.reachedIndex = this.reachedIndex; // Set the progress to match the current track
         return newTrack;
     }
 
