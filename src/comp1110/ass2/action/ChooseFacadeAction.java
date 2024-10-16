@@ -6,7 +6,7 @@ import comp1110.ass2.PlayerSheet;
 import comp1110.ass2.Tile;
 import comp1110.ass2.gui.Colour;
 
-public class ChooseFacadeAction extends AbstractAction {
+public class ChooseFacadeAction extends Action {
 
     // /**
     //  * Choose a tile based on the dice roll results.

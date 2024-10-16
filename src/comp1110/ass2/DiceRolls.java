@@ -42,6 +42,14 @@ public class DiceRolls {
         return Arrays.copyOf(this.diceSelection, diceCount);
     }
 
+    public boolean isDiceAllselected(){
+        boolean allselected = true;
+        for (boolean selection : this.diceSelection) {
+            allselected &= selection;
+        }
+        return allselected;
+    }
+
     public void setDiceSelection(boolean[] selection) {
         if (selection.length < this.diceCount)
             return;

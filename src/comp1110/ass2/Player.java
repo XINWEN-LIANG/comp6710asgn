@@ -1,17 +1,17 @@
 package comp1110.ass2;
 
-import comp1110.ass2.gui.Colour;
-
-import java.lang.StackWalker.Option;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
+
+import comp1110.ass2.action.Action;
+import comp1110.ass2.gui.Colour;
 
 public class Player {
     int playerId;
     ResourceTracker resource;
-    Optional<FacadeTile> selectedTile = Optional.empty();  
+    Optional<FacadeTile> selectedTile = Optional.empty();
+
     // note: the selected tile hasn't be removed from facade sheet
+    Action activeAction = Action.NONE;
 
     Optional<PlayerSheet> linkedPlayerSheet;
 
@@ -31,19 +31,41 @@ public class Player {
         return playerId;
     }
 
+    public ResourceTracker getResource() {
+        return this.resource;
+    }
+
     public int getScore() {
         return this.resource.score;
     }
 
-    public Optional<PlayerSheet> getPlayerSheet() {  // questionable
+    public Action getActiveAction() {
+        return activeAction;
+    }
+
+    public Action setActiveAction(Action action) {
+        return this.activeAction = action;
+    }
+
+    public Optional<PlayerSheet> getPlayerSheet() { // questionable
         return this.linkedPlayerSheet;
     }
 
-    public void setPlayerSheet(PlayerSheet playerSheet){
+    public void setPlayerSheet(PlayerSheet playerSheet) {
         this.linkedPlayerSheet = Optional.ofNullable(playerSheet);
     }
 
+    public Optional<FacadeTile> getSelectedTile() {
+        return this.selectedTile;
+    }
 
+    public void clearSelectedTile(FacadeTile selectedTile) {
+        this.selectedTile = Optional.empty();
+    }
+
+    public void setSelectedTile(FacadeTile selectedTile) {
+        this.selectedTile = Optional.ofNullable(selectedTile);
+    }
 
     // public List<String> getAvailableTiles(FacadeSheet facadeSheet) {
     // List<String> availableTiles = new ArrayList<>();
@@ -67,7 +89,6 @@ public class Player {
     // }
     // return availableTiles;
     // }
-
 
     /**
      * Choose a dice of a specific color to gain additional abilities.

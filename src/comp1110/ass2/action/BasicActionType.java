@@ -4,6 +4,7 @@ package comp1110.ass2.action;
 public enum BasicActionType implements ActionType {
     NONE("none"),
     PASS("pass"),
+    NEXT("next"),
     ROLL_DICE("roll_dice"),
     CHOOSE_DICES("choose_dice"),
     CHOOSE_FACADE("choose_facade"),
