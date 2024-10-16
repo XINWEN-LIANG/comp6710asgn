@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import comp1110.ass2.configuration.AbilitySheetConfig;
 import comp1110.ass2.util.Functions;
 
 public class AbilitySheet {
@@ -13,12 +14,16 @@ public class AbilitySheet {
     public AbilitySheet(List<AbilityTrack> tracks, List<GameColor> trackColor) {
         int arrayLength = Math.min(tracks.size(), trackColor.size());
         for (int index = 0; index < arrayLength; index++) {
-            this.coloredTrack.put(trackColor.get(index), tracks.get(index));
+            this.coloredTrack.put(trackColor.get(index), tracks.get(index).cloneTrack());
         }
     }
 
     public AbilitySheet(AbilityTrack[] tracks, GameColor[] trackColor) {
         this(Arrays.asList(tracks), Arrays.asList(trackColor));
+    }
+
+    public AbilitySheet(AbilitySheetConfig config) {
+        this(config.getTracks(), config.getTrackColor());
     }
 
     public ResourceTracker advanceAbility(GameColor selectedColor, int count) {

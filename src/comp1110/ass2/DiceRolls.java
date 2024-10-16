@@ -179,7 +179,7 @@ public class DiceRolls {
         // 根据若干个某颜色骰子，用于选facades
         // 需要记录已消耗的颜色点数
         // return表示是否成功消耗
-        int requiredAmount = tile.name.charAt(1) - '0';
+        int requiredAmount = tile.getBlockCount();
         int usedDice = 0;
         // Check if there are enough available dices (color + white)
         for (int i = 0; i < 5 && usedDice < requiredAmount; i++) {

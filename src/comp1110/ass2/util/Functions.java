@@ -8,4 +8,13 @@ public class Functions {
             return u + v;
         }
     };
+
+    @SuppressWarnings("unchecked")
+    public static <T extends Cloneable> T objectClone(T obj) {
+        try {
+            return (T) obj.getClass().getMethod("clone").invoke(obj);
+        } catch (Exception e) {
+            throw new RuntimeException("Clone not supported", e);
+        }
+    }
 }

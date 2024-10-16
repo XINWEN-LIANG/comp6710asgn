@@ -1,40 +1,52 @@
 package comp1110.ass2;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import comp1110.ass2.util.Tuple;
 
 public class FacadeTile {
-    public static final FacadeTile R2 = new FacadeTile("R2", FacadeShape.I_2, GameColor.RED);
-    public static final FacadeTile R3 = new FacadeTile("R3", FacadeShape.L_3_L, GameColor.RED);
-    public static final FacadeTile R4 = new FacadeTile("R4", FacadeShape.BLOCK_2, GameColor.RED); // x2
-    public static final FacadeTile R5 = new FacadeTile("R5", FacadeShape.P_5, GameColor.RED);
+    public static final Map<String, FacadeTile> REGISTRY = new HashMap<>();
 
-    public static final FacadeTile B2 = new FacadeTile("B2", FacadeShape.I_2, GameColor.BLUE);
-    public static final FacadeTile B3 = new FacadeTile("B3", FacadeShape.L_3_L, GameColor.BLUE);
-    public static final FacadeTile B4L = new FacadeTile("B4L", FacadeShape.L_4_L, GameColor.BLUE);
-    public static final FacadeTile B4R = new FacadeTile("B4R", FacadeShape.L_4_R, GameColor.BLUE);
-    public static final FacadeTile B5 = new FacadeTile("B5", FacadeShape.T_5_U, GameColor.BLUE);
+    public static FacadeTile register(String identifier, FacadeShape shape, GameColor color) {
+        FacadeTile tile = FacadeTile.register(identifier, shape, color);
+        FacadeTile.REGISTRY.put(tile.getId(), tile);
+        return tile;
+    }
 
-    public static final FacadeTile P2 = new FacadeTile("P2", FacadeShape.I_2, GameColor.PURPLE);
-    public static final FacadeTile P3 = new FacadeTile("P3", FacadeShape.I_3, GameColor.PURPLE);
-    public static final FacadeTile P4 = new FacadeTile("P4", FacadeShape.I_4, GameColor.PURPLE); // x2
-    public static final FacadeTile P5 = new FacadeTile("P5", FacadeShape.I_5_H, GameColor.PURPLE);
+    public static final FacadeTile R2 = FacadeTile.register("R2", FacadeShape.I_2, GameColor.RED);
+    public static final FacadeTile R3 = FacadeTile.register("R3", FacadeShape.L_3_L, GameColor.RED);
+    public static final FacadeTile R4 = FacadeTile.register("R4", FacadeShape.BLOCK_2, GameColor.RED); // x2
+    public static final FacadeTile R5 = FacadeTile.register("R5", FacadeShape.P_5, GameColor.RED);
 
-    public static final FacadeTile G2 = new FacadeTile("G2", FacadeShape.I_2, GameColor.GREEN);
-    public static final FacadeTile G3 = new FacadeTile("G3", FacadeShape.I_3, GameColor.GREEN);
-    public static final FacadeTile G4L = new FacadeTile("G4L", FacadeShape.T_4_H_L, GameColor.GREEN);
-    public static final FacadeTile G4R = new FacadeTile("G4R", FacadeShape.T_4_H_R, GameColor.GREEN);
-    public static final FacadeTile G5 = new FacadeTile("G5", FacadeShape.CROSS_5, GameColor.GREEN);
+    public static final FacadeTile B2 = FacadeTile.register("B2", FacadeShape.I_2, GameColor.BLUE);
+    public static final FacadeTile B3 = FacadeTile.register("B3", FacadeShape.L_3_L, GameColor.BLUE);
+    public static final FacadeTile B4L = FacadeTile.register("B4L", FacadeShape.L_4_L, GameColor.BLUE);
+    public static final FacadeTile B4R = FacadeTile.register("B4R", FacadeShape.L_4_R, GameColor.BLUE);
+    public static final FacadeTile B5 = FacadeTile.register("B5", FacadeShape.T_5_U, GameColor.BLUE);
 
-    public static final FacadeTile Y2 = new FacadeTile("Y2", FacadeShape.I_2, GameColor.YELLOW);
-    public static final FacadeTile Y3 = new FacadeTile("Y3", FacadeShape.L_3_L, GameColor.YELLOW);
-    public static final FacadeTile Y4L = new FacadeTile("Y4L", FacadeShape.Z_4_A, GameColor.YELLOW);
-    public static final FacadeTile Y4R = new FacadeTile("Y4R", FacadeShape.Z_4_B, GameColor.YELLOW);
-    public static final FacadeTile Y5 = new FacadeTile("Y5", FacadeShape.Z_5, GameColor.YELLOW);
+    public static final FacadeTile P2 = FacadeTile.register("P2", FacadeShape.I_2, GameColor.PURPLE);
+    public static final FacadeTile P3 = FacadeTile.register("P3", FacadeShape.I_3, GameColor.PURPLE);
+    public static final FacadeTile P4 = FacadeTile.register("P4", FacadeShape.I_4, GameColor.PURPLE); // x2
+    public static final FacadeTile P5 = FacadeTile.register("P5", FacadeShape.I_5_H, GameColor.PURPLE);
 
-    public static final FacadeTile S1X = new FacadeTile("S1X", FacadeShape.BLOCK_1, GameColor.WHITE); // [X] fixed
-    public static final FacadeTile S1O = new FacadeTile("S1O", FacadeShape.BLOCK_1, GameColor.WHITE); // [O] fixed - bonus
+    public static final FacadeTile G2 = FacadeTile.register("G2", FacadeShape.I_2, GameColor.GREEN);
+    public static final FacadeTile G3 = FacadeTile.register("G3", FacadeShape.I_3, GameColor.GREEN);
+    public static final FacadeTile G4L = FacadeTile.register("G4L", FacadeShape.T_4_H_L, GameColor.GREEN);
+    public static final FacadeTile G4R = FacadeTile.register("G4R", FacadeShape.T_4_H_R, GameColor.GREEN);
+    public static final FacadeTile G5 = FacadeTile.register("G5", FacadeShape.CROSS_5, GameColor.GREEN);
+
+    public static final FacadeTile Y2 = FacadeTile.register("Y2", FacadeShape.I_2, GameColor.YELLOW);
+    public static final FacadeTile Y3 = FacadeTile.register("Y3", FacadeShape.L_3_L, GameColor.YELLOW);
+    public static final FacadeTile Y4L = FacadeTile.register("Y4L", FacadeShape.Z_4_A, GameColor.YELLOW);
+    public static final FacadeTile Y4R = FacadeTile.register("Y4R", FacadeShape.Z_4_B, GameColor.YELLOW);
+    public static final FacadeTile Y5 = FacadeTile.register("Y5", FacadeShape.Z_5, GameColor.YELLOW);
+
+    public static final FacadeTile S1X = FacadeTile.register("S1X", FacadeShape.BLOCK_1, GameColor.WHITE);
+    // [X] fixed
+    public static final FacadeTile S1O = FacadeTile.register("S1O", FacadeShape.BLOCK_1, GameColor.WHITE);
+    // [O] fixed-bonus
 
     String id;
     FacadeShape shape;
@@ -66,7 +78,7 @@ public class FacadeTile {
         return this.shape.getBakedShape();
     }
 
-    public GameColor getColor(){
+    public GameColor getColor() {
         return this.color;
     }
 

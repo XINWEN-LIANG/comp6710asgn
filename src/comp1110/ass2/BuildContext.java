@@ -38,13 +38,13 @@ public class BuildContext {
         }
     }
 
-    FacadeTile tile;
-    int posX;
-    int posY;
-    Rotation rot;
-    boolean hasX;
-    int xPosX;
-    int xPosY;
+    protected FacadeTile tile;
+    protected int posX;
+    protected int posY;
+    protected Rotation rot;
+    protected boolean hasX;
+    protected int xPosX;
+    protected int xPosY;
 
     public BuildContext(FacadeTile tile, int x, int y, Rotation rotation, boolean hasX, int xX, int xY) {
         this.tile = tile; // FacadeTile is read-only, no need to copy.

@@ -2,7 +2,7 @@ package comp1110.ass2;
 
 import java.util.Arrays;
 
-public class AbilityTrack {
+public class AbilityTrack implements Cloneable {
     public enum CellType {
         EMPTY, BONUS, ABILITY, GET_2_POINTS;
     }
@@ -77,6 +77,17 @@ public class AbilityTrack {
 
     public AbilityType getAbilityType() {
         return this.abilityType;
+    }
+
+    @Override
+    protected Object clone() {
+        return this.cloneTrack();
+    }
+
+    protected AbilityTrack cloneTrack() {
+        AbilityTrack newTrack = new AbilityTrack(this.color, this.cell, this.abilityType);
+        newTrack.reachedIndex = this.reachedIndex;
+        return newTrack;
     }
 
     /**

@@ -6,9 +6,10 @@ import java.util.Map;
 import comp1110.ass2.util.Functions;
 
 public class ResourceTracker {
-    Map<AbilityType, Integer> abilityAmount = initAbilityAmountMap();
+    private Map<AbilityType, Integer> abilityAmount = initAbilityAmountMap();
     public int bonus = 0;
     public int score = 0;
+    public int redeemCOACount = 0;
 
     private static Map<AbilityType, Integer> initAbilityAmountMap() {
         Map<AbilityType, Integer> map = new HashMap<>();
@@ -27,6 +28,7 @@ public class ResourceTracker {
             this.abilityAmount.merge(entry.getKey(), entry.getValue(), Functions.INT_ADD);
             this.bonus += obj.bonus;
             this.score += obj.bonus;
+            this.redeemCOACount += obj.redeemCOACount;
         }
     }
 }

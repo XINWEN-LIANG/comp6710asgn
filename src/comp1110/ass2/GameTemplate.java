@@ -109,7 +109,7 @@ public class GameTemplate extends Application {
                             int grid_Y = y + (shape.length - 1 - i);  // 纵坐标位置
 
                             gui.setMessage("Tile placed: " + tileName + " at (" + x + ", " + y + ")");
-                            gui.setFacadeSquare(currentPlayer.getPlayerNumber(), grid_X, grid_Y,
+                            gui.setFacadeSquare(currentPlayer.getPlayerId(), grid_X, grid_Y,
                                     selectedTile.getColor().toString(), p.getWindow(i));
                         }
                     }

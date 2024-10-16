@@ -6,6 +6,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import comp1110.ass2.configuration.FacadeSheetConfig;
+
 public class FacadeSheet {
     // private boolean[][] finiteFacade = new boolean[5][3];
     // A 2D array representing a facade
@@ -28,6 +30,10 @@ public class FacadeSheet {
             this.tileCount.put(tiles[index], tileCount[index]);
             this.tileOriginalCount.put(tiles[index], tileCount[index]);
         }
+    }
+
+    public FacadeSheet(FacadeSheetConfig config) {
+        this(config.getTileList(), config.getTileCount());
     }
 
     /**
