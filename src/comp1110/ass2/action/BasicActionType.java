@@ -8,7 +8,7 @@ public enum BasicActionType implements ActionType {
     CANCEL("cancel"),
 
     ROLL_DICE("roll_dice"),
-    CHOOSE_DICES("choose_dice"),
+    CHOOSE_DICE("choose_dice"),
     CHOOSE_FACADE("choose_facade"),
     DRAW_FACADE("draw_facade"),
     DICE_BONUS("dice_binus"),

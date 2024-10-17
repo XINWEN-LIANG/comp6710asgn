@@ -1,6 +1,7 @@
 package comp1110.ass2.action;
 
 import java.util.List;
+import java.util.ArrayList;
 
 import comp1110.ass2.component.BuildContext;
 import comp1110.ass2.component.DiceRolls;
@@ -8,10 +9,12 @@ import comp1110.ass2.component.FacadeTile;
 import comp1110.ass2.util.TrackedField;
 
 public class UIContext {
-    TrackedField<DiceRolls> dice;
-    TrackedField<List<Integer>> diceSelection;
-    TrackedField<FacadeTile> selectedTile;
-    TrackedField<BuildContext> buildContext;
-    TrackedField<List<Integer>> abilitySelection;
-    TrackedField<Action> selectedAction;
+    public TrackedField<List<Integer>> diceSelectionIndices = new TrackedField<List<Integer>>(new ArrayList<>());
+    public TrackedField<FacadeTile> selectedTile = new TrackedField<FacadeTile>(null);
+    public TrackedField<BuildContext> buildContext = new TrackedField<BuildContext>(null);
+    public TrackedField<List<Integer>> abilitySelection = new TrackedField<List<Integer>>(new ArrayList<>());
+    public TrackedField<Action> selectedAction = new TrackedField<Action>(Action.NONE);
+    
+    public TrackedField<DiceRolls> dice = new TrackedField<DiceRolls>(null);
+    public TrackedField<List<FacadeTile>> availableTiles = new TrackedField<List<FacadeTile>>(new ArrayList<>());
 }

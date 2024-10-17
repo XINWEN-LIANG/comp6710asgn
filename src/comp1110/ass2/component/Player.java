@@ -12,6 +12,7 @@ public class Player {
 
     // note: the selected tile hasn't be removed from facade sheet
     protected Action activeAction = Action.NONE;
+    protected int colorBonusCount = 0;
 
     protected Optional<PlayerSheet> linkedPlayerSheet;
 
@@ -45,6 +46,18 @@ public class Player {
 
     public Action setActiveAction(Action action) {
         return this.activeAction = action;
+    }
+
+    public int getColorBonusCount() {
+        return colorBonusCount;
+    }
+
+    public void addColorBonus() {
+        this.colorBonusCount++;
+    }
+
+    public void setColorBonusCount(int colorBonusCount) {
+        this.colorBonusCount = colorBonusCount;
     }
 
     public Optional<PlayerSheet> getPlayerSheet() { // questionable

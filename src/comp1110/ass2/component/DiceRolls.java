@@ -42,7 +42,7 @@ public class DiceRolls {
         return Arrays.copyOf(this.diceSelection, diceCount);
     }
 
-    public boolean isDiceAllselected(){
+    public boolean isDiceAllselected() {
         boolean allselected = true;
         for (boolean selection : this.diceSelection) {
             allselected &= selection;
@@ -70,8 +70,11 @@ public class DiceRolls {
     public Map<GameColor, Integer> analyzeSelection() {
         int whiteCount = 0;
         HashMap<GameColor, Integer> colorMap = new HashMap<>();
-        for (GameColor color : GameColor.values())
+        for (GameColor color : GameColor.values()) {
+            if (color == GameColor.WHITE)
+                continue;
             colorMap.put(color, 0);
+        }
 
         for (int i = 0; i < this.diceCount; i++) {
             if (this.diceSelection[i]) {
@@ -82,8 +85,14 @@ public class DiceRolls {
                     colorMap.put(diceColor, colorMap.get(diceColor) + 1);
             }
         }
-        for (GameColor color : GameColor.values())
-            colorMap.put(color, colorMap.get(color) + whiteCount);
+        
+        for (GameColor color : GameColor.values()) {
+            if (color == GameColor.WHITE)
+                continue;
+            int colorCount = colorMap.get(color);
+            if (colorCount > 0)
+                colorMap.put(color, colorCount + whiteCount);
+        }
 
         return colorMap;
     }

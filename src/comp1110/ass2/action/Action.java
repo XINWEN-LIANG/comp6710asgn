@@ -5,6 +5,10 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import comp1110.ass2.Game;
+import comp1110.ass2.action.impl.CancelAction;
+import comp1110.ass2.action.impl.GainAbilityAction;
+import comp1110.ass2.action.impl.NoneAction;
+import comp1110.ass2.action.impl.PassAction;
 import comp1110.ass2.component.Player;
 import comp1110.ass2.component.PlayerSheet;
 
@@ -22,12 +26,12 @@ public class Action {
     public static Action NONE = Action.register(BasicActionType.NONE, NoneAction::new);
 
     public static Action PASS = Action.register(BasicActionType.PASS, PassAction::new);
-    public static Action NEXT = Action.register(BasicActionType.NEXT, null);  
-    public static Action CANCEL = Action.register(BasicActionType.NEXT, CancelAction::new);  
+    public static Action NEXT = Action.register(BasicActionType.NEXT, PassAction::new);  
+    public static Action CANCEL = Action.register(BasicActionType.CANCEL, CancelAction::new);  
     
     public static Action ROLL_DICE = Action.register(BasicActionType.ROLL_DICE, null); // ?
 
-    public static Action CHOOSE_DICES = Action.register(BasicActionType.CHOOSE_DICES, null);  // ? this could be achieved by updating CHOOSE_FACADE
+    public static Action CHOOSE_DICE = Action.register(BasicActionType.CHOOSE_DICE, null);  // ? this could be achieved by updating CHOOSE_FACADE
     public static Action CHOOSE_FACADE = Action.register(BasicActionType.CHOOSE_FACADE, null);
     public static Action DRAW_FACADE = Action.register(BasicActionType.DRAW_FACADE, null);
 
