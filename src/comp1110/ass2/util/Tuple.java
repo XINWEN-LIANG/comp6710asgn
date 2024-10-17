@@ -31,4 +31,12 @@ public class Tuple<A, B> {
         result = 31 * result + this.itemB.hashCode();
         return result;
     }
+
+    @Override
+    public String toString() {
+        StringBuffer builder = new StringBuffer("(");
+        builder.append(this.itemA.toString()).append(",")
+                .append(this.itemB.toString()).append(")");
+        return builder.toString();
+    }
 }

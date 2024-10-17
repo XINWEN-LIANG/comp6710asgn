@@ -8,13 +8,18 @@ import comp1110.ass2.component.PlayerSheet;
 public class CancelAction implements InstantActionLogic {
 
     @Override
+    public boolean ableToExecute(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+        return player.getSelectedTile().isPresent() || (player.getResource().redeemCOACount > 0);
+    }
+
+    @Override
     public boolean execute(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
         if (player.getSelectedTile().isPresent()) {
             FacadeTile tile = player.getSelectedTile().get();
             // if (tile.equals(FacadeTile.S1X) || tile.equals(FacadeTile.S1O)) {
             // } else {
             // }
-            player.setSelectedTile(null);  
+            player.setSelectedTile(null);
             // TODO: handle resource return, now cancel at your own risk
             return true;
         } else if (player.getResource().redeemCOACount > 0) {
@@ -24,10 +29,4 @@ public class CancelAction implements InstantActionLogic {
             return false;
         }
     }
-
-    @Override
-    public boolean ableToExecute(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
-        return player.getSelectedTile().isPresent() || (player.getResource().redeemCOACount > 0);
-    }
-
 }

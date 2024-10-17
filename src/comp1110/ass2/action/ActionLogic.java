@@ -7,11 +7,11 @@ import comp1110.ass2.component.PlayerSheet;
 // all class implementing this interface must have a no-argument constructor.
 public interface ActionLogic {
 
-    public boolean execute(Game game, Player player, PlayerSheet playerSheet, UIContext context);
-    // return false - execute fail
-
     public boolean ableToExecute(Game game, Player player, PlayerSheet playerSheet, UIContext context);
     // return false - not able to execute (execute in non-instant action means final execution)
+
+    public boolean execute(Game game, Player player, PlayerSheet playerSheet, UIContext context);
+    // return false - execute fail
 
     /* methods for non-instant actions */
     public boolean isRunning(Game game, Player player, PlayerSheet playerSheet, UIContext context);

@@ -3,10 +3,10 @@ package comp1110.ass2.action;
 import comp1110.ass2.component.AbilityType;
 import comp1110.ass2.util.BiMap;
 
-public class ActionMap {
+public class ActionUtil {
     public static final BiMap<AbilityType, Action> ABILITY_MAP = initAbilityMap();
 
-    private static BiMap<AbilityType, Action> initAbilityMap(){
+    private static BiMap<AbilityType, Action> initAbilityMap() {
         BiMap<AbilityType, Action> map = new BiMap<>();
 
         map.put(AbilityType.REROLL, Action.ABILITY_REROLL_DICE);
@@ -16,7 +16,7 @@ public class ActionMap {
         return map;
     }
 
-    public static Action mapAbilityToAction(AbilityType ability){
+    public static Action mapAbilityToAction(AbilityType ability) {
         return ABILITY_MAP.get(ability);
     }
 }
