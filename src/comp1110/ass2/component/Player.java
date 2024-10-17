@@ -6,14 +6,14 @@ import comp1110.ass2.action.Action;
 import comp1110.ass2.gui.Colour;
 
 public class Player {
-    int playerId;
-    ResourceTracker resource;
-    Optional<FacadeTile> selectedTile = Optional.empty();
+    protected int playerId;
+    protected ResourceTracker resource;
+    protected Optional<FacadeTile> selectedTile = Optional.empty();
 
     // note: the selected tile hasn't be removed from facade sheet
-    Action activeAction = Action.NONE;
+    protected Action activeAction = Action.NONE;
 
-    Optional<PlayerSheet> linkedPlayerSheet;
+    protected Optional<PlayerSheet> linkedPlayerSheet;
 
     public Player(int playerId) {
         this.playerId = playerId;

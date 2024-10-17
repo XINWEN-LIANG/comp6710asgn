@@ -5,6 +5,8 @@ public enum BasicActionType implements ActionType {
     NONE("none"),
     PASS("pass"),
     NEXT("next"),
+    CANCEL("cancel"),
+
     ROLL_DICE("roll_dice"),
     CHOOSE_DICES("choose_dice"),
     CHOOSE_FACADE("choose_facade"),

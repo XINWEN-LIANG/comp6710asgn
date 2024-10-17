@@ -1,16 +1,17 @@
 package comp1110.ass2.action;
 
+import comp1110.ass2.Game;
 import comp1110.ass2.component.Player;
 import comp1110.ass2.component.PlayerSheet;
 
 public class EmptyAction implements InstantActionLogic {
     @Override
-    public boolean execute(Player player, PlayerSheet playerSheet, UIContext context) {
+    public boolean execute(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
         return true;
     }
 
     @Override
-    public boolean ableToExecute(Player player, PlayerSheet playerSheet, UIContext context) {
+    public boolean ableToExecute(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
         return true;
     }
 }

@@ -153,26 +153,27 @@ public class Game {
         if (action.isInstant()) {
             player.setActiveAction(action);
             action.recreateActionInstance();
-            if (action.ableToExecute(player, playerSheet, context)) {
-                action.execute(player, playerSheet, context);
+            if (action.ableToExecute(this, player, playerSheet, context)) {
+                action.execute(this, player, playerSheet, context);
             }
             player.setActiveAction(Action.NONE);
         } else {
-            if (action == player.activeAction) {
-                if (action.ableToStepNext(player, playerSheet, context)) {
-                    action.stepNext(player, playerSheet, context);
-                } else if (action.ableToExecute(player, playerSheet, context)) {
-                    action.execute(player, playerSheet, context);
+            if (action == player.getActiveAction()) {
+                if (action.ableToStepNext(this, player, playerSheet, context)) {
+                    action.stepNext(this, player, playerSheet, context);
+                } else if (action.ableToExecute(this, player, playerSheet, context)) {
+                    action.execute(this, player, playerSheet, context);
                     player.setActiveAction(Action.NONE);
                 }
             } else {
-                if (!player.activeAction.abort(player, playerSheet, context))
+                if (!player.getActiveAction().abort(this, player, playerSheet, context))
                     GameLogger.getLogger().error(
-                            "Error when aborting action: " + ActionType.fullId(player.activeAction.getActionType()));
+                            "Error when aborting action: "
+                                    + ActionType.fullId(player.getActiveAction().getActionType()));
                 player.setActiveAction(action);
                 action.recreateActionInstance();
-                if (action.ableToStepNext(player, playerSheet, context)) {
-                    action.stepNext(player, playerSheet, context);
+                if (action.ableToStepNext(this, player, playerSheet, context)) {
+                    action.stepNext(this, player, playerSheet, context);
                 }
             }
         }
@@ -217,11 +218,11 @@ public class Game {
                     actionList.add(Action.ABILITY_USE_AGAIN);
                 if (abilityAmount.get(AbilityType.ONE_X) > 0)
                     actionList.add(Action.ABILITY_ONE_X);
+                actionList.add(Action.PASS);
             }
-            actionList.add(Action.PASS);
             // } else if (this.phase == Phase.DRAW) {
         } else if (this.phase == Phase.CHOOSE_ABILITY) {
-            actionList.add(Action.NONE);
+            actionList.add(Action.PASS);
             actionList.add(Action.GAIN_ABILITY);
         } else {
             GameLogger.getLogger().error("Entered an unknown phase of game.");

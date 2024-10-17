@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
+import comp1110.ass2.Game;
 import comp1110.ass2.component.Player;
 import comp1110.ass2.component.PlayerSheet;
 
@@ -19,9 +20,11 @@ public class Action {
     // public static Action EMPTY = Action.register(BasicActionType.NONE,
     // EmptyAction::new);
     public static Action NONE = Action.register(BasicActionType.NONE, NoneAction::new);
+
     public static Action PASS = Action.register(BasicActionType.PASS, PassAction::new);
-    
     public static Action NEXT = Action.register(BasicActionType.NEXT, null);  
+    public static Action CANCEL = Action.register(BasicActionType.NEXT, CancelAction::new);  
+    
     public static Action ROLL_DICE = Action.register(BasicActionType.ROLL_DICE, null); // ?
 
     public static Action CHOOSE_DICES = Action.register(BasicActionType.CHOOSE_DICES, null);  // ? this could be achieved by updating CHOOSE_FACADE
@@ -64,24 +67,28 @@ public class Action {
         this.actionLogic = this.actionSupplier.get();
     }
 
-    public boolean execute(Player player, PlayerSheet playerSheet, UIContext context) {
-        return this.actionLogic.execute(player, playerSheet, context);
+    public boolean execute(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+        return this.actionLogic.execute(game, player, playerSheet, context);
     }
 
-    public boolean ableToExecute(Player player, PlayerSheet playerSheet, UIContext context) {
-        return this.actionLogic.ableToExecute(player, playerSheet, context);
+    public boolean ableToExecute(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+        return this.actionLogic.ableToExecute(game, player, playerSheet, context);
     }
 
     /* methods for non-instant actions */
-    public boolean ableToStepNext(Player player, PlayerSheet playerSheet, UIContext context) {
-        return this.actionLogic.ableToStepNext(player, playerSheet, context);
+    public boolean isRunning(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+        return this.actionLogic.isRunning(game, player, playerSheet, context);
     }
 
-    public boolean stepNext(Player player, PlayerSheet playerSheet, UIContext context) {
-        return this.actionLogic.stepNext(player, playerSheet, context);
+    public boolean ableToStepNext(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+        return this.actionLogic.ableToStepNext(game, player, playerSheet, context);
     }
 
-    public boolean abort(Player player, PlayerSheet playerSheet, UIContext context) {
-        return this.actionLogic.abort(player, playerSheet, context);
+    public boolean stepNext(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+        return this.actionLogic.stepNext(game, player, playerSheet, context);
+    }
+
+    public boolean abort(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+        return this.actionLogic.abort(game, player, playerSheet, context);
     }
 }
