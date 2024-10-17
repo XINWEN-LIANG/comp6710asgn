@@ -1,6 +1,6 @@
 package comp1110.ass2.connector;
 
-import comp1110.ass2.FacadeTile;
+import comp1110.ass2.component.FacadeTile;
 import comp1110.ass2.util.BiMap;
 
 public class TileConnector {

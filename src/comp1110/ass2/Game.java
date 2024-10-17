@@ -9,6 +9,9 @@ import java.util.stream.Collectors;
 import comp1110.ass2.action.Action;
 import comp1110.ass2.action.ActionType;
 import comp1110.ass2.action.UIContext;
+import comp1110.ass2.component.AbilityType;
+import comp1110.ass2.component.Player;
+import comp1110.ass2.component.PlayerSheet;
 import comp1110.ass2.configuration.GameConfiguration;
 
 public class Game {

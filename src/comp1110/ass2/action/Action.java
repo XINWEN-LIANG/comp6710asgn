@@ -4,8 +4,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import comp1110.ass2.Player;
-import comp1110.ass2.PlayerSheet;
+import comp1110.ass2.component.Player;
+import comp1110.ass2.component.PlayerSheet;
 
 public class Action {
     public static Map<String, Action> REGISTRY = new HashMap<>();

@@ -2,6 +2,12 @@ package comp1110.ass2;
 
 import org.junit.jupiter.api.Test;
 
+import comp1110.ass2.component.DiceRolls;
+import comp1110.ass2.component.FacadeSheet;
+import comp1110.ass2.component.Player;
+import comp1110.ass2.component.PlayerSheet;
+import comp1110.ass2.component.Tile;
+
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 

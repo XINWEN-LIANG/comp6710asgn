@@ -1,7 +1,7 @@
 package comp1110.ass2.action;
 
-import comp1110.ass2.Player;
-import comp1110.ass2.PlayerSheet;
+import comp1110.ass2.component.Player;
+import comp1110.ass2.component.PlayerSheet;
 
 // all class implementing this interface must have a no-argument constructor.
 public interface ActionLogic {

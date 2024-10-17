@@ -1,9 +1,9 @@
 package comp1110.ass2.action;
 
-import comp1110.ass2.FacadeSheet;
-import comp1110.ass2.Player;
-import comp1110.ass2.PlayerSheet;
-import comp1110.ass2.Tile;
+import comp1110.ass2.component.FacadeSheet;
+import comp1110.ass2.component.Player;
+import comp1110.ass2.component.PlayerSheet;
+import comp1110.ass2.component.Tile;
 import comp1110.ass2.gui.Colour;
 
 public class ChooseFacadeAction extends Action {

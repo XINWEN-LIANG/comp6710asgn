@@ -3,8 +3,8 @@ package comp1110.ass2.configuration;
 import java.util.ArrayList;
 import java.util.List;
 
-import comp1110.ass2.AbilityTrack;
-import comp1110.ass2.GameColor;
+import comp1110.ass2.component.AbilityTrack;
+import comp1110.ass2.component.GameColor;
 
 public class AbilitySheetConfig {
     protected List<AbilityTrack> tracks = new ArrayList<>();

@@ -1,4 +1,4 @@
-package comp1110.ass2;
+package comp1110.ass2.component;
 
 import java.util.HashMap;
 import java.util.List;

@@ -2,9 +2,9 @@ package comp1110.ass2.action;
 
 import java.util.List;
 
-import comp1110.ass2.BuildContext;
-import comp1110.ass2.DiceRolls;
-import comp1110.ass2.FacadeTile;
+import comp1110.ass2.component.BuildContext;
+import comp1110.ass2.component.DiceRolls;
+import comp1110.ass2.component.FacadeTile;
 import comp1110.ass2.util.TrackedField;
 
 public class UIContext {
