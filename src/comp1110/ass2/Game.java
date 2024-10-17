@@ -1,12 +1,11 @@
 package comp1110.ass2;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
-import comp1110.ass2.BuildContext.Rotation;
 import comp1110.ass2.action.Action;
 import comp1110.ass2.action.ActionType;
 import comp1110.ass2.action.UIContext;
@@ -39,17 +38,27 @@ public class Game {
         }
     }
 
+    public enum Status {
+        BEFORE_START, ON_GOING, ENDED;
+    }
+
+    int winScore = 0;
+    List<Player> winPlayerList = new ArrayList<>();
+
     int playerCount;
     List<PlayerSheet> playerSheetList = new ArrayList<>();
     List<Player> playerList = new ArrayList<>();
 
     int roundCount = 0;
     int activePlayerIndex = 0;
+    int chooseAbilityPlayerIndex = 0;
+    Status gameStatus = Status.BEFORE_START;
     Phase phase = Phase.DECIDE;
 
-    // Consumer<>
+    Map<String, GameEventHandler> eventHandlerMap = new HashMap<>();
 
     public Game(GameConfiguration config) {
+        this.winScore = config.winScore;
         this.playerCount = config.playerCount;
         for (int i = 0; i < config.playerCount; i++) {
             PlayerSheet newSheet = new PlayerSheet(config);
@@ -72,11 +81,20 @@ public class Game {
                 .collect(Collectors.toUnmodifiableList());
     }
 
+    public boolean winPlayerExist() {
+        return this.winPlayerList.size() > 0;
+    }
+
+    public List<Player> getWinPlayerList() {
+        return this.winPlayerList.stream().collect(Collectors.toUnmodifiableList());
+    }
+
     public void toNextRound() {
         this.onRoundEnd();
         this.phase = Phase.DECIDE;
         this.activePlayerIndex = 0;
         this.roundCount += 1;
+        this.onRoundBegin();
     }
 
     public void toNextTurn() {
@@ -86,6 +104,7 @@ public class Game {
             this.onTurnEnd();
             this.phase = Phase.DECIDE;
             this.activePlayerIndex += 1;
+            this.onTurnBegin();
         }
     }
 
@@ -93,13 +112,35 @@ public class Game {
         Phase oldState = this.phase;
         if (this.phase == Phase.CHOOSE_ABILITY) {
             this.toNextTurn();
-            this.beginDecidePhase();
         } else {
             this.phase = Phase.getNextPhase(this.phase);
         }
-        if (this.phase == Phase.CHOOSE_ABILITY &&
-                this.playerSheetList.get(this.activePlayerIndex).getDiceRolls().isDiceAllselected())
-            this.toNextPhase();
+        this.setupPhase();
+    }
+
+    public boolean gameStart() {
+        if (this.gameStatus != Status.BEFORE_START)
+            return false;
+        this.gameStatus = Status.ON_GOING;
+
+        for (Map.Entry<String, GameEventHandler> entry : this.eventHandlerMap.entrySet()) {
+            entry.getValue().handleGameStart();
+        }
+        return true;
+    }
+
+    public boolean gameEnd(boolean endByWin) {
+        if (this.gameStatus != Status.ON_GOING)
+            return false;
+
+        for (Map.Entry<String, GameEventHandler> entry : this.eventHandlerMap.entrySet()) {
+            entry.getValue().handleGameEnd(endByWin);
+        }
+        return true;
+    }
+
+    public boolean gameWin() {
+        return this.gameEnd(true);
     }
 
     public void performAction(Player player, Action action, UIContext context) {
@@ -137,7 +178,11 @@ public class Game {
 
     public void performAction(Action action, UIContext context) {
         if (this.phase == Phase.CHOOSE_ABILITY) {
-
+            if (this.chooseAbilityPlayerIndex != this.activePlayerIndex) {
+                Player chosenPlayer = this.playerList.get(this.chooseAbilityPlayerIndex);
+                this.performAction(chosenPlayer, action, context);
+            }
+            this.chooseAbilityPlayerIndex++;
         } else {
             Player player = this.playerList.get(this.activePlayerIndex);
             this.performAction(player, action, context);
@@ -158,7 +203,7 @@ public class Game {
             } else {
                 if (player.getResource().choseFacadeChance > 0) {
                     actionList.add(Action.CHOOSE_FACADE);
-                    if (abilityAmount.get(AbilityType.REROLL) > 0)
+                    if (abilityAmount.get(AbilityType.REROLL) > 0) // these abilities have 3 different apply conditions
                         actionList.add(Action.ABILITY_REROLL_DICE);
                     if (abilityAmount.get(AbilityType.COLOR_CHANGE) > 0)
                         actionList.add(Action.ABILITY_COLOR_CHANGE);
@@ -181,22 +226,62 @@ public class Game {
         return actionList;
     }
 
-    public void beginDecidePhase() {
-        this.getActivePlayerSheet().getDiceRolls().roll();
-        this.getActivePlayer().getResource().choseFacadeChance = 1;
+    public void setupPhase() {
+        if (this.phase == Phase.DECIDE) {
+            this.getActivePlayerSheet().getDiceRolls().roll();
+            this.getActivePlayer().getResource().choseFacadeChance = 1;
+        } else if (this.phase == Phase.CHOOSE_ABILITY) {
+            if (this.playerSheetList.get(this.activePlayerIndex).getDiceRolls().isDiceAllselected())
+                this.toNextPhase();
+            this.chooseAbilityPlayerIndex = 0;
+        }
     }
-
-    // public void begin
 
     public void onActionUpdate(Player player, Action action, UIContext context) {
-        // TODO update GUI when action performed
+        // TODO update GUI when action performed (in handler)
+        for (Map.Entry<String, GameEventHandler> entry : this.eventHandlerMap.entrySet()) {
+            entry.getValue().handleActionUpdate(player, action, context);
+        }
     }
 
-    public void onRoundEnd() {
-
+    public void onTurnBegin() {
+        for (Map.Entry<String, GameEventHandler> entry : this.eventHandlerMap.entrySet()) {
+            entry.getValue().handleTurnBegin();
+        }
     }
 
     public void onTurnEnd() {
+        for (Map.Entry<String, GameEventHandler> entry : this.eventHandlerMap.entrySet()) {
+            entry.getValue().handleTurnEnd();
+        }
+    }
 
+    public void onRoundBegin() {
+        for (Map.Entry<String, GameEventHandler> entry : this.eventHandlerMap.entrySet()) {
+            entry.getValue().handleRoundBegin();
+        }
+    }
+
+    public void onRoundEnd() {
+        this.winPlayerList.clear();
+        for (Player player : this.playerList) {
+            if (player.getScore() >= this.winScore) {
+                winPlayerList.add(player);
+            }
+        }
+        if (this.winPlayerExist())
+            this.gameWin();
+
+        for (Map.Entry<String, GameEventHandler> entry : this.eventHandlerMap.entrySet()) {
+            entry.getValue().handleRoundEnd();
+        }
+    }
+
+    public void addGameEventHandler(String identifier, GameEventHandler handler) {
+        this.eventHandlerMap.put(identifier, handler);
+    }
+
+    public GameEventHandler removeEventHandler(String identifier) {
+        return this.eventHandlerMap.remove(identifier);
     }
 }
