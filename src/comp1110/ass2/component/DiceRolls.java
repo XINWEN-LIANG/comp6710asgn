@@ -7,16 +7,16 @@ import java.util.Map;
 import java.util.Random;
 import java.util.stream.Collectors;
 
+/**
+ * Represents all the results of the dice rolls in the current turn for a
+ * player.
+ */
 public class DiceRolls {
-    /**
-     * Represents all the results of the dice rolls in the current turn for a
-     * player.
-     */
 
-    Dice[] diceArray;
-    boolean[] diceSelection;
-    int diceCount;
-    private Random randomizer = new Random();
+    Dice[] diceArray; //each dice rolled in the current turn
+    boolean[] diceSelection; // Boolean indicate whether the dice is selected
+    int diceCount; // Number of dice
+    private Random randomizer = new Random(); // generate random values
 
     public DiceRolls(Dice[] dices) { // debug only
         this.diceCount = dices.length;
@@ -45,7 +45,7 @@ public class DiceRolls {
     public boolean isDiceAllselected() {
         boolean allselected = true;
         for (boolean selection : this.diceSelection) {
-            allselected &= selection;
+            allselected &= selection; // Check if each dice is selected
         }
         return allselected;
     }
@@ -54,7 +54,7 @@ public class DiceRolls {
         if (selection.length < this.diceCount)
             return;
         for (int i = 0; i < this.diceCount; i++) {
-            this.diceSelection[i] = selection[i];
+            this.diceSelection[i] = selection[i]; // Set as selected for each dice
         }
     }
 
@@ -67,15 +67,21 @@ public class DiceRolls {
         }
     }
 
+    /**
+     * Analyze the selected dice and count how many of each color have been selected
+     * White can be used as any color
+     * @return A map of GameColor to the number of selected dice of that color
+     */
     public Map<GameColor, Integer> analyzeSelection() {
         int whiteCount = 0;
         HashMap<GameColor, Integer> colorMap = new HashMap<>();
         for (GameColor color : GameColor.values()) {
             if (color == GameColor.WHITE)
-                continue;
+                continue; // Skip white, it will handle separately
             colorMap.put(color, 0);
         }
 
+        // Count selected dice
         for (int i = 0; i < this.diceCount; i++) {
             if (this.diceSelection[i]) {
                 GameColor diceColor = this.diceArray[i].getColor();
@@ -85,7 +91,8 @@ public class DiceRolls {
                     colorMap.put(diceColor, colorMap.get(diceColor) + 1);
             }
         }
-        
+
+        // Add white to the counted colored dice
         for (GameColor color : GameColor.values()) {
             if (color == GameColor.WHITE)
                 continue;
@@ -229,5 +236,4 @@ public class DiceRolls {
         }
         return false;
     }
-
 }

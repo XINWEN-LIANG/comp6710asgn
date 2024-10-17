@@ -35,10 +35,10 @@ public class AbilitySheet {
     }
 
     /**
-     * Advance the specified ability track by a given number of steps.
-     * @param selectedColor The color of the track to advance.
-     * @param count The number of cells to advance on the track.
-     * @return A ResourceTracker containing the rewards gained from advancing the track.
+     * Advance the specified ability track by a given number of steps
+     * @param selectedColor The color of the track to advance
+     * @param count The number of cells to advance on the track
+     * @return A ResourceTracker containing the rewards gained from advancing the track
      */
     public ResourceTracker advanceAbility(GameColor selectedColor, int count) {
         // Check if the selected color is in the map

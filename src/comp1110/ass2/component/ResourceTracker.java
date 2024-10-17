@@ -5,6 +5,9 @@ import java.util.Map;
 
 import comp1110.ass2.util.Functions;
 
+/**
+ * Track resources gained by a player
+ */
 public class ResourceTracker {
     //A map storing the amount of each ability type available to the player
     private Map<AbilityType, Integer> abilityAmount = initAbilityAmountMap();

@@ -73,23 +73,26 @@ public enum FacadeShape {
         this.bakeShape();
     }
 
-    // Method to process the raw shape and determine its dimensions and block positions
+    /**
+     * Generate (x, y) coordinates for each block by the shape
+     */
     private void bakeShape() {
         this.height = this.rawShape.length;
         this.width = 0;
+        // Find the width of the shape based on the longest row
         for (byte[] row : rawShape)
             if (this.width < row.length)
                 this.width = row.length;
 
         // Calculate the positions of blocks and count total blocks
         for (int index = 0; index < this.rawShape.length; index++) {
-            int y = this.height - index - 1;
+            int y = this.height - index - 1; // Calculate y-coordinate from bottom to top
             if (this.width < this.rawShape[index].length)
                 this.width = this.rawShape[index].length;
             for (int x = 0; x < this.rawShape[index].length; x++)
                 if (this.rawShape[index][x] > 0) {
-                    this.blockCount += 1;
-                    this.bakedShape.add(Tuple.of(x, y));
+                    this.blockCount += 1; // Count the block
+                    this.bakedShape.add(Tuple.of(x, y)); // Store the (x, y) position of the block
                 }
         }
     }

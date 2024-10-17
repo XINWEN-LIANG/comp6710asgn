@@ -9,9 +9,6 @@ import java.util.stream.Collectors;
 import comp1110.ass2.configuration.FacadeSheetConfig;
 
 public class FacadeSheet {
-    // private boolean[][] finiteFacade = new boolean[5][3];
-    // A 2D array representing a facade
-    // use boolean to show that if it has been used
 
     Map<FacadeTile, Integer> tileCount = new HashMap<>(); // > 0 for remain count, -1 for infinite.
     Map<FacadeTile, Integer> tileOriginalCount = new HashMap<>(); // > 0 for remain count, -1 for infinite.

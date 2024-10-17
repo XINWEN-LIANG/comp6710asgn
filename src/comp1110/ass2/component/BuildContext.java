@@ -5,6 +5,10 @@ import java.util.stream.Collectors;
 
 import comp1110.ass2.util.Tuple;
 
+/**
+ * Represents the context of building (placement) of a tile in a game
+ * This class keeps track of the position, rotation, and other properties of a tile when placing it on a board
+ */
 public class BuildContext {
     public enum Rotation {
         NO_ROTATION(0),
@@ -14,10 +18,19 @@ public class BuildContext {
 
         private int id;
 
+        /**
+         * Gets a rotation by ID.
+         * @param id The ID of the desired rotation times
+         * @return The rotation type
+         */
         private Rotation(int id) {
             this.id = id;
         }
 
+        /**
+         * Rotates 90° clockwise
+         * @return New rotation state
+         */
         public static Rotation getById(int id) {
             switch (id) {
                 case 0:
@@ -56,10 +69,16 @@ public class BuildContext {
         this.xPosY = xY; // relative
     }
 
+    /**
+     * Constructor for 'hasX'
+     */
     public BuildContext(FacadeTile tile, int x, int y, Rotation rotation, int xX, int xY) {
         this(tile, x, y, rotation, true, xX, xY);
     }
 
+    /**
+     * Constructor without 'X'
+     */
     public BuildContext(FacadeTile tile, int x, int y, Rotation rotation) {
         this(tile, x, y, rotation, false, 0, 0);
     }
@@ -92,6 +111,11 @@ public class BuildContext {
         return xPosY;
     }
 
+    /**
+     * Remap a given coordinate based on rotation
+     * @param coordinate The original coordinate of a block in the tile.
+     * @return The remapped coordinate after rotation.
+     */
     Tuple<Integer, Integer> remapCoord(Tuple<Integer, Integer> coordinate) {
         if (this.rot == Rotation.CLOCKWISE_90) {
             return Tuple.of(
@@ -110,6 +134,10 @@ public class BuildContext {
         }
     }
 
+    /**
+     * Generate coordinates the tile occupied when placed on the board
+     * @return (x, y) coordinates representing the occupied positions
+     */
     public List<Tuple<Integer, Integer>> getOccupationList() {
         return this.tile.getBakedShape().stream()
                 .map((pos) -> {
@@ -119,48 +147,82 @@ public class BuildContext {
                 .collect(Collectors.toUnmodifiableList());
     }
 
+    /**
+     * Update the current tile with a new tile
+     * @param tile The new tile to be set
+     */
     public void setTile(FacadeTile tile) {
         this.tile = tile;
     }
 
+    /**
+     * Set the position of the tile
+     * @param posX The new X-coordinate of the tile's bottom-left corner
+     * @param posY The new Y-coordinate of the tile's bottom-left corner
+     */
     public void setPosition(int posX, int posY) {
         this.posX = posX;
         this.posY = posY;
     }
 
+    /**
+     * Move the tile position
+     * @param dx move Y
+     * @param dy move Y
+     */
     public void movePosition(int dx, int dy) {
         this.posX += dx;
         this.posY += dy;
     }
 
+    /**
+     * Set the rotation state of the tile
+     * @param rot The new rotation state
+     */
     public void setRotation(Rotation rot) {
         this.rot = rot;
     }
 
+    /**
+     * Rotate the tile 90 degrees clockwise
+     */
     public void rotateClockwise() {
         this.rot = this.rot.rotate90Clockwise();
     }
 
+    /**
+     * Sets the 'X' at the given position in the tile
+     *
+     * @param xPosX The X-coordinate of 'X'
+     * @param xPosY The Y-coordinate of 'X'
+     */
     public void setX(int xPosX, int xPosY) {
         this.hasX = true;
         this.xPosX = xPosX;
         this.xPosY = xPosY;
     }
 
+    /**
+     * Remove the 'X' from the tile
+     */
     public void setNoX(int xPosX, int xPosY) {
         this.hasX = false;
     }
 
+    /**
+     * The string represents the BuildContext
+     * @return A string describe the current state of the tile's placement
+     */
     @Override
     public String toString() {
         StringBuilder builder = new StringBuilder("(");
         builder.append(this.tile.toString())
                 .append("), pos: (").append(this.xPosX).append(",").append(this.posY)
-                .append("), rot: ").append(this.rot.name());
+                .append("), rot: ").append(this.rot.name()); // "(Tile), pos: (x,y), rot: ROTATION"
 
         if (this.hasX) {
-            builder.append(", X: ").append(this.xPosX).append(",").append(this.xPosY).append(")");
-        }
+            builder.append(", X: (").append(this.xPosX).append(",").append(this.xPosY).append(")");
+        } // "(Tile), pos: (x,y), rot: ROTATION, X: (Xx, Xy)"
         return builder.toString();
     }
 }
