@@ -1,9 +1,12 @@
 package comp1110.ass2.component;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 
 import comp1110.ass2.action.Action;
 import comp1110.ass2.gui.Colour;
+import comp1110.ass2.util.Functions;
 
 public class Player {
     protected int playerId;
@@ -12,7 +15,7 @@ public class Player {
 
     // note: the selected tile hasn't be removed from facade sheet
     protected Action activeAction = Action.NONE;
-    protected int colorBonusCount = 0;
+    protected Map<GameColor, Integer> appliedBonusCount = new HashMap<>();
 
     protected Optional<PlayerSheet> linkedPlayerSheet;
 
@@ -48,16 +51,16 @@ public class Player {
         return this.activeAction = action;
     }
 
-    public int getColorBonusCount() {
-        return colorBonusCount;
+    public int getAppliedBonusCount(GameColor color) {
+        return this.appliedBonusCount.getOrDefault(color, 0);
     }
 
-    public void addColorBonus() {
-        this.colorBonusCount++;
+    public void applyBonus(GameColor color) {
+        this.appliedBonusCount.merge(color, 1, Functions.INT_ADD);
     }
 
-    public void setColorBonusCount(int colorBonusCount) {
-        this.colorBonusCount = colorBonusCount;
+    public void setAppliedBonusCount(GameColor color, int colorBonusCount) {
+        this.appliedBonusCount.put(color, colorBonusCount);
     }
 
     public Optional<PlayerSheet> getPlayerSheet() { // questionable

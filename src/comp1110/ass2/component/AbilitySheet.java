@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import comp1110.ass2.configuration.AbilitySheetConfig;
 import comp1110.ass2.util.Functions;
@@ -34,6 +35,14 @@ public class AbilitySheet {
         this(config.getTracks(), config.getTrackColor());
     }
 
+    public AbilityTrack getTrackByColor(GameColor color){
+        return this.coloredTrack.getOrDefault(color, null);
+    }
+
+    public Set<GameColor> getAbilityColorSet(){
+        return this.coloredTrack.keySet();
+    }
+
     /**
      * Advance the specified ability track by a given number of steps
      * @param selectedColor The color of the track to advance
@@ -56,7 +65,8 @@ public class AbilitySheet {
                 continue;
             switch (cellType) {
                 case BONUS:
-                    finalReward.bonus += 1;
+                    GameColor color = track.getColor();
+                    finalReward.getBonusMap().merge(color, 1, Functions.INT_ADD);
                     break;
                 case ABILITY:
                     AbilityType ability = track.getAbilityType();

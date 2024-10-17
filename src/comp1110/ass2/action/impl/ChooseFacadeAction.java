@@ -18,13 +18,14 @@ public class ChooseFacadeAction extends SimpleWaitValueAction {
     @Override
     public boolean prepare(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
         Map<GameColor, Integer> availableColors = playerSheet.getDiceRolls().analyzeSelection();
-        int bonus = player.getColorBonusCount();
 
         List<FacadeTile> allRemainTiles = new ArrayList<>();
         for (Map.Entry<GameColor, Integer> entry : availableColors.entrySet()) {
-            if (entry.getValue() <= 0)
+            int bonus = player.getAppliedBonusCount(entry.getKey());
+            if (entry.getValue() + bonus <= 0)
                 continue;
-            Set<FacadeTile> availableTiles = playerSheet.getFacadeSheet().findRemainTilesByCost(entry.getKey(), entry.getValue() + bonus);
+            Set<FacadeTile> availableTiles = playerSheet.getFacadeSheet().findRemainTilesByCost(entry.getKey(),
+                    entry.getValue() + bonus);
             allRemainTiles.addAll(availableTiles);
         }
         context.availableTiles.setValue(allRemainTiles);

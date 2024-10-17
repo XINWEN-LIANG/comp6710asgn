@@ -15,7 +15,7 @@ public class AbilityTrack implements Cloneable {
     AbilityType abilityType;
     int reachedIndex;
 
-    AbilityTrack(GameColor color, CellType[] cellDefinition, AbilityType gainAbilityType) {
+    public AbilityTrack(GameColor color, CellType[] cellDefinition, AbilityType gainAbilityType) {
         this.color = color;
         this.trackLength = cellDefinition.length;
         this.cell = Arrays.copyOf(cellDefinition, cellDefinition.length);
