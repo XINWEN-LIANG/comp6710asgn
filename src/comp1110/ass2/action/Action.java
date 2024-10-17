@@ -1,0 +1,94 @@
+package comp1110.ass2.action;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Supplier;
+
+import comp1110.ass2.Game;
+import comp1110.ass2.component.Player;
+import comp1110.ass2.component.PlayerSheet;
+
+public class Action {
+    public static Map<String, Action> REGISTRY = new HashMap<>();
+
+    public static Action register(ActionType type, Supplier<ActionLogic> actionSupplier) {
+        Action action = new Action(type, actionSupplier);
+        Action.REGISTRY.put(ActionType.fullId(type), action);
+        return action;
+    }
+
+    // public static Action EMPTY = Action.register(BasicActionType.NONE,
+    // EmptyAction::new);
+    public static Action NONE = Action.register(BasicActionType.NONE, NoneAction::new);
+
+    public static Action PASS = Action.register(BasicActionType.PASS, PassAction::new);
+    public static Action NEXT = Action.register(BasicActionType.NEXT, null);  
+    public static Action CANCEL = Action.register(BasicActionType.NEXT, CancelAction::new);  
+    
+    public static Action ROLL_DICE = Action.register(BasicActionType.ROLL_DICE, null); // ?
+
+    public static Action CHOOSE_DICES = Action.register(BasicActionType.CHOOSE_DICES, null);  // ? this could be achieved by updating CHOOSE_FACADE
+    public static Action CHOOSE_FACADE = Action.register(BasicActionType.CHOOSE_FACADE, null);
+    public static Action DRAW_FACADE = Action.register(BasicActionType.DRAW_FACADE, null);
+
+    public static Action DICE_BONUS = Action.register(BasicActionType.DICE_BONUS, null);
+    public static Action GAIN_ABILITY = Action.register(BasicActionType.GAIN_ABILITY, GainAbilityAction::new);
+
+    public static Action COA_ONE_O = Action.register(BasicActionType.COA_ONE_O, null);
+    public static Action COA_GAIN_ABILITY = Action.register(BasicActionType.COA_GAIN_ABILITY, null);
+
+    public static Action ABILITY_REROLL_DICE = Action.register(BasicActionType.ABILITY_REROLL_DICE, null);
+    public static Action ABILITY_COLOR_CHANGE = Action.register(BasicActionType.ABILITY_COLOR_CHANGE, null);
+    public static Action ABILITY_NO_X = Action.register(BasicActionType.ABILITY_NO_X, null);
+    public static Action ABILITY_USE_AGAIN = Action.register(BasicActionType.ABILITY_USE_AGAIN, null);
+    public static Action ABILITY_ONE_X = Action.register(BasicActionType.ABILITY_ONE_X, null);
+
+    protected ActionType type;
+    protected boolean instantAction;
+    protected Supplier<ActionLogic> actionSupplier;
+    protected ActionLogic actionLogic;
+
+    public Action(ActionType type, Supplier<ActionLogic> actionSupplier) {
+        this.type = type;
+        this.actionSupplier = actionSupplier;
+        this.actionLogic = actionSupplier.get();
+        this.instantAction = (this.actionLogic instanceof InstantActionLogic);
+    }
+
+    public ActionType getActionType() {
+        return this.type;
+    }
+
+    public boolean isInstant() {
+        return this.instantAction;
+    }
+
+    public void recreateActionInstance() {
+        this.actionLogic = this.actionSupplier.get();
+    }
+
+    public boolean execute(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+        return this.actionLogic.execute(game, player, playerSheet, context);
+    }
+
+    public boolean ableToExecute(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+        return this.actionLogic.ableToExecute(game, player, playerSheet, context);
+    }
+
+    /* methods for non-instant actions */
+    public boolean isRunning(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+        return this.actionLogic.isRunning(game, player, playerSheet, context);
+    }
+
+    public boolean ableToStepNext(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+        return this.actionLogic.ableToStepNext(game, player, playerSheet, context);
+    }
+
+    public boolean stepNext(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+        return this.actionLogic.stepNext(game, player, playerSheet, context);
+    }
+
+    public boolean abort(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+        return this.actionLogic.abort(game, player, playerSheet, context);
+    }
+}

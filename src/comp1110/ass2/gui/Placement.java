@@ -1,8 +1,8 @@
 package comp1110.ass2.gui;
 
-import comp1110.ass2.Tile;
-
 import java.util.Arrays;
+
+import comp1110.ass2.component.Tile;
 
 public class Placement {
     String tileName;

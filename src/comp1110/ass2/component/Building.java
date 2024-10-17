@@ -1,4 +1,4 @@
-package comp1110.ass2;
+package comp1110.ass2.component;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -15,6 +15,7 @@ public class Building {
     protected int width;
     protected int height;
     protected Type[][] buildingGrid;
+    protected GameColor[][] buildingColor;
     protected int[] coatsOfArmsColumn;
     protected int[] coatsOfArmsRow;
     protected boolean[] rowFilled;
@@ -32,12 +33,25 @@ public class Building {
         for (Type[] row : this.buildingGrid) {
             Arrays.fill(row, Type.EMPTY);
         }
+        for (GameColor[] row : this.buildingColor) {
+            Arrays.fill(row, GameColor.WHITE);
+        }
         this.coatsOfArmsColumn = Arrays.copyOf(coaColumn, coaColumn.length);
         this.coatsOfArmsRow = Arrays.copyOf(coaRow, coaRow.length);
     }
 
-    public Building(BuildingConfig config){
+    public Building(BuildingConfig config) {
         this(config.width, config.height, config.getCoaColumn(), config.getCoaRow());
+    }
+
+    // warning: the return object isn't copied
+    public Type[][] getBuildingState() {
+        return this.buildingGrid;
+    }
+
+    // warning: the return object isn't copied
+    public GameColor[][] getBuildingColor() {
+        return this.buildingColor;
     }
 
     public boolean isValidPlace(BuildContext build) {
@@ -114,10 +128,13 @@ public class Building {
         for (Tuple<Integer, Integer> pos : occupation) {
             int x = pos.getItemA();
             int y = pos.getItemB();
-            if (build.hasX() && x == build.getxPosX() && y == build.getxPosY())
+            if (build.hasX() && x == build.getxPosX() && y == build.getxPosY()) {
                 this.buildingGrid[y][x] = Type.X;
-            else
+                this.buildingColor[y][x] = build.getTile().getColor();
+            } else {
                 this.buildingGrid[y][x] = Type.O;
+                this.buildingColor[y][x] = build.getTile().getColor();
+            }
         }
 
         // get region of shape

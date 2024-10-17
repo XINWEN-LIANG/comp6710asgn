@@ -2,8 +2,9 @@ package comp1110.ass2.configuration;
 
 public class GameConfiguration {
     public int playerCount;
-    public int diceCount;
     public int winScore;
+    
+    public int diceCount;
     protected FacadeSheetConfig facadeSheetConfig = new FacadeSheetConfig();
     protected AbilitySheetConfig abilitySheetConfig = new AbilitySheetConfig();
     protected BuildingConfig buildingConfig = new BuildingConfig();

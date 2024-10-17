@@ -1,6 +1,6 @@
 package comp1110.ass2.connector;
 
-import comp1110.ass2.GameColor;
+import comp1110.ass2.component.GameColor;
 import comp1110.ass2.gui.Colour;
 import comp1110.ass2.util.BiMap;
 

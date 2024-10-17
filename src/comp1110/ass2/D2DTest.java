@@ -1,5 +1,8 @@
 package comp1110.ass2;
 
+import comp1110.ass2.component.AbilityTrack;
+import comp1110.ass2.component.FacadeSheet;
+import comp1110.ass2.component.Tile;
 import comp1110.ass2.gui.Colour;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

@@ -1,4 +1,4 @@
-package comp1110.ass2;
+package comp1110.ass2.component;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -11,6 +11,7 @@ public class ResourceTracker {
     public int bonus = 0; // The number of bonus the player has.
     public int score = 0; // Player's current score
     public int redeemCOACount = 0; // The number of coat of arms (CoA) that can be redeemed by the player
+    public int choseFacadeChance = 0;
 
 
     /**

@@ -1,4 +1,4 @@
-package comp1110.ass2;
+package comp1110.ass2.component;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -40,6 +40,14 @@ public class DiceRolls {
 
     public boolean[] getDiceSelection() {
         return Arrays.copyOf(this.diceSelection, diceCount);
+    }
+
+    public boolean isDiceAllselected(){
+        boolean allselected = true;
+        for (boolean selection : this.diceSelection) {
+            allselected &= selection;
+        }
+        return allselected;
     }
 
     public void setDiceSelection(boolean[] selection) {

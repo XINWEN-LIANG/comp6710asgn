@@ -3,6 +3,12 @@ package comp1110.ass2;
 import java.util.ArrayList;
 import java.util.List;
 
+import comp1110.ass2.component.Dice;
+import comp1110.ass2.component.DiceRolls;
+import comp1110.ass2.component.FacadeSheet;
+import comp1110.ass2.component.Player;
+import comp1110.ass2.component.PlayerSheet;
+import comp1110.ass2.component.Tile;
 import comp1110.ass2.gui.Colour;
 import comp1110.ass2.gui.GameGUI;
 import comp1110.ass2.gui.LibraryView;

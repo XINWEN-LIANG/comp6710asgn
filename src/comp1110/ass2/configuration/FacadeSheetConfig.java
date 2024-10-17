@@ -1,9 +1,9 @@
 package comp1110.ass2.configuration;
 
-import comp1110.ass2.FacadeTile;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import comp1110.ass2.component.FacadeTile;
 
 public class FacadeSheetConfig {
     protected List<FacadeTile> tileList = new ArrayList<>();
