@@ -81,8 +81,11 @@ public class GameTemplate extends Application {
             if (this.game.getGameStatus() != Game.Status.ON_GOING)
                 return;
             this.uiContext.diceSelectionIndices.setValue(gui.getSelectedDice());
-            if (this.game.getGamePhase() != Phase.CHOOSE_ABILITY)
-                this.game.performAction(Action.CHOOSE_DICE, uiContext);
+            if (this.game.getGamePhase() == Phase.DECIDE) {
+                if (this.game.getControlPlayer().getResource().choseFacadeChance > 0)
+                    this.game.performAction(Action.CHOOSE_DICE, uiContext);
+            } else if (this.game.getGamePhase() == Phase.CHOOSE_ABILITY) {
+            }
         });
         gui.setOnTrackSelectionChanged((i) -> {
             if (this.game.getGameStatus() != Game.Status.ON_GOING)

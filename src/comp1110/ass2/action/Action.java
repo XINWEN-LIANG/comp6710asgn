@@ -8,6 +8,7 @@ import comp1110.ass2.Game;
 import comp1110.ass2.action.impl.CancelAction;
 import comp1110.ass2.action.impl.ChooseDiceAction;
 import comp1110.ass2.action.impl.ChooseFacadeAction;
+import comp1110.ass2.action.impl.DiceBonusAction;
 import comp1110.ass2.action.impl.DrawFacadeAction;
 import comp1110.ass2.action.impl.GainAbilityAction;
 import comp1110.ass2.action.impl.InstantChooseDiceAction;
@@ -45,7 +46,7 @@ public class Action {
     public static Action CHOOSE_FACADE = Action.register(BasicActionType.CHOOSE_FACADE, InstantChooseFacadeAction::new);   // this is useless since the GUI could call DRAW_FACADE directly
     public static Action DRAW_FACADE = Action.register(BasicActionType.DRAW_FACADE, DrawFacadeAction::new);
 
-    public static Action DICE_BONUS = Action.register(BasicActionType.DICE_BONUS, null);
+    public static Action DICE_BONUS = Action.register(BasicActionType.DICE_BONUS, DiceBonusAction::new);
     public static Action GAIN_ABILITY = Action.register(BasicActionType.GAIN_ABILITY, GainAbilityAction::new);
 
     public static Action COA_ONE_O = Action.register(BasicActionType.COA_ONE_O, null);

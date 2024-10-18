@@ -57,8 +57,8 @@ public class ChooseDiceAction implements ActionLogic {
         if (this.state != SimpleState.BEGIN)
             return false;
 
-        context.dice.setValue(playerSheet.getDiceRolls());
-        context.dice.setChanged();
+        context.diceColor.setValue(playerSheet.getDiceRolls().getDiceColors());
+        context.diceColor.setChanged();
 
         this.state = SimpleState.WAIT;
         return true;

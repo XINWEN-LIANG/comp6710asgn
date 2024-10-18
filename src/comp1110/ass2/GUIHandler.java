@@ -216,10 +216,10 @@ public class GUIHandler implements GameEventHandler {
     }
 
     protected void syncDiceFromContext(Game game) {
-        if (!this.linkedContext.dice.isChanged() || !this.linkedContext.dice.getValue().isPresent())
+        if (!this.linkedContext.diceColor.isChanged() || !this.linkedContext.diceColor.getValue().isPresent())
             return;
-        DiceRolls diceRolls = this.linkedContext.dice.getValue().get();
-        List<String> guiDiceList = diceRolls.getDiceColors().stream()
+        List<GameColor> diceColors = this.linkedContext.diceColor.getValue().get();
+        List<String> guiDiceList = diceColors.stream()
                 .map(ColorConnector::game2UIColor).map(Colour::toString).collect(Collectors.toUnmodifiableList());
         this.linkedGUI.setAvailableDice(guiDiceList);
         // this.linkedGUI.clearDiceSelection();
