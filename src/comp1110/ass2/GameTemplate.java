@@ -20,7 +20,7 @@ import javafx.scene.Scene;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
-public class GameApplication extends Application {
+public class GameTemplate extends Application {
     protected GameGUI gui;
     protected GameConfiguration config = Presents.defaultGameConfig();
     protected Game game = null;
