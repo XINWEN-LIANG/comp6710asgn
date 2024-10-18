@@ -231,9 +231,9 @@ public class Building {
                 } else {
                     finalReward.score += 2; // normal fully filled column
                 }
-            }
-            if (this.isCoatsOfArmsColumn(x)) {
-                finalReward.redeemCOACount += 1; // Count CoA in the filled column
+                if (this.isCoatsOfArmsColumn(x)) {
+                    finalReward.redeemCOACount += 1; // Count CoA in the filled column
+                }
             }
         }
         for (int y = minY; y < maxY + 1; y++) {
@@ -243,11 +243,12 @@ public class Building {
                 } else {
                     finalReward.score += 1; // normal fully filled row
                 }
-            }
-            if (this.isCoatsOfArmsRow(y)) {
-                finalReward.redeemCOACount += 1; // Count CoA in the filled row
+                if (this.isCoatsOfArmsRow(y)) {
+                    finalReward.redeemCOACount += 1; // Count CoA in the filled row
+                }
             }
         }
         return finalReward;
     }
 }
+
