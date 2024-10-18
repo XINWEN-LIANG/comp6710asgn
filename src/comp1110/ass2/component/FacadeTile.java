@@ -6,6 +6,10 @@ import java.util.Map;
 
 import comp1110.ass2.util.Tuple;
 
+/**
+ * Represents a facade tile, including its unique identifier, shape, and color
+ * Manages all available facade tiles and provides access to their properties
+ */
 public class FacadeTile {
     public static final Map<String, FacadeTile> REGISTRY = new HashMap<>();
 

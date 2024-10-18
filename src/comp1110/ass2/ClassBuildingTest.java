@@ -1,4 +1,5 @@
 package comp1110.ass2;
+import comp1110.ass2.configuration.BuildingConfig;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import comp1110.ass2.component.*;

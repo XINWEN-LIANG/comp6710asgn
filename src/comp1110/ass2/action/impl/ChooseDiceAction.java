@@ -10,6 +10,11 @@ import comp1110.ass2.action.UIContext;
 import comp1110.ass2.component.Player;
 import comp1110.ass2.component.PlayerSheet;
 
+/**
+ * Implements the logic for the "Choose Dice" action
+ * Manages the selection of dice, ensuring that changes are properly applied
+ * to the player's dice rolls and handling the action's state transitions
+ */
 public class ChooseDiceAction implements ActionLogic {
     protected SimpleState state = SimpleState.BEGIN;
 

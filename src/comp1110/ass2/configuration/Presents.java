@@ -22,6 +22,11 @@ public class Presents {
         return gameConfiguration;
     }
 
+    /**
+     * predefined list of facade tiles
+     * -1 -> infinite
+     * 1/2 -> the count
+     */
     public static FacadeSheetConfig defaultFacadeSheetConfig() {
         FacadeSheetConfig facadeSheetConfig = new FacadeSheetConfig();
         facadeSheetConfig.tileList = Arrays.asList(
@@ -41,6 +46,9 @@ public class Presents {
         return facadeSheetConfig;
     }
 
+    /**
+     * the colors of ability track and their corresponding cell types and ability types
+     */
     public static AbilitySheetConfig defaultAbilitySheetConfig() {
         AbilitySheetConfig abilitySheetConfig = new AbilitySheetConfig();
         abilitySheetConfig.trackColor = Arrays.asList(GameColor.RED, GameColor.BLUE, GameColor.PURPLE, GameColor.GREEN,
@@ -67,6 +75,9 @@ public class Presents {
         return abilitySheetConfig;
     }
 
+    /**
+     * width and height, the positions of CoA
+     */
     public static BuildingConfig defaultBuildingConfig() {
         BuildingConfig buildingConfig = new BuildingConfig();
         buildingConfig.width = 5;

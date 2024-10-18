@@ -8,6 +8,10 @@ import comp1110.ass2.action.Action;
 import comp1110.ass2.gui.Colour;
 import comp1110.ass2.util.Functions;
 
+/**
+ * Represent a player, managing player-specific data such as resources,
+ * selected facade tiles, active actions, applied bonuses
+ */
 public class Player {
     protected int playerId;
     protected ResourceTracker resource;

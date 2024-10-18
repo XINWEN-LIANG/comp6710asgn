@@ -4,6 +4,9 @@ import comp1110.ass2.Game;
 import comp1110.ass2.component.Player;
 import comp1110.ass2.component.PlayerSheet;
 
+/**
+ * An abstract base class for actions
+ */
 public abstract class SimpleWaitValueAction implements ActionLogic {
     public enum SimpleState {
         BEGIN, WAIT, END;

@@ -2,6 +2,9 @@ package comp1110.ass2.component;
 
 import comp1110.ass2.configuration.GameConfiguration;
 
+/**
+ * Represents a player sheet， include building, abilities, facade layout, and dice rolls.
+ */
 public class PlayerSheet {
     protected Building building;
     protected AbilitySheet abilitySheet;

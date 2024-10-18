@@ -13,7 +13,10 @@ import comp1110.ass2.component.GameColor;
 import comp1110.ass2.component.Player;
 import comp1110.ass2.component.PlayerSheet;
 
-public class ChooseFacadeAction extends SimpleWaitValueAction {
+/**
+ * Implement the logic for the "Choose Tile" action
+ */
+ public class ChooseFacadeAction extends SimpleWaitValueAction {
 
     @Override
     public boolean prepare(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
