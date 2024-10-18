@@ -1,13 +1,16 @@
 package comp1110.ass2.configuration;
 
+import comp1110.ass2.component.ResourceTracker;
+
 public class GameConfiguration {
     public int playerCount;
     public int winScore;
-    
+
     public int diceCount;
     protected FacadeSheetConfig facadeSheetConfig = new FacadeSheetConfig();
     protected AbilitySheetConfig abilitySheetConfig = new AbilitySheetConfig();
     protected BuildingConfig buildingConfig = new BuildingConfig();
+    protected ResourceTracker initialResource = new ResourceTracker();
 
     public FacadeSheetConfig getFacadeSheetConfig() {
         return facadeSheetConfig;
@@ -21,6 +24,10 @@ public class GameConfiguration {
         return buildingConfig;
     }
 
+    public ResourceTracker getInitialResource() {
+        return initialResource;
+    }
+
     public void setFacadeSheetConfig(FacadeSheetConfig facadeSheetConfig) {
         this.facadeSheetConfig = facadeSheetConfig;
     }
@@ -31,5 +38,9 @@ public class GameConfiguration {
 
     public void setBuildingConfig(BuildingConfig buildingConfig) {
         this.buildingConfig = buildingConfig;
+    }
+
+    public void setInitialResource(ResourceTracker initialResource) {
+        this.initialResource = initialResource;
     }
 }
