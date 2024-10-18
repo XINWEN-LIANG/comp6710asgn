@@ -257,5 +257,10 @@ public class GUIHandler implements GameEventHandler {
 
     protected void syncControlPlayer(Game game) {
         this.linkedGUI.setControlPlayer(game.getControlPlayer().getPlayerId());
+        this.linkedGUI.setSelectedPlayer(game.getControlPlayer().getPlayerId());
     }
+
+    // protected void syncActivePlayer(Game game) {
+    // this.linkedGUI.setSelectedPlayer(game.getActivePlayer().getPlayerId());
+    // }
 };

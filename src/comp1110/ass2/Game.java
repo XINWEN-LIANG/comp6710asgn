@@ -142,6 +142,9 @@ public class Game {
             this.chooseAbilityPlayerIndex++;
             if (this.chooseAbilityPlayerIndex == this.activePlayerIndex)
                 this.toNextPlayerChooseAbility();
+            else
+                GameLogger.getLogger().log("Now it's Player (" + Integer.toString(this.chooseAbilityPlayerIndex)
+                        + ")'s' turn to gain an ability.");
         }
     }
 
@@ -176,6 +179,28 @@ public class Game {
         } else {
             this.phase = Phase.getNextPhase(this.phase);
             this.setupPhase();
+        }
+    }
+
+    protected void setupPhase() {
+        if (this.phase == Phase.DECIDE) {
+            this.getActivePlayerSheet().getDiceRolls().roll();
+            this.getActivePlayer().getResource().choseFacadeChance = 1;
+            GameLogger.getLogger().log(
+                    "Now it's Player (" + Integer.toString(this.activePlayerIndex) + ")'s' turn to make decisions.");
+        } else if (this.phase == Phase.CHOOSE_ABILITY) {
+            if (this.playerSheetList.get(this.activePlayerIndex).getDiceRolls().isDiceAllselected()) {
+                this.toNextPhase();
+                return;
+            }
+            if (this.playerCount - 1 <= 0) {
+                this.toNextPhase();
+                return;
+            }
+            this.chooseAbilityPlayerIndex = this.activePlayerIndex == 0 ? 1 : 0;
+            GameLogger.getLogger().log(
+                    "Now it's Player (" + Integer.toString(this.chooseAbilityPlayerIndex)
+                            + ")'s' turn to gain an ability.");
         }
     }
 
@@ -347,21 +372,7 @@ public class Game {
         return actionList;
     }
 
-    protected void setupPhase() {
-        if (this.phase == Phase.DECIDE) {
-            this.getActivePlayerSheet().getDiceRolls().roll();
-            this.getActivePlayer().getResource().choseFacadeChance = 1;
-        } else if (this.phase == Phase.CHOOSE_ABILITY) {
-            if (this.playerSheetList.get(this.activePlayerIndex).getDiceRolls().isDiceAllselected())
-                this.toNextPhase();
-            if (this.playerCount - 1 <= 0)
-                this.toNextPhase();
-            this.chooseAbilityPlayerIndex = this.activePlayerIndex == 0 ? 1 : 0;
-        }
-    }
-
     protected void onActionUpdate(int playerIndex, Action action, UIContext context, boolean actionReturnValue) {
-        // TODO update GUI when action performed (in handler)
         for (Map.Entry<String, GameEventHandler> entry : this.eventHandlerMap.entrySet()) {
             entry.getValue().handleActionUpdate(this, playerIndex, action, context, actionReturnValue);
         }

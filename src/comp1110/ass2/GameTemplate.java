@@ -53,11 +53,11 @@ public class GameTemplate extends Application {
             }
             this.uiContext.aiList.setValue(aiList);
 
-            this.game.gameStart();
             GameLogger.getLogger().setGuiConsumer(msg -> gui.setMessage(msg));
             GameLogger.getLogger().setLoggerMode(Mode.GUI);
-
             GameLogger.getLogger().log("start new game with " + np + " players");
+
+            this.game.gameStart();
         });
 
         gui.setOnTileSelected((name) -> {
@@ -65,8 +65,9 @@ public class GameTemplate extends Application {
                 return;
             this.uiContext.selectedTile.setValue(TileConnector.ui2InternalTile(name));
             this.uiContext.selectedTile.setChanged();
-            if (this.game.getGamePhase() != Phase.CHOOSE_ABILITY);
-                this.game.performAction(Action.CHOOSE_FACADE, uiContext);
+            if (this.game.getGamePhase() != Phase.CHOOSE_ABILITY)
+                ;
+            this.game.performAction(Action.CHOOSE_FACADE, uiContext);
         });
         gui.setOnTilePlaced((p) -> {
             if (this.game.getGameStatus() != Game.Status.ON_GOING)
@@ -104,7 +105,7 @@ public class GameTemplate extends Application {
         });
 
         gui.setOnPass((btnName) -> {
-            gui.setMessage("pass: " + btnName);
+            // GameLogger.getLogger().log("pass: " + btnName);
             if (this.game.getGameStatus() != Game.Status.ON_GOING)
                 return;
             this.game.performAction(Action.PASS, uiContext);
