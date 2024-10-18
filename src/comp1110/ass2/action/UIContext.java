@@ -9,6 +9,8 @@ import comp1110.ass2.component.FacadeTile;
 import comp1110.ass2.util.TrackedField;
 
 public class UIContext {
+    public TrackedField<Integer> playerCount = new TrackedField<Integer>(0);
+    public TrackedField<List<Boolean>> aiList = new TrackedField<List<Boolean>>(new ArrayList<>());
     public TrackedField<List<Integer>> diceSelectionIndices = new TrackedField<List<Integer>>(new ArrayList<>());
     public TrackedField<FacadeTile> selectedTile = new TrackedField<FacadeTile>(null);
     public TrackedField<BuildContext> buildContext = new TrackedField<BuildContext>(null);

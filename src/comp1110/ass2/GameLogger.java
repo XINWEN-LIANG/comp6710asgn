@@ -41,7 +41,7 @@ public class GameLogger {
         if (this.loggerMode == Mode.GUI && this.guiConsumer != null) {
             this.guiConsumer.accept(msg);
         } else {
-            System.err.println(msg);
+            System.err.println("ERROR: " + msg);
         }
     }
 
@@ -49,7 +49,7 @@ public class GameLogger {
         if (this.loggerMode == Mode.GUI && this.guiConsumer != null) {
             this.guiConsumer.accept(msg);
         } else {
-            System.out.println(msg);
+            System.out.println("INFO: " + msg);
         }
     }
 }

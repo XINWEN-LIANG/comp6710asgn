@@ -6,6 +6,8 @@ import java.util.function.Supplier;
 
 import comp1110.ass2.Game;
 import comp1110.ass2.action.impl.CancelAction;
+import comp1110.ass2.action.impl.ChooseDiceAction;
+import comp1110.ass2.action.impl.ChooseFacadeAction;
 import comp1110.ass2.action.impl.GainAbilityAction;
 import comp1110.ass2.action.impl.NoneAction;
 import comp1110.ass2.action.impl.PassAction;
@@ -13,12 +15,19 @@ import comp1110.ass2.component.Player;
 import comp1110.ass2.component.PlayerSheet;
 
 public class Action {
-    public static Map<String, Action> REGISTRY = new HashMap<>();
+    public static final Map<String, Action> REGISTRY = new HashMap<>();
+    public static final Supplier<ActionLogic> EMPTY_SUPPLIER = NoneAction::new;
 
     public static Action register(ActionType type, Supplier<ActionLogic> actionSupplier) {
+        if (actionSupplier == null)
+            actionSupplier = EMPTY_SUPPLIER; 
         Action action = new Action(type, actionSupplier);
         Action.REGISTRY.put(ActionType.fullId(type), action);
         return action;
+    }
+
+    public static Action getAction(ActionType type) {
+        return Action.REGISTRY.getOrDefault(type, Action.NONE);
     }
 
     // public static Action EMPTY = Action.register(BasicActionType.NONE,
@@ -31,8 +40,8 @@ public class Action {
     
     public static Action ROLL_DICE = Action.register(BasicActionType.ROLL_DICE, null); // ?
 
-    public static Action CHOOSE_DICE = Action.register(BasicActionType.CHOOSE_DICE, null);  // ? this could be achieved by updating CHOOSE_FACADE
-    public static Action CHOOSE_FACADE = Action.register(BasicActionType.CHOOSE_FACADE, null);
+    public static Action CHOOSE_DICE = Action.register(BasicActionType.CHOOSE_DICE, ChooseDiceAction::new);  // ? this could be achieved by updating CHOOSE_FACADE
+    public static Action CHOOSE_FACADE = Action.register(BasicActionType.CHOOSE_FACADE, ChooseFacadeAction::new);
     public static Action DRAW_FACADE = Action.register(BasicActionType.DRAW_FACADE, null);
 
     public static Action DICE_BONUS = Action.register(BasicActionType.DICE_BONUS, null);

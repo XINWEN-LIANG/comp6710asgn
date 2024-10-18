@@ -63,7 +63,7 @@ public class Player {
         this.appliedBonusCount.put(color, colorBonusCount);
     }
 
-    public Optional<PlayerSheet> getPlayerSheet() { // questionable
+    public Optional<PlayerSheet> getPlayerSheet() { // questionable, taking use of this method might be a design failure
         return this.linkedPlayerSheet;
     }
 

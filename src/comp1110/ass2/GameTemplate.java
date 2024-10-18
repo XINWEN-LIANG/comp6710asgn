@@ -3,12 +3,15 @@ package comp1110.ass2;
 import java.util.ArrayList;
 import java.util.List;
 
+import comp1110.ass2.GameLogger.Mode;
 import comp1110.ass2.component.Dice;
 import comp1110.ass2.component.DiceRolls;
 import comp1110.ass2.component.FacadeSheet;
 import comp1110.ass2.component.Player;
 import comp1110.ass2.component.PlayerSheet;
 import comp1110.ass2.component.Tile;
+import comp1110.ass2.configuration.GameConfiguration;
+import comp1110.ass2.configuration.Presents;
 import comp1110.ass2.gui.Colour;
 import comp1110.ass2.gui.GameGUI;
 import comp1110.ass2.gui.LibraryView;
@@ -26,6 +29,9 @@ public class GameTemplate extends Application {
     private FacadeSheet facadeSheet;
     private DiceRolls diceRolls;
 
+    protected Game game = null;
+    protected GameConfiguration config = Presents.defaultGameConfig();
+
     @Override
     public void start(Stage stage) throws Exception {
         gui = new GameGUI();
@@ -38,9 +44,18 @@ public class GameTemplate extends Application {
         // replace them with your own.
 
         gui.setOnStartGame((np, isAI) -> {
-            gui.setMessage("start new game with " + np + " players");
-            facadeSheet = new FacadeSheet(); // 初始化 FacadeSheet
+            this.config.playerCount = np;
+            // TODO: AI player
+            this.game = new Game(this.config);
+            this.game.gameStart();
+            GameLogger.getLogger().setGuiConsumer(msg -> gui.setMessage(msg));
+            GameLogger.getLogger().setLoggerMode(Mode.GUI);
 
+            gui.setMessage("start new game with " + np + " players");
+
+            // TODO: sync initial state
+            
+            /*
             players = new ArrayList<>();
             for (int i = 0; i < np; i++) {
                 Player player = new Player(i, new PlayerSheet(), diceRolls);
@@ -88,6 +103,7 @@ public class GameTemplate extends Application {
                     gui.setAvailableTiles(newAvailableTiles);
                 }
             });
+            */
         });
 
         gui.setOnTilePlaced((p) -> {
@@ -111,8 +127,8 @@ public class GameTemplate extends Application {
                     for (int j = 0; j < shape[i].length; j++) {
                         if (shape[i][j] == 1) {
 
-                            int grid_X = x + j;  // 横坐标位置
-                            int grid_Y = y + (shape.length - 1 - i);  // 纵坐标位置
+                            int grid_X = x + j; // 横坐标位置
+                            int grid_Y = y + (shape.length - 1 - i); // 纵坐标位置
 
                             gui.setMessage("Tile placed: " + tileName + " at (" + x + ", " + y + ")");
                             gui.setFacadeSquare(currentPlayer.getPlayerId(), grid_X, grid_Y,
@@ -193,61 +209,63 @@ public class GameTemplate extends Application {
 
         gui.setOnGameAction((s) -> {
             gui.setMessage("action: " + s);
-            if (s.equals("Reroll")){
+            if (s.equals("Reroll")) {
                 diceRolls.roll();
             }
-                //gui.setAvailableActions(List.of("Reroll"));
+            // gui.setAvailableActions(List.of("Reroll"));
         });
 
-        //TODO：需要关心的地方，confirm没有效果
+        // TODO：需要关心的地方，confirm没有效果
         gui.setOnConfirm((s) -> {
-//            System.out.println("handleConfirm called");
-//            if (currentPlacement == null) {
-//                gui.setMessage("No tile placement pending. Please select a tile first.");
-//                return;
-//            }
-//
-//            Player currentPlayer = players.get(currentPlayerIndex);
-//            String tileName = currentPlacement.getTileName();
-//            int x = currentPlacement.getX();
-//            int y = currentPlacement.getY();
-//            int rotateTimes = currentPlacement.getRotation();
-//
-//            Tile selectedTile;
-//            try {
-//                selectedTile = Tile.valueOf(tileName); // 获取选中的tile
-//            } catch (IllegalArgumentException e) {
-//                gui.setMessage("Invalid tile name: " + tileName);
-//                return;
-//            }
-//
-//            // 调用draw方法判断放置的有效性
-//            boolean validPlaced;
-//            try {
-//                validPlaced = currentPlayer.draw(selectedTile, x, y, rotateTimes, currentPlayer.getPlayerSheet());
-//            } catch (Exception e) {
-//                gui.setMessage("Error during tile placement: " + e.getMessage());
-//                return;
-//            }
-//
-//            if (validPlaced) {
-//                // 如果放置有效，更新GUI中的建筑显示
-//                int[][] shape = selectedTile.getShape();
-//                for (int i = 0; i < shape.length; i++) {
-//                    for (int j = 0; j < shape[i].length; j++) {
-//                        if (shape[i][j] == 1) {
-//                            int grid_X = x + i;  // 横坐标位置
-//                            int grid_Y = y + j;  // 纵坐标位置
-//                            gui.setFacadeSquare(currentPlayer.getPlayerNumber(), grid_X, grid_Y,
-//                                    selectedTile.getColor().toString(), true);
-//                        }
-//                    }
-//                }
-//                gui.setMessage("Tile placed successfully: " + tileName + " at (" + x + ", " + y + ")");
-//
-//                // 重置 pendingPlacement
-//                currentPlacement = null;
-//            }
+            // System.out.println("handleConfirm called");
+            // if (currentPlacement == null) {
+            // gui.setMessage("No tile placement pending. Please select a tile first.");
+            // return;
+            // }
+            //
+            // Player currentPlayer = players.get(currentPlayerIndex);
+            // String tileName = currentPlacement.getTileName();
+            // int x = currentPlacement.getX();
+            // int y = currentPlacement.getY();
+            // int rotateTimes = currentPlacement.getRotation();
+            //
+            // Tile selectedTile;
+            // try {
+            // selectedTile = Tile.valueOf(tileName); // 获取选中的tile
+            // } catch (IllegalArgumentException e) {
+            // gui.setMessage("Invalid tile name: " + tileName);
+            // return;
+            // }
+            //
+            // // 调用draw方法判断放置的有效性
+            // boolean validPlaced;
+            // try {
+            // validPlaced = currentPlayer.draw(selectedTile, x, y, rotateTimes,
+            // currentPlayer.getPlayerSheet());
+            // } catch (Exception e) {
+            // gui.setMessage("Error during tile placement: " + e.getMessage());
+            // return;
+            // }
+            //
+            // if (validPlaced) {
+            // // 如果放置有效，更新GUI中的建筑显示
+            // int[][] shape = selectedTile.getShape();
+            // for (int i = 0; i < shape.length; i++) {
+            // for (int j = 0; j < shape[i].length; j++) {
+            // if (shape[i][j] == 1) {
+            // int grid_X = x + i; // 横坐标位置
+            // int grid_Y = y + j; // 纵坐标位置
+            // gui.setFacadeSquare(currentPlayer.getPlayerNumber(), grid_X, grid_Y,
+            // selectedTile.getColor().toString(), true);
+            // }
+            // }
+            // }
+            // gui.setMessage("Tile placed successfully: " + tileName + " at (" + x + ", " +
+            // y + ")");
+            //
+            // // 重置 pendingPlacement
+            // currentPlacement = null;
+            // }
         });
 
         gui.setOnPass((s) -> {

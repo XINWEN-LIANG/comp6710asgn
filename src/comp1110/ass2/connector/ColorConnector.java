@@ -20,11 +20,11 @@ public class ColorConnector {
         return map;
     }
 
-    public static GameColor UI2DiceColor(Colour colour){
+    public static GameColor ui2GameColor(Colour colour){
         return COLOR_BI_MAP.getKey(colour);
     }
 
-    public static Colour Dice2UIColor(GameColor color){
+    public static Colour game2UIColor(GameColor color){
         return COLOR_BI_MAP.get(color);
     }
 }

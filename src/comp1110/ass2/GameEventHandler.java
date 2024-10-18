@@ -5,19 +5,17 @@ import comp1110.ass2.action.UIContext;
 import comp1110.ass2.component.Player;
 
 public interface GameEventHandler {
-    public void handleActionUpdate(Player player, Action action, UIContext context);
+    public void handleActionUpdate(Game game, Player player, Action action, UIContext context);
 
-    public void handleRoundBegin();
+    public void handleRoundBegin(Game game);
 
-    public void handleRoundEnd();
+    public void handleRoundEnd(Game game);
 
-    public void handleTurnBegin();
+    public void handleTurnBegin(Game game);
 
-    public void handleTurnEnd();
+    public void handleTurnEnd(Game game);
 
-    public void handleGameStart();
+    public void handleGameStart(Game game);
 
-    public void handleGameEnd(boolean endByWin);
-
-    public void handleGameWin();
+    public void handleGameEnd(Game game, boolean endByWin);
 }

@@ -10,7 +10,7 @@ public class FacadeTile {
     public static final Map<String, FacadeTile> REGISTRY = new HashMap<>();
 
     public static FacadeTile register(String identifier, FacadeShape shape, GameColor color) {
-        FacadeTile tile = FacadeTile.register(identifier, shape, color);
+        FacadeTile tile = new FacadeTile(identifier, shape, color);
         FacadeTile.REGISTRY.put(tile.getId(), tile);
         return tile;
     }

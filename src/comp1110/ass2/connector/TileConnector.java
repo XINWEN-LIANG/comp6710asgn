@@ -43,11 +43,11 @@ public class TileConnector {
         return map;
     }
 
-    public static FacadeTile UI2InternalTile(String tileName) {
+    public static FacadeTile ui2InternalTile(String tileName) {
         return TILE_BI_MAP.getKey(tileName);
     }
 
-    public static String Internal2UITile(FacadeTile tile) {
+    public static String internal2UITile(FacadeTile tile) {
         return TILE_BI_MAP.get(tile);
     }
 }

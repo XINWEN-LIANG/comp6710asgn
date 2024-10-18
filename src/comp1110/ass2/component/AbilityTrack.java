@@ -23,27 +23,6 @@ public class AbilityTrack implements Cloneable {
         this.reachedIndex = -1;
     }
 
-    // RED(Colour.RED, new boolean[9],
-    // Map.of(0, AbilityType.PLUS, 1, AbilityType.REROLL, 2, AbilityType.PLUS, 3,
-    // AbilityType.REROLL,
-    // 4, AbilityType.REROLL, 5, AbilityType.REROLL, 8, AbilityType.GET2POINTS)),
-    // BLUE(Colour.BLUE, new boolean[9],
-    // Map.of(0, AbilityType.PLUS, 1, AbilityType.NO_X, 3, AbilityType.NO_X, 4,
-    // AbilityType.PLUS,
-    // 5, AbilityType.NO_X, 8, AbilityType.GET2POINTS)),
-    // PURPLE(Colour.PURPLE, new boolean[9],
-    // Map.of(0, AbilityType.PLUS, 2, AbilityType.ONE_X, 3, AbilityType.PLUS, 4,
-    // AbilityType.ONE_X,
-    // 6, AbilityType.ONE_X, 8, AbilityType.GET2POINTS)),
-    // GREEN(Colour.GREEN, new boolean[9],
-    // Map.of(0, AbilityType.PLUS, 3, AbilityType.COLORCHANGE, 4, AbilityType.PLUS,
-    // 6, AbilityType.COLORCHANGE,
-    // 7, AbilityType.COLORCHANGE, 8, AbilityType.GET2POINTS)),
-    // YELLOW(Colour.YELLOW, new boolean[9],
-    // Map.of(0, AbilityType.PLUS, 2, AbilityType.USEAGAIN, 3, AbilityType.PLUS, 5,
-    // AbilityType.USEAGAIN,
-    // 6, AbilityType.USEAGAIN, 8, AbilityType.GET2POINTS));
-
     /**
      * Check if there are any cells left to advance to.
      * @return True if there are cells remaining on the track, false otherwise.
@@ -71,7 +50,7 @@ public class AbilityTrack implements Cloneable {
      */
     public int getRemainCells(CellType type) {
         int count = 0; // Initialize count of remaining cells of the given type
-        for (int index = this.reachedIndex + 1; this.reachedIndex < this.trackLength; index++) {
+        for (int index = this.reachedIndex + 1; index < this.trackLength; index++) {
             // Count the remaining cells of the given type
             if (this.cell[index] == type)
                 count++;

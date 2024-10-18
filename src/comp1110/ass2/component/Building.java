@@ -44,6 +44,7 @@ public class Building {
         this.width = width;
         this.height = height;
         this.buildingGrid = new Type[height][width];
+        this.buildingColor = new GameColor[height][width];
         for (Type[] row : this.buildingGrid) {
             Arrays.fill(row, Type.EMPTY); // Initialize as EMPTY
         }
@@ -60,6 +61,14 @@ public class Building {
      */
     public Building(BuildingConfig config) {
         this(config.width, config.height, config.getCoaColumn(), config.getCoaRow());
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
     }
 
     // warning: the return object isn't copied
