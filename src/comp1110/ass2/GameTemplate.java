@@ -61,18 +61,18 @@ public class GameTemplate extends Application {
         });
 
         gui.setOnTileSelected((name) -> {
-            System.out.println("TileSelected");
             if (this.game.getGameStatus() != Game.Status.ON_GOING)
                 return;
             this.uiContext.selectedTile.setValue(TileConnector.ui2InternalTile(name));
+            this.uiContext.selectedTile.setChanged();
             if (this.game.getGamePhase() != Phase.CHOOSE_ABILITY);
                 this.game.performAction(Action.CHOOSE_FACADE, uiContext);
         });
         gui.setOnTilePlaced((p) -> {
-            System.out.println("TilePlaced");
             if (this.game.getGameStatus() != Game.Status.ON_GOING)
                 return;
             this.uiContext.buildContext.setValue(PlacementConnector.ui2BuildContext(p));
+            this.uiContext.buildContext.setChanged();
             if (this.game.getGamePhase() != Phase.CHOOSE_ABILITY)
                 this.game.performAction(Action.DRAW_FACADE, uiContext);
         });

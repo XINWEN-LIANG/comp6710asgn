@@ -150,6 +150,7 @@ public class Game {
         this.phase = Phase.DECIDE;
         this.activePlayerIndex = 0;
         this.roundCount += 1;
+        this.setupPhase();
         this.onRoundBegin();
     }
 
@@ -163,6 +164,7 @@ public class Game {
             this.phase = Phase.DECIDE;
             this.activePlayerIndex += 1;
             this.chooseAbilityPlayerIndex = 0;
+            this.setupPhase();
             this.onTurnBegin();
         }
     }
@@ -173,8 +175,8 @@ public class Game {
             this.toNextTurn();
         } else {
             this.phase = Phase.getNextPhase(this.phase);
+            this.setupPhase();
         }
-        this.setupPhase();
     }
 
     public boolean gameStart() {
@@ -318,7 +320,8 @@ public class Game {
             } // If the player has a chance to choose a facade
             else {
                 if (activePlayer.getResource().choseFacadeChance > 0) {
-                    // actionList.add(Action.CHOOSE_FACADE);       // commented: move CHOOSE_FACADE from action list to gui call
+                    // actionList.add(Action.CHOOSE_FACADE); // commented: move CHOOSE_FACADE from
+                    // action list to gui call
                     if (abilityAmount.get(AbilityType.REROLL) > 0) // these abilities have 3 different apply conditions
                         actionList.add(Action.ABILITY_REROLL_DICE);
                     if (abilityAmount.get(AbilityType.COLOR_CHANGE) > 0)
@@ -351,7 +354,9 @@ public class Game {
         } else if (this.phase == Phase.CHOOSE_ABILITY) {
             if (this.playerSheetList.get(this.activePlayerIndex).getDiceRolls().isDiceAllselected())
                 this.toNextPhase();
-            this.chooseAbilityPlayerIndex = 0;
+            if (this.playerCount - 1 <= 0)
+                this.toNextPhase();
+            this.chooseAbilityPlayerIndex = this.activePlayerIndex == 0 ? 1 : 0;
         }
     }
 

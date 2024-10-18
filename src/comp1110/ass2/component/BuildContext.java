@@ -104,11 +104,11 @@ public class BuildContext {
     }
 
     public int getxPosX() {
-        return xPosX;
+        return this.remapCoord(Tuple.of(this.xPosX, this.xPosY)).getItemA();
     }
 
     public int getxPosY() {
-        return xPosY;
+        return this.remapCoord(Tuple.of(this.xPosX, this.xPosY)).getItemB();
     }
 
     /**

@@ -1,14 +1,16 @@
 package comp1110.ass2.component;
 
-import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import comp1110.ass2.configuration.BuildingConfig;
 import comp1110.ass2.util.Tuple;
 
 /**
- * Represents the building structure in the game, managing placement, color, and filled state
+ * Represents the building structure in the game, managing placement, color, and
+ * filled state
  */
 public class Building {
     /**
@@ -35,10 +37,10 @@ public class Building {
     /**
      * Construct a Building with specified dimensions and coats of arms information.
      *
-     * @param width Width of the building
-     * @param height Height of the building
+     * @param width     Width of the building
+     * @param height    Height of the building
      * @param coaColumn Column positions for coats of arms
-     * @param coaRow Row positions for coats of arms
+     * @param coaRow    Row positions for coats of arms
      */
     public Building(int width, int height, int[] coaColumn, int[] coaRow) {
         this.width = width;
@@ -57,7 +59,9 @@ public class Building {
 
     /**
      * Construct a Building from a BuildingConfig object
-     * @param config Configuration object provide width, height, and coat of arms details
+     * 
+     * @param config Configuration object provide width, height, and coat of arms
+     *               details
      */
     public Building(BuildingConfig config) {
         this(config.width, config.height, config.getCoaColumn(), config.getCoaRow());
@@ -83,6 +87,7 @@ public class Building {
 
     /**
      * Check if a given placement is valid in the building
+     * 
      * @param build The build context containing placement information
      * @return true if the placement is valid, false otherwise
      */
@@ -90,28 +95,30 @@ public class Building {
         List<Tuple<Integer, Integer>> occupation = build.getOccupationList();
 
         // check within border
+        int maxY = 0;
         for (Tuple<Integer, Integer> pos : occupation) {
             int x = pos.getItemA();
             int y = pos.getItemB();
             if (x < 0 || x >= this.width || y < 0 || y >= this.height)
                 return false;
+            maxY = maxY < y ? y : maxY;
         }
 
         // check overlap
-        List<Tuple<Integer, Integer>> lowestCellList = new ArrayList<>();
+        Map<Integer, Integer> lowestCellMap = new HashMap<>();
         for (Tuple<Integer, Integer> pos : occupation) {
             int x = pos.getItemA();
             int y = pos.getItemB();
             if (this.buildingGrid[y][x] != Type.EMPTY)
                 return false;
-            if (y == build.getPosY())
-                lowestCellList.add(pos); // Add cells that are at the bottom of the shape
+            if (y < lowestCellMap.getOrDefault(x, maxY + 1))
+                lowestCellMap.put(x, y); // Add cells that are at the bottom of the shape
         }
 
         // check support
-        for (Tuple<Integer, Integer> pos : lowestCellList) {
-            int x = pos.getItemA();
-            int y = pos.getItemB();
+        for (Map.Entry<Integer, Integer> pos : lowestCellMap.entrySet()) {
+            int x = pos.getKey();
+            int y = pos.getValue();
             if (y == 0 || this.buildingGrid[y - 1][x] != Type.EMPTY)
                 return true;
         }
@@ -120,6 +127,7 @@ public class Building {
 
     /**
      * Check if the specified row has a coat of arms
+     * 
      * @param index Row index to check
      * @return true if the row contains a coat of arms, false otherwise
      */
@@ -129,6 +137,7 @@ public class Building {
 
     /**
      * Check if the specified column has a coat of arms
+     * 
      * @param index Column index to check
      * @return true if the column contains a coat of arms, false otherwise
      */
@@ -138,6 +147,7 @@ public class Building {
 
     /**
      * Check if the specified row is completely filled
+     * 
      * @param y Row index to check
      * @return true if the row is filled, false otherwise
      */
@@ -150,6 +160,7 @@ public class Building {
 
     /**
      * Check if the specified column is completely filled
+     * 
      * @param x Column index to check
      * @return true if the column is filled, false otherwise
      */
@@ -162,6 +173,7 @@ public class Building {
 
     /**
      * Check if the specified row is all marked 'O'
+     * 
      * @param y Row index to check
      * @return true if the row is only 'O' marked, false otherwise
      */
@@ -174,6 +186,7 @@ public class Building {
 
     /**
      * Check if the specified column is all marked 'O'
+     * 
      * @param x Column index to check
      * @return true if the column is only 'O' marked, false otherwise
      */
@@ -185,7 +198,9 @@ public class Building {
     }
 
     /**
-     * Draw the tile on the building grid, update the building state, and calculate rewards
+     * Draw the tile on the building grid, update the building state, and calculate
+     * rewards
+     * 
      * @param build The build context containing placement information
      * @return A ResourceTracker object representing any rewards obtained by drawing
      */
@@ -196,7 +211,8 @@ public class Building {
             int x = pos.getItemA();
             int y = pos.getItemB();
             // Check if this is the special 'X' position
-            if (build.hasX() && x == build.getxPosX() && y == build.getxPosY()) {
+            if (build.hasX() && x == (build.getPosX() + build.getxPosX())
+                    && y == (build.getPosY() + build.getxPosY())) {
                 this.buildingGrid[y][x] = Type.X; // Mark 'X'
                 this.buildingColor[y][x] = build.getTile().getColor();
             } else {
@@ -251,4 +267,3 @@ public class Building {
         return finalReward;
     }
 }
-

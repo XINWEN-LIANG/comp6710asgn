@@ -22,7 +22,6 @@ import comp1110.ass2.component.Building.Type;
 import comp1110.ass2.component.GameColor;
 import comp1110.ass2.component.Player;
 import comp1110.ass2.component.PlayerSheet;
-import comp1110.ass2.component.ResourceTracker;
 import comp1110.ass2.component.AbilityTrack.CellType;
 import comp1110.ass2.connector.ActionConnector;
 import comp1110.ass2.connector.ColorConnector;
@@ -88,7 +87,7 @@ public class GUIHandler implements GameEventHandler {
 
     @Override
     public void handleTurnBegin(Game game) {
-        // TODO Auto-generated method stub
+        this.syncPlayer(game, game.getActivePlayer(), game.getActivePlayerSheet());
     }
 
     @Override
@@ -105,7 +104,7 @@ public class GUIHandler implements GameEventHandler {
     public void handleGameEnd(Game game, boolean endByWin) {
         List<Player> winPlayerList = game.getWinPlayerList();
         StringBuffer builder = new StringBuffer();
-        for (Player p : winPlayerList){
+        for (Player p : winPlayerList) {
             builder.append(p.getPlayerId()).append(" ");
         }
         GameLogger.getLogger().log("Player " + builder.toString() + "win.");
@@ -131,6 +130,25 @@ public class GUIHandler implements GameEventHandler {
             for (int x = 0; x < 5; x++) {
                 this.linkedGUI.setFacadeSquare(playerId, x, y, Colour.WHITE.toString(), false);
             }
+        }
+    }
+
+    protected void syncPlayer(Game game, Player player, PlayerSheet playerSheet) {
+        this.linkedGUI.clearDiceSelection();
+        this.linkedGUI.clearTileSelection();
+        this.linkedGUI.clearTrackSelection();
+
+        this.linkedGUI.setAvailableTiles(new ArrayList<>());
+        this.syncActionList(game);
+        this.syncDiceFromActivePlayer(game);
+        this.syncControlPlayer(game);
+
+        List<Player> playerList = game.getPlayerList();
+        List<PlayerSheet> playerSheetList = game.getPlayerSheetList();
+        for (int playerIndex = 0; playerIndex < game.getPlayerCount(); playerIndex++) {
+            this.syncPlayerAbilityTrack(game, playerList.get(playerIndex), playerSheetList.get(playerIndex));
+            this.syncPlayerBuilding(game, playerList.get(playerIndex), playerSheetList.get(playerIndex));
+            this.syncPlayerScore(game, playerList.get(playerIndex), playerSheetList.get(playerIndex));
         }
     }
 
@@ -192,7 +210,7 @@ public class GUIHandler implements GameEventHandler {
                 this.linkedGUI.setFacadeSquare(
                         activePlayer.getPlayerId(), x, y,
                         ColorConnector.game2UIColor(finalColor).toString(),
-                        buildingState[y][x] == Type.X);
+                        buildingState[y][x] != Type.X);
             }
         }
     }
@@ -204,7 +222,7 @@ public class GUIHandler implements GameEventHandler {
         List<String> guiDiceList = diceRolls.getDiceColors().stream()
                 .map(ColorConnector::game2UIColor).map(Colour::toString).collect(Collectors.toUnmodifiableList());
         this.linkedGUI.setAvailableDice(guiDiceList);
-        this.linkedGUI.clearDiceSelection();
+        // this.linkedGUI.clearDiceSelection();
     }
 
     protected void syncDiceFromActivePlayer(Game game) {
@@ -219,7 +237,7 @@ public class GUIHandler implements GameEventHandler {
         List<String> guiDiceList = diceColorList.stream().map(ColorConnector::game2UIColor).map(Colour::toString)
                 .collect(Collectors.toUnmodifiableList());
         this.linkedGUI.setAvailableDice(guiDiceList);
-        this.linkedGUI.clearDiceSelection();
+        // this.linkedGUI.clearDiceSelection();
     }
 
     protected void syncTile(Game game) {
@@ -230,7 +248,7 @@ public class GUIHandler implements GameEventHandler {
                 .collect(Collectors.toUnmodifiableList());
         this.linkedContext.availableTiles.setUnchanged();
         this.linkedGUI.setAvailableTiles(uiTileList);
-        this.linkedGUI.clearTileSelection();
+        // this.linkedGUI.clearTileSelection();
     }
 
     protected void syncPlayerScore(Game game, Player player, PlayerSheet playerSheet) {
