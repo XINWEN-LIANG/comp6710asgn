@@ -121,15 +121,15 @@ public class GUIHandler implements GameEventHandler {
         this.linkedGUI.setAvailableDice(new ArrayList<String>());
         this.linkedGUI.setScore(playerId, 0);
 
-        this.linkedGUI.setTrackInfo(playerId, Colour.RED.getName(), 0, 0, 0, 0, 0);
-        this.linkedGUI.setTrackInfo(playerId, Colour.BLUE.getName(), 0, 0, 0, 0, 0);
-        this.linkedGUI.setTrackInfo(playerId, Colour.PURPLE.getName(), 0, 0, 0, 0, 0);
-        this.linkedGUI.setTrackInfo(playerId, Colour.GREEN.getName(), 0, 0, 0, 0, 0);
-        this.linkedGUI.setTrackInfo(playerId, Colour.YELLOW.getName(), 0, 0, 0, 0, 0);
+        this.linkedGUI.setTrackInfo(playerId, Colour.RED.toString(), 0, 0, 0, 0, 0);
+        this.linkedGUI.setTrackInfo(playerId, Colour.BLUE.toString(), 0, 0, 0, 0, 0);
+        this.linkedGUI.setTrackInfo(playerId, Colour.PURPLE.toString(), 0, 0, 0, 0, 0);
+        this.linkedGUI.setTrackInfo(playerId, Colour.GREEN.toString(), 0, 0, 0, 0, 0);
+        this.linkedGUI.setTrackInfo(playerId, Colour.YELLOW.toString(), 0, 0, 0, 0, 0);
 
         for (int y = 0; y < 9; y++) {
             for (int x = 0; x < 5; x++) {
-                this.linkedGUI.setFacadeSquare(playerId, x, y, Colour.WHITE.getName(), false);
+                this.linkedGUI.setFacadeSquare(playerId, x, y, Colour.WHITE.toString(), false);
             }
         }
     }
@@ -161,7 +161,7 @@ public class GUIHandler implements GameEventHandler {
             AbilityTrack track = abilitySheet.getTrackByColor(color);
             this.linkedGUI.setTrackInfo(
                     player.getPlayerId(),
-                    ColorConnector.game2UIColor(color).getName(),
+                    ColorConnector.game2UIColor(color).toString(),
                     track.getReachedIndex() + 1,
                     bonusMap.getOrDefault(color, 0),
                     abilityAmout.getOrDefault(track.getAbilityType(), 0),
@@ -191,7 +191,7 @@ public class GUIHandler implements GameEventHandler {
                 GameColor finalColor = buildingState[y][x] == Type.EMPTY ? GameColor.WHITE : buildingColor[y][x];
                 this.linkedGUI.setFacadeSquare(
                         activePlayer.getPlayerId(), x, y,
-                        ColorConnector.game2UIColor(finalColor).getName(),
+                        ColorConnector.game2UIColor(finalColor).toString(),
                         buildingState[y][x] == Type.X);
             }
         }
@@ -202,7 +202,7 @@ public class GUIHandler implements GameEventHandler {
             return;
         DiceRolls diceRolls = this.linkedContext.dice.getValue().get();
         List<String> guiDiceList = diceRolls.getDiceColors().stream()
-                .map(ColorConnector::game2UIColor).map(Colour::getName).collect(Collectors.toUnmodifiableList());
+                .map(ColorConnector::game2UIColor).map(Colour::toString).collect(Collectors.toUnmodifiableList());
         this.linkedGUI.setAvailableDice(guiDiceList);
         this.linkedGUI.clearDiceSelection();
     }
@@ -216,7 +216,7 @@ public class GUIHandler implements GameEventHandler {
             DiceRolls diceRolls = game.getActivePlayerSheet().getDiceRolls();
             diceColorList = diceRolls.getRemainColors();
         }
-        List<String> guiDiceList = diceColorList.stream().map(ColorConnector::game2UIColor).map(Colour::getName)
+        List<String> guiDiceList = diceColorList.stream().map(ColorConnector::game2UIColor).map(Colour::toString)
                 .collect(Collectors.toUnmodifiableList());
         this.linkedGUI.setAvailableDice(guiDiceList);
         this.linkedGUI.clearDiceSelection();
@@ -228,7 +228,7 @@ public class GUIHandler implements GameEventHandler {
         List<FacadeTile> tileList = this.linkedContext.availableTiles.getValue().get();
         List<String> uiTileList = tileList.stream().map(TileConnector::internal2UITile)
                 .collect(Collectors.toUnmodifiableList());
-        this.linkedContext.selectedTile.setUnchanged();
+        this.linkedContext.availableTiles.setUnchanged();
         this.linkedGUI.setAvailableTiles(uiTileList);
         this.linkedGUI.clearTileSelection();
     }

@@ -24,11 +24,6 @@ public enum Colour {
         return fxColor;
     }
 
-    public String getName(){
-        return name;
-    }
-
-
     public String toString() {
         return name;
     }

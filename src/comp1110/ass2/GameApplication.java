@@ -65,7 +65,7 @@ public class GameApplication extends Application {
             if (this.game.getGameStatus() != Game.Status.ON_GOING)
                 return;
             this.uiContext.selectedTile.setValue(TileConnector.ui2InternalTile(name));
-            if (this.game.getGamePhase() != Phase.CHOOSE_ABILITY)
+            if (this.game.getGamePhase() != Phase.CHOOSE_ABILITY);
                 this.game.performAction(Action.CHOOSE_FACADE, uiContext);
         });
         gui.setOnTilePlaced((p) -> {
@@ -89,7 +89,7 @@ public class GameApplication extends Application {
             gui.clearTrackSelection();
             Colour selectedColour = Colour.values()[i];
             this.uiContext.abilityTrackSelection.setValue(ColorConnector.ui2GameColor(selectedColour));
-            GameLogger.getLogger().log("You selected " + selectedColour.getName() + " track.");
+            GameLogger.getLogger().log("You selected " + selectedColour.toString() + " track.");
         });
         gui.setOnGameAction((name) -> {
             if (this.game.getGameStatus() != Game.Status.ON_GOING)

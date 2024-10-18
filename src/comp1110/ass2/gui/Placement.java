@@ -10,71 +10,70 @@ public class Placement {
     boolean[] windows;
 
     Placement(String name, int size, int x, int y, int r) {
-        this.tileName = name;
-        this.x = x;
-        this.y = y;
-        this.rotation = r;
-        windows = new boolean[size];
-        for (int i = 1; i < size; i++)
-            windows[i] = true;
+	this.tileName = name;
+	this.x = x;
+	this.y = y;
+	this.rotation = r;
+	windows = new boolean[size];
+	for (int i = 1; i < size; i++)
+	    windows[i] = true;
     }
 
     public String getTileName() {
-        return tileName;
+	return tileName;
     }
 
     public int getX() {
-        return x;
+	return x;
     }
 
     public int getY() {
-        return y;
+	return y;
     }
 
     public int getRotation() {
-        return rotation;
+	return rotation;
     }
 
     public boolean getWindow(int i) {
-        return windows[i];
+	return windows[i];
     }
 
     public String toString() {
-        return "(" + tileName
-                + ", x=" + Integer.toString(x)
-                + ", y=" + Integer.toString(y)
-                + ", r=" + Integer.toString(rotation)
-                + ", " + Arrays.toString(windows) + ")";
+	return "(" + tileName
+	    + ", x=" + Integer.toString(x)
+	    + ", y=" + Integer.toString(y)
+	    + ", r=" + Integer.toString(rotation)
+	    + ", " + Arrays.toString(windows) + ")";
     }
 
     void setPosition(int x, int y) {
-        this.x = x;
-        this.y = y;
+	this.x = x;
+	this.y = y;
     }
 
     void movePosition(int dx, int dy) {
-        this.x += dx;
-        this.y += dy;
+	this.x += dx;
+	this.y += dy;
     }
 
     void setRotation(int r) {
-        this.rotation = r;
+	this.rotation = r;
     }
 
     void rotateClockwise() {
-        rotation = (rotation + 1) % 4;
-        //TODO: 只增加数量，没有变旋转后的结果：1.找到坐标，遍历选中的candidate的rotate后坐标
+	rotation = (rotation + 1) % 4;
     }
 
     void setNoBrick() {
-        for (int i = 0; i < windows.length; i++) windows[i] = true;
+	for (int i = 0; i < windows.length; i++) windows[i] = true;
     }
 
     void setBrick(int i) {
-        //TODO
-        if (i < windows.length) {
-            setNoBrick();
-            windows[i] = false;
-        }
+	if (i < windows.length) {
+	    setNoBrick();
+	    windows[i] = false;
+	}
     }
+
 }
