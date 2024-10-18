@@ -18,6 +18,6 @@ public interface InstantActionLogic extends ActionLogic {
     }
 
     public default boolean abort(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
-        return false;
+        return true;
     }
 }

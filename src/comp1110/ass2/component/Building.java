@@ -190,7 +190,7 @@ public class Building {
      * @return A ResourceTracker object representing any rewards obtained by drawing
      */
     public ResourceTracker draw(BuildContext build) {
-        // check validity before calling draw()
+        // should check validity before calling draw()
         List<Tuple<Integer, Integer>> occupation = build.getOccupationList();
         for (Tuple<Integer, Integer> pos : occupation) {
             int x = pos.getItemA();

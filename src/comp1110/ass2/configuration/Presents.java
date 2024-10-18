@@ -7,6 +7,7 @@ import comp1110.ass2.component.AbilityTrack.CellType;
 import comp1110.ass2.component.AbilityType;
 import comp1110.ass2.component.FacadeTile;
 import comp1110.ass2.component.GameColor;
+import comp1110.ass2.component.ResourceTracker;
 
 public class Presents {
     public static GameConfiguration defaultGameConfig() {
@@ -18,6 +19,7 @@ public class Presents {
         gameConfiguration.facadeSheetConfig = defaultFacadeSheetConfig();
         gameConfiguration.abilitySheetConfig = defaultAbilitySheetConfig();
         gameConfiguration.buildingConfig = defaultBuildingConfig();
+        gameConfiguration.initialResource = defaultInitialResource();
 
         return gameConfiguration;
     }
@@ -86,5 +88,11 @@ public class Presents {
         buildingConfig.coaRow = new int[] { 1, 3, 5 };
 
         return buildingConfig;
+    }
+
+    public static ResourceTracker defaultInitialResource(){
+        ResourceTracker resource = new ResourceTracker();
+        resource.getAbilityAmountMap().put(AbilityType.REROLL, 2);
+        return resource;
     }
 }

@@ -88,6 +88,8 @@ public class FacadeTile {
 
     @Override
     public boolean equals(Object obj) {
+        if (obj == null || !(obj instanceof FacadeTile))
+            return false;
         return obj.hashCode() == this.hashCode();
     }
 

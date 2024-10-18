@@ -1,6 +1,7 @@
 package comp1110.ass2;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collector;
@@ -8,6 +9,8 @@ import java.util.stream.Collectors;
 
 import comp1110.ass2.Game.Phase;
 import comp1110.ass2.action.Action;
+import comp1110.ass2.action.ActionType;
+import comp1110.ass2.action.BasicActionType;
 import comp1110.ass2.action.UIContext;
 import comp1110.ass2.component.AbilitySheet;
 import comp1110.ass2.component.AbilityTrack;
@@ -38,9 +41,39 @@ public class GUIHandler implements GameEventHandler {
     }
 
     @Override
-    public void handleActionUpdate(Game game, Player player, Action action, UIContext context) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'handleActionUpdate'");
+    public void handleActionUpdate(Game game, int playerIndex, Action action, UIContext context,
+            boolean actionReturnValue) {
+        Player player = game.getPlayerList().get(playerIndex);
+        PlayerSheet playerSheet = game.getPlayerSheetList().get(playerIndex);
+
+        ActionType actionType = player.getActiveAction().getActionType();
+        if (actionType == BasicActionType.NONE) { // instant action & action finished / failed
+            if (actionReturnValue) {
+                this.syncDiceFromContext(game);
+                this.syncTile(game);
+                this.syncPlayerAbilityTrack(game, player, playerSheet);
+                this.syncPlayerScore(game, player, playerSheet);
+
+                if (action.getActionType() == BasicActionType.DRAW_FACADE)
+                    this.syncPlayerBuilding(game, player, playerSheet);
+            }
+        } else {
+            if (actionType == BasicActionType.CHOOSE_DICE // would be better of action is registered with affected
+                                                          // fields
+                    || actionType == BasicActionType.ABILITY_REROLL_DICE
+                    || actionType == BasicActionType.ABILITY_COLOR_CHANGE) {
+                this.syncDiceFromContext(game);
+            } else if (actionType == BasicActionType.CHOOSE_FACADE
+                    || actionType == BasicActionType.ABILITY_USE_AGAIN) {
+                this.syncTile(game);
+            } else if (actionType == BasicActionType.COA_GAIN_ABILITY) {
+                this.syncPlayerAbilityTrack(game, game.getControlPlayer(), game.getControlPlayerSheet());
+            }
+        }
+
+        // common sync
+        this.syncControlPlayer(game);
+        this.syncActionList(game);
     }
 
     @Override
@@ -51,30 +84,31 @@ public class GUIHandler implements GameEventHandler {
     @Override
     public void handleRoundEnd(Game game) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'handleRoundEnd'");
     }
 
     @Override
     public void handleTurnBegin(Game game) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'handleTurnBegin'");
     }
 
     @Override
     public void handleTurnEnd(Game game) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'handleTurnEnd'");
     }
 
     @Override
     public void handleGameStart(Game game) {
-        this.syncGUIInfo(game, false);
+        this.syncFullGUIInfo(game, false);
     }
 
     @Override
     public void handleGameEnd(Game game, boolean endByWin) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'handleGameEnd'");
+        List<Player> winPlayerList = game.getWinPlayerList();
+        StringBuffer builder = new StringBuffer();
+        for (Player p : winPlayerList){
+            builder.append(p.getPlayerId()).append(" ");
+        }
+        GameLogger.getLogger().log("Player " + builder.toString() + "win.");
     }
 
     protected void clearGUI() {
@@ -100,7 +134,7 @@ public class GUIHandler implements GameEventHandler {
         }
     }
 
-    protected void syncGUIInfo(Game game, boolean diceFromContext) {
+    protected void syncFullGUIInfo(Game game, boolean diceFromContext) {
         this.syncActionList(game);
         if (diceFromContext)
             this.syncDiceFromContext(game);
@@ -111,7 +145,7 @@ public class GUIHandler implements GameEventHandler {
 
         List<Player> playerList = game.getPlayerList();
         List<PlayerSheet> playerSheetList = game.getPlayerSheetList();
-        for (int playerIndex = 0; playerIndex < game.getPlayerCount(); playerIndex ++){
+        for (int playerIndex = 0; playerIndex < game.getPlayerCount(); playerIndex++) {
             this.syncPlayerAbilityTrack(game, playerList.get(playerIndex), playerSheetList.get(playerIndex));
             this.syncPlayerBuilding(game, playerList.get(playerIndex), playerSheetList.get(playerIndex));
             this.syncPlayerScore(game, playerList.get(playerIndex), playerSheetList.get(playerIndex));
@@ -194,6 +228,7 @@ public class GUIHandler implements GameEventHandler {
         List<FacadeTile> tileList = this.linkedContext.availableTiles.getValue().get();
         List<String> uiTileList = tileList.stream().map(TileConnector::internal2UITile)
                 .collect(Collectors.toUnmodifiableList());
+        this.linkedContext.selectedTile.setUnchanged();
         this.linkedGUI.setAvailableTiles(uiTileList);
         this.linkedGUI.clearTileSelection();
     }

@@ -119,12 +119,12 @@ public class DiceRolls {
     }
 
     public Map<GameColor, Integer> applySelection(boolean[] selection) {
-        this.applySelection(selection);
+        this.setDiceSelection(selection);
         return this.analyzeSelection();
     }
 
     public Map<GameColor, Integer> applySelection(List<Boolean> selection) {
-        this.applySelection(selection);
+        this.setDiceSelection(selection);
         return this.analyzeSelection();
     }
 

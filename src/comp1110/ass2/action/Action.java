@@ -8,7 +8,10 @@ import comp1110.ass2.Game;
 import comp1110.ass2.action.impl.CancelAction;
 import comp1110.ass2.action.impl.ChooseDiceAction;
 import comp1110.ass2.action.impl.ChooseFacadeAction;
+import comp1110.ass2.action.impl.DrawFacadeAction;
 import comp1110.ass2.action.impl.GainAbilityAction;
+import comp1110.ass2.action.impl.InstantChooseDiceAction;
+import comp1110.ass2.action.impl.InstantChooseFacadeAction;
 import comp1110.ass2.action.impl.NoneAction;
 import comp1110.ass2.action.impl.PassAction;
 import comp1110.ass2.component.Player;
@@ -30,8 +33,6 @@ public class Action {
         return Action.REGISTRY.getOrDefault(type, Action.NONE);
     }
 
-    // public static Action EMPTY = Action.register(BasicActionType.NONE,
-    // EmptyAction::new);
     public static Action NONE = Action.register(BasicActionType.NONE, NoneAction::new);
 
     public static Action PASS = Action.register(BasicActionType.PASS, PassAction::new);
@@ -40,9 +41,9 @@ public class Action {
     
     public static Action ROLL_DICE = Action.register(BasicActionType.ROLL_DICE, null); // ?
 
-    public static Action CHOOSE_DICE = Action.register(BasicActionType.CHOOSE_DICE, ChooseDiceAction::new);  // ? this could be achieved by updating CHOOSE_FACADE
-    public static Action CHOOSE_FACADE = Action.register(BasicActionType.CHOOSE_FACADE, ChooseFacadeAction::new);
-    public static Action DRAW_FACADE = Action.register(BasicActionType.DRAW_FACADE, null);
+    public static Action CHOOSE_DICE = Action.register(BasicActionType.CHOOSE_DICE, InstantChooseDiceAction::new);  // this could probably be achieved by updating CHOOSE_FACADE
+    public static Action CHOOSE_FACADE = Action.register(BasicActionType.CHOOSE_FACADE, InstantChooseFacadeAction::new);   // this is useless since the GUI could call DRAW_FACADE directly
+    public static Action DRAW_FACADE = Action.register(BasicActionType.DRAW_FACADE, DrawFacadeAction::new);
 
     public static Action DICE_BONUS = Action.register(BasicActionType.DICE_BONUS, null);
     public static Action GAIN_ABILITY = Action.register(BasicActionType.GAIN_ABILITY, GainAbilityAction::new);
