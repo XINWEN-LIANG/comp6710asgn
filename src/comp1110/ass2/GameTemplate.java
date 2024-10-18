@@ -2,10 +2,13 @@ package comp1110.ass2;
 
 import java.io.ObjectInputFilter.Status;
 import java.util.ArrayList;
+import java.util.List;
 
 import comp1110.ass2.Game.Phase;
 import comp1110.ass2.GameLogger.Mode;
 import comp1110.ass2.action.Action;
+import comp1110.ass2.action.ActionType;
+import comp1110.ass2.action.BasicActionType;
 import comp1110.ass2.action.UIContext;
 import comp1110.ass2.configuration.GameConfiguration;
 import comp1110.ass2.configuration.Presents;
@@ -26,6 +29,15 @@ public class GameTemplate extends Application {
     protected Game game = null;
     protected GUIHandler guiHandler = null;
     protected UIContext uiContext = new UIContext();
+
+    protected static boolean limitDiceSelection(GameGUI gui, int limit) {
+        if (gui.getSelectedDice().size() > limit) {
+            gui.clearDiceSelection();
+            GameLogger.getLogger().log("Can't select more than " + Integer.toString(limit) + " color(s).");
+            return true;
+        }
+        return false;
+    }
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -69,6 +81,7 @@ public class GameTemplate extends Application {
                 ;
             this.game.performAction(Action.CHOOSE_FACADE, uiContext);
         });
+
         gui.setOnTilePlaced((p) -> {
             if (this.game.getGameStatus() != Game.Status.ON_GOING)
                 return;
@@ -77,29 +90,44 @@ public class GameTemplate extends Application {
             if (this.game.getGamePhase() != Phase.CHOOSE_ABILITY)
                 this.game.performAction(Action.DRAW_FACADE, uiContext);
         });
+
         gui.setOnDiceSelectionChanged((i) -> {
             if (this.game.getGameStatus() != Game.Status.ON_GOING)
                 return;
-            this.uiContext.diceSelectionIndices.setValue(gui.getSelectedDice());
             if (this.game.getGamePhase() == Phase.DECIDE) {
+                ActionType onGoingAction = this.game.getActivePlayer().getActiveAction().getActionType();
+                if ((onGoingAction == BasicActionType.ABILITY_COLOR_CHANGE
+                        || onGoingAction == BasicActionType.ABILITY_REROLL_DICE)
+                        && limitDiceSelection(gui, 1))
+                    return;
+                this.uiContext.diceSelectionIndices.setValue(gui.getSelectedDice());
                 if (this.game.getControlPlayer().getResource().choseFacadeChance > 0)
                     this.game.performAction(Action.CHOOSE_DICE, uiContext);
             } else if (this.game.getGamePhase() == Phase.CHOOSE_ABILITY) {
+                if (limitDiceSelection(gui, 1))
+                    return;
+                this.uiContext.diceSelectionIndices.setValue(gui.getSelectedDice());
             }
         });
+
         gui.setOnTrackSelectionChanged((i) -> {
+            if (gui.getSelectedTracks().size() > 1) {
+                gui.clearTrackSelection();
+                GameLogger.getLogger().log("Can't select more than one track.");
+                return;
+            }
             if (this.game.getGameStatus() != Game.Status.ON_GOING)
                 return;
-            gui.clearTrackSelection();
             Colour selectedColour = Colour.values()[i];
             this.uiContext.abilityTrackSelection.setValue(ColorConnector.ui2GameColor(selectedColour));
-            GameLogger.getLogger().log("You selected " + selectedColour.toString() + " track.");
         });
+
         gui.setOnGameAction((name) -> {
             if (this.game.getGameStatus() != Game.Status.ON_GOING)
                 return;
             this.uiContext.selectedAction.setValue(ActionConnector.ui2GameAction(name));
         });
+
         gui.setOnConfirm((btnName) -> {
             if (this.game.getGameStatus() != Game.Status.ON_GOING)
                 return;

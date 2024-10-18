@@ -5,16 +5,20 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import comp1110.ass2.Game;
+import comp1110.ass2.action.impl.COAGainAbility;
+import comp1110.ass2.action.impl.COAOneOAction;
 import comp1110.ass2.action.impl.CancelAction;
-import comp1110.ass2.action.impl.ChooseDiceAction;
-import comp1110.ass2.action.impl.ChooseFacadeAction;
+import comp1110.ass2.action.impl.ColorChangeAction;
 import comp1110.ass2.action.impl.DiceBonusAction;
 import comp1110.ass2.action.impl.DrawFacadeAction;
 import comp1110.ass2.action.impl.GainAbilityAction;
 import comp1110.ass2.action.impl.InstantChooseDiceAction;
 import comp1110.ass2.action.impl.InstantChooseFacadeAction;
 import comp1110.ass2.action.impl.NoneAction;
+import comp1110.ass2.action.impl.OneXAction;
 import comp1110.ass2.action.impl.PassAction;
+import comp1110.ass2.action.impl.RerollDiceAction;
+import comp1110.ass2.action.impl.UseAgainAction;
 import comp1110.ass2.component.Player;
 import comp1110.ass2.component.PlayerSheet;
 
@@ -49,14 +53,14 @@ public class Action {
     public static Action DICE_BONUS = Action.register(BasicActionType.DICE_BONUS, DiceBonusAction::new);
     public static Action GAIN_ABILITY = Action.register(BasicActionType.GAIN_ABILITY, GainAbilityAction::new);
 
-    public static Action COA_ONE_O = Action.register(BasicActionType.COA_ONE_O, null);
-    public static Action COA_GAIN_ABILITY = Action.register(BasicActionType.COA_GAIN_ABILITY, null);
+    public static Action COA_ONE_O = Action.register(BasicActionType.COA_ONE_O, COAOneOAction::new);
+    public static Action COA_GAIN_ABILITY = Action.register(BasicActionType.COA_GAIN_ABILITY, COAGainAbility::new);
 
-    public static Action ABILITY_REROLL_DICE = Action.register(BasicActionType.ABILITY_REROLL_DICE, null);
-    public static Action ABILITY_COLOR_CHANGE = Action.register(BasicActionType.ABILITY_COLOR_CHANGE, null);
+    public static Action ABILITY_REROLL_DICE = Action.register(BasicActionType.ABILITY_REROLL_DICE, RerollDiceAction::new);
+    public static Action ABILITY_COLOR_CHANGE = Action.register(BasicActionType.ABILITY_COLOR_CHANGE, ColorChangeAction::new);
     public static Action ABILITY_NO_X = Action.register(BasicActionType.ABILITY_NO_X, null);
-    public static Action ABILITY_USE_AGAIN = Action.register(BasicActionType.ABILITY_USE_AGAIN, null);
-    public static Action ABILITY_ONE_X = Action.register(BasicActionType.ABILITY_ONE_X, null);
+    public static Action ABILITY_USE_AGAIN = Action.register(BasicActionType.ABILITY_USE_AGAIN, UseAgainAction::new);
+    public static Action ABILITY_ONE_X = Action.register(BasicActionType.ABILITY_ONE_X, OneXAction::new);
 
     protected ActionType type;
     protected boolean instantAction;

@@ -57,10 +57,14 @@ public class FacadeSheet {
     }
 
     public Map<FacadeTile, Integer> getAllRemainTiles() {
-        return new HashMap<>(
-                this.tileCount.entrySet().stream()
-                        .filter((entry) -> entry.getValue() != 0)
-                        .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue)));
+        return this.tileCount.entrySet().stream()
+                .filter((entry) -> entry.getValue() != 0)
+                .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey, Map.Entry::getValue));
+    }
+
+    public List<FacadeTile> getUsedTiles() {
+        return this.tileCount.keySet().stream().filter((tile) -> this.isUsed(tile))
+                .collect(Collectors.toUnmodifiableList());
     }
 
     public int getRemainCount(FacadeTile tile) {

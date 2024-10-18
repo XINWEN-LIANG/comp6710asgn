@@ -8,6 +8,11 @@ import comp1110.ass2.component.PlayerSheet;
 
 public class PassAction implements InstantActionLogic {
     @Override
+    public boolean ableToExecute(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+        return true;
+    }
+
+    @Override
     public boolean execute(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
         if (game.getGamePhase() == Game.Phase.CHOOSE_ABILITY) {
             game.toNextPlayerChooseAbility();
@@ -16,10 +21,4 @@ public class PassAction implements InstantActionLogic {
         }
         return true;
     }
-
-    @Override
-    public boolean ableToExecute(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
-        return true;
-    }
-
 }

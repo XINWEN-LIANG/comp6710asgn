@@ -132,12 +132,12 @@ public class DiceRolls {
         int requiredAmount = tile.getBlockCount() - appliedBonus;
         boolean[] selection = new boolean[this.diceCount];
         for (int i = 0; i < this.diceCount; i++) {
-            if (this.diceArray[i].getColor() == tile.getColor() && requiredAmount > 0) {
+            GameColor diceColor = this.diceArray[i].getColor();
+            if ((diceColor == GameColor.WHITE || diceColor == tile.getColor()) && requiredAmount > 0) {
                 requiredAmount--;
                 selection[i] = true;
             }
         }
-
         if (requiredAmount > 0)
             return false;
 

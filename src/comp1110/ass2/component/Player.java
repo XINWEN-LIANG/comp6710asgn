@@ -19,6 +19,8 @@ public class Player {
     // note: the selected tile hasn't be removed from facade sheet
     protected Action activeAction = Action.NONE;
     protected Map<GameColor, Integer> appliedBonusCount = new HashMap<>();
+    protected boolean buildNoCost = false;
+
 
     protected Optional<PlayerSheet> linkedPlayerSheet;
 
@@ -84,5 +86,18 @@ public class Player {
 
     public void setSelectedTile(FacadeTile selectedTile) {
         this.selectedTile = Optional.ofNullable(selectedTile);
+    }
+
+    public boolean isBuildNoCost() {
+        return buildNoCost;
+    }
+
+    public void setBuildNoCost(boolean buildNoCost) {
+        this.buildNoCost = buildNoCost;
+    }
+
+    @Override
+    public String toString() {
+        return "Player (" + this.playerId + ")";
     }
 }

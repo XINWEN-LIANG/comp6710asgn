@@ -325,25 +325,22 @@ public class Game {
      */
     public List<Action> updateAvaliableActionList() {
         List<Action> actionList = new ArrayList<>();
-        // If the phase is DECIDE, provide action options for the active player
         if (this.phase == Phase.DECIDE) {
             Player activePlayer = this.getActivePlayer();
             // if (this.getActivePlayer().getPlayerId() != player.getPlayerId())
             // return actionList;
 
             Map<AbilityType, Integer> abilityAmount = activePlayer.getResource().getAbilityAmountMap();
-            // If the player has selected a tile to draw
             if (activePlayer.getSelectedTile().isPresent()) {
-                actionList.add(Action.DRAW_FACADE);
-                // Add ability to skip using an 'X' marker if available
-                if (abilityAmount.get(AbilityType.NO_X) > 0) // need better organization
-                    actionList.add(Action.ABILITY_NO_X);
-            } // If the player can redeem a CoA, provide ONE_O / GAIN_ABILITY
-            else if (activePlayer.getResource().redeemCOACount > 0) {
+                // actionList.add(Action.DRAW_FACADE);
+                // // Add ability to skip using an 'X' marker if available
+                // if (abilityAmount.get(AbilityType.NO_X) > 0) // need better organization
+                //     actionList.add(Action.ABILITY_NO_X);
+                // NO_X has been absorbed in DRAW_FACADE because gui can set NO_X directly.
+            } else if (activePlayer.getResource().redeemCOACount > 0) {
                 actionList.add(Action.COA_ONE_O);
                 actionList.add(Action.COA_GAIN_ABILITY);
-            } // If the player has a chance to choose a facade
-            else {
+            } else {
                 if (activePlayer.getResource().choseFacadeChance > 0) {
                     // actionList.add(Action.CHOOSE_FACADE); // commented: move CHOOSE_FACADE from
                     // action list to gui call

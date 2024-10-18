@@ -1,14 +1,11 @@
 package comp1110.ass2.action.impl;
 
-import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
 
 import comp1110.ass2.Game;
 import comp1110.ass2.action.SimpleWaitValueAction;
 import comp1110.ass2.action.UIContext;
-import comp1110.ass2.component.GameColor;
 import comp1110.ass2.component.Player;
 import comp1110.ass2.component.PlayerSheet;
 import comp1110.ass2.component.ResourceTracker;
@@ -34,20 +31,15 @@ public class GainAbilityAction extends SimpleWaitValueAction {
     @Override
     public boolean act(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
         List<Integer> diceIndex = context.diceSelectionIndices.getValue().get();
-        int selectedDiceIndex;
-        if (diceIndex.size() > 1) {
-            selectedDiceIndex = diceIndex.get(randomizer.nextInt(diceIndex.size()));
-        } else if (diceIndex.size() == 1) {
-            selectedDiceIndex = diceIndex.get(0);
-        } else {
-            return false;
-        }
-        context.diceSelectionIndices.setUnchanged();
-
+        
+        if (diceIndex.size() < 1)
+        return false;
+        int selectedDiceIndex = diceIndex.get(0);
         ResourceTracker reward = playerSheet.getAbilitySheet()
-                .advanceAbility(playerSheet.getDiceRolls().getDiceColors().get(selectedDiceIndex));
+        .advanceAbility(playerSheet.getDiceRolls().getDiceColors().get(selectedDiceIndex));
         player.getResource().add(reward);
+        
+        context.diceSelectionIndices.setUnchanged();
         return true;
     }
-
 }

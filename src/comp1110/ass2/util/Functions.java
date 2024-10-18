@@ -9,6 +9,11 @@ public class Functions {
             return u + v;
         }
     };
+    public static final BiFunction<Integer, Integer, Integer> INT_MINUS = new BiFunction<>() {
+        public Integer apply(Integer u, Integer v) {
+            return u - v;
+        }
+    };
     public static final Predicate<Integer> INT_GTEATER_THAN_0 = new Predicate<Integer>() {
         @Override
         public boolean test(Integer t) {
