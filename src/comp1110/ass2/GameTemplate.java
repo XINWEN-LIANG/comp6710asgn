@@ -42,7 +42,9 @@ public class GameTemplate extends Application {
     public void start(Stage stage) throws Exception {
         gui = new GameGUI();
         Scene scene = new Scene(gui, GameGUI.WINDOW_WIDTH, GameGUI.WINDOW_HEIGHT);
-        this.config.setInitialResource(Presents.richInitialResource()); // TODO: debug
+        // this.config.setInitialResource(Presents.richInitialResource()); 
+        // TODO: debug config
+
         // This is where you should set up callbacks (or at least one
         // callback, for the start-of-game event).
 
