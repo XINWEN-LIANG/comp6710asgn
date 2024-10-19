@@ -47,9 +47,9 @@ public class FacadeTile {
     public static final FacadeTile Y4R = FacadeTile.register("Y4R", FacadeShape.Z_4_B, GameColor.YELLOW);
     public static final FacadeTile Y5 = FacadeTile.register("Y5", FacadeShape.Z_5, GameColor.YELLOW);
 
-    public static final FacadeTile S1X = FacadeTile.register("S1X", FacadeShape.BLOCK_1, GameColor.WHITE);
+    public static final FacadeTile S1X = FacadeTile.register("S1X", FacadeShape.BLOCK_1, GameColor.GRAY);
     // [X] fixed
-    public static final FacadeTile S1O = FacadeTile.register("S1O", FacadeShape.BLOCK_1, GameColor.WHITE);
+    public static final FacadeTile S1O = FacadeTile.register("S1O", FacadeShape.BLOCK_1, GameColor.GRAY);
     // [O] fixed-bonus
 
     String id;

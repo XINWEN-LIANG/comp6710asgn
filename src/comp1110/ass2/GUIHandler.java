@@ -143,13 +143,9 @@ public class GUIHandler implements GameEventHandler {
         this.syncDiceFromActivePlayer(game);
         this.syncControlPlayer(game);
 
-        List<Player> playerList = game.getPlayerList();
-        List<PlayerSheet> playerSheetList = game.getPlayerSheetList();
-        for (int playerIndex = 0; playerIndex < game.getPlayerCount(); playerIndex++) {
-            this.syncPlayerAbilityTrack(game, playerList.get(playerIndex), playerSheetList.get(playerIndex));
-            this.syncPlayerBuilding(game, playerList.get(playerIndex), playerSheetList.get(playerIndex));
-            this.syncPlayerScore(game, playerList.get(playerIndex), playerSheetList.get(playerIndex));
-        }
+        this.syncPlayerAbilityTrack(game, player, playerSheet);
+        this.syncPlayerBuilding(game, player, playerSheet);
+        this.syncPlayerScore(game, player, playerSheet);
     }
 
     protected void syncFullGUIInfo(Game game, boolean diceFromContext) {
@@ -221,6 +217,7 @@ public class GUIHandler implements GameEventHandler {
         List<GameColor> diceColors = this.linkedContext.diceColor.getValue().get();
         List<String> guiDiceList = diceColors.stream()
                 .map(ColorConnector::game2UIColor).map(Colour::toString).collect(Collectors.toUnmodifiableList());
+        this.linkedContext.diceColor.setUnchanged();
         this.linkedGUI.setAvailableDice(guiDiceList);
         // this.linkedGUI.clearDiceSelection();
     }

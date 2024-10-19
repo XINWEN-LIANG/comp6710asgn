@@ -14,7 +14,8 @@ public interface ActionLogic {
     // return false - execute fail
 
     /* methods for non-instant actions */
-    public boolean isRunning(Game game, Player player, PlayerSheet playerSheet, UIContext context);
+    // public boolean isRunning(Game game, Player player, PlayerSheet playerSheet, UIContext context);
+    public boolean isRunning(Game game);
     // return false - not running
 
     public boolean ableToStepNext(Game game, Player player, PlayerSheet playerSheet, UIContext context);

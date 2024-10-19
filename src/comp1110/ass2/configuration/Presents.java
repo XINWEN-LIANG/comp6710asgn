@@ -96,4 +96,19 @@ public class Presents {
         resource.getAbilityAmountMap().put(AbilityType.REROLL, 2);
         return resource;
     }
+
+    public static ResourceTracker richInitialResource(){
+        ResourceTracker resource = new ResourceTracker();
+        resource.getAbilityAmountMap().put(AbilityType.REROLL, 20);
+        resource.getAbilityAmountMap().put(AbilityType.COLOR_CHANGE, 20);
+        resource.getAbilityAmountMap().put(AbilityType.NO_X, 20);
+        resource.getAbilityAmountMap().put(AbilityType.ONE_X, 20);
+        resource.getAbilityAmountMap().put(AbilityType.USE_AGAIN, 20);
+        resource.getBonusMap().put(GameColor.RED, 20);
+        resource.getBonusMap().put(GameColor.BLUE, 20);
+        resource.getBonusMap().put(GameColor.PURPLE, 20);
+        resource.getBonusMap().put(GameColor.GREEN, 20);
+        resource.getBonusMap().put(GameColor.YELLOW, 20);
+        return resource;
+    }
 }

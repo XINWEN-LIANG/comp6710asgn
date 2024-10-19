@@ -88,6 +88,10 @@ public class Player {
         this.selectedTile = Optional.ofNullable(selectedTile);
     }
 
+    public boolean ableToBuild(){
+        return this.buildNoCost || this.resource.choseFacadeChance > 0;
+    }
+
     public boolean isBuildNoCost() {
         return buildNoCost;
     }
@@ -95,6 +99,7 @@ public class Player {
     public void setBuildNoCost(boolean buildNoCost) {
         this.buildNoCost = buildNoCost;
     }
+
 
     @Override
     public String toString() {

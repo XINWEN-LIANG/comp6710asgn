@@ -198,6 +198,11 @@ public class Game {
                 return;
             }
             this.chooseAbilityPlayerIndex = this.activePlayerIndex == 0 ? 1 : 0;
+            for (int index = 0; index < this.playerCount; index++) {
+                if (index == this.activePlayerIndex)
+                    continue;
+                this.playerList.get(index).getResource().gainAbilityChance = 1;
+            }
             GameLogger.getLogger().log(
                     "Now it's Player (" + Integer.toString(this.chooseAbilityPlayerIndex)
                             + ")'s' turn to gain an ability.");
@@ -327,6 +332,7 @@ public class Game {
         List<Action> actionList = new ArrayList<>();
         if (this.phase == Phase.DECIDE) {
             Player activePlayer = this.getActivePlayer();
+            PlayerSheet activePlayerSheet = this.getActivePlayerSheet();
             // if (this.getActivePlayer().getPlayerId() != player.getPlayerId())
             // return actionList;
 
@@ -335,8 +341,9 @@ public class Game {
                 // actionList.add(Action.DRAW_FACADE);
                 // // Add ability to skip using an 'X' marker if available
                 // if (abilityAmount.get(AbilityType.NO_X) > 0) // need better organization
-                //     actionList.add(Action.ABILITY_NO_X);
+                // actionList.add(Action.ABILITY_NO_X);
                 // NO_X has been absorbed in DRAW_FACADE because gui can set NO_X directly.
+                actionList.add((Action.CANCEL));
             } else if (activePlayer.getResource().redeemCOACount > 0) {
                 actionList.add(Action.COA_ONE_O);
                 actionList.add(Action.COA_GAIN_ABILITY);
@@ -348,21 +355,29 @@ public class Game {
                         actionList.add(Action.ABILITY_REROLL_DICE);
                     if (abilityAmount.get(AbilityType.COLOR_CHANGE) > 0)
                         actionList.add(Action.ABILITY_COLOR_CHANGE);
+                    if (activePlayer.getResource().getBonusMap().values().stream()
+                            .anyMatch(Functions.INT_GTEATER_THAN_0))
+                        actionList.add(Action.DICE_BONUS);
                 }
-                if (activePlayer.getResource().getBonusMap().values().stream().anyMatch(Functions.INT_GTEATER_THAN_0))
-                    actionList.add(Action.DICE_BONUS);
-                if (abilityAmount.get(AbilityType.USE_AGAIN) > 0)
+                if (abilityAmount.get(AbilityType.USE_AGAIN) > 0
+                        && activePlayerSheet.getFacadeSheet().getUsedTiles().size() > 0)
                     actionList.add(Action.ABILITY_USE_AGAIN);
                 if (abilityAmount.get(AbilityType.ONE_X) > 0)
                     actionList.add(Action.ABILITY_ONE_X);
                 // actionList.add(Action.PASS);
                 // remove PASS becasue pass button is separated
             }
+            if (!activePlayer.getActiveAction().equals(Action.NONE))
+                actionList.add((Action.CANCEL));
             // } else if (this.phase == Phase.DRAW) {
         } else if (this.phase == Phase.CHOOSE_ABILITY) {
             // actionList.add(Action.PASS);
             // remove PASS becasue pass button is separated
-            actionList.add(Action.GAIN_ABILITY);
+            Player controlPlayer = this.getControlPlayer();
+            if (controlPlayer.getResource().gainAbilityChance > 0)
+                actionList.add(Action.GAIN_ABILITY);
+            if (!controlPlayer.getActiveAction().equals(Action.NONE))
+                actionList.add((Action.CANCEL));
         } else {
             GameLogger.getLogger().error("Entered an unknown phase of game.");
         }

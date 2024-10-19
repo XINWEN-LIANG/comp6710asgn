@@ -3,6 +3,7 @@ package comp1110.ass2.action.impl;
 import java.util.List;
 
 import comp1110.ass2.Game;
+import comp1110.ass2.GameLogger;
 import comp1110.ass2.action.SimpleWaitValueAction;
 import comp1110.ass2.action.UIContext;
 import comp1110.ass2.component.AbilityType;
@@ -15,6 +16,8 @@ public class ColorChangeAction extends SimpleWaitValueAction {
 
     @Override
     public boolean prepare(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+        if (player.getResource().choseFacadeChance < 0)
+            return false;
         context.diceColor.setValue(playerSheet.getDiceRolls().getDiceColors());
         context.diceColor.setChanged();
         return true;
@@ -39,8 +42,12 @@ public class ColorChangeAction extends SimpleWaitValueAction {
         playerSheet.getDiceRolls().changeColour(originalDiceColor, abilityColor, 1);
         player.getResource().getAbilityAmountMap().merge(AbilityType.COLOR_CHANGE, 1, Functions.INT_MINUS);
 
+        context.diceColor.setValue(playerSheet.getDiceRolls().getDiceColors());
+        context.diceColor.setChanged();
         context.diceSelectionIndices.setUnchanged();
         context.abilityTrackSelection.setUnchanged();
+
+        GameLogger.getLogger().log("Color changed.");
         return true;
     }
 }

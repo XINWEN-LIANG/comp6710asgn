@@ -16,6 +16,7 @@ public class DiceRolls {
 
     Dice[] diceArray; // each dice rolled in the current turn
     boolean[] diceSelection; // Boolean indicate whether the dice is selected
+    boolean[] diceUsed; // Boolean indicate whether the dice is used
     int diceCount; // Number of dice
     private Random randomizer = new Random(); // generate random values
 
@@ -23,12 +24,14 @@ public class DiceRolls {
         this.diceCount = dices.length;
         this.diceArray = Arrays.copyOf(dices, diceCount);
         this.diceSelection = new boolean[dices.length];
+        this.diceUsed = new boolean[dices.length];
     }
 
     public DiceRolls(int diceCount) {
         this.diceCount = diceCount;
         this.diceArray = new Dice[diceCount];
         this.diceSelection = new boolean[diceCount];
+        this.diceUsed = new boolean[diceCount];
         for (int i = 0; i < this.diceCount; i++) {
             this.diceArray[i] = new Dice();
         }
@@ -45,7 +48,7 @@ public class DiceRolls {
     public List<GameColor> getRemainColors() {
         List<GameColor> diceColors = new ArrayList<>();
         for (int i = 0; i < this.diceCount; i++) {
-            if (!this.diceSelection[i])
+            if (!this.diceUsed[i])
                 diceColors.add(this.diceArray[i].getColor());
         }
         return diceColors;
@@ -90,7 +93,7 @@ public class DiceRolls {
         int whiteCount = 0;
         HashMap<GameColor, Integer> colorMap = new HashMap<>();
         for (GameColor color : GameColor.values()) {
-            if (color == GameColor.WHITE)
+            if (color == GameColor.WHITE || color == GameColor.GRAY)
                 continue; // Skip white, it will handle separately
             colorMap.put(color, 0);
         }
@@ -99,7 +102,7 @@ public class DiceRolls {
         for (int i = 0; i < this.diceCount; i++) {
             if (this.diceSelection[i]) {
                 GameColor diceColor = this.diceArray[i].getColor();
-                if (diceColor == GameColor.WHITE)
+                if (diceColor == GameColor.WHITE || diceColor == GameColor.GRAY)
                     whiteCount++;
                 else
                     colorMap.put(diceColor, colorMap.get(diceColor) + 1);
@@ -108,7 +111,7 @@ public class DiceRolls {
 
         // Add white to the counted colored dice
         for (GameColor color : GameColor.values()) {
-            if (color == GameColor.WHITE)
+            if (color == GameColor.WHITE || color == GameColor.GRAY)
                 continue;
             int colorCount = colorMap.get(color);
             if (colorCount > 0)
@@ -128,20 +131,21 @@ public class DiceRolls {
         return this.analyzeSelection();
     }
 
-    public boolean setSelectionByTile(FacadeTile tile, int appliedBonus) {
+    public boolean usedByTile(FacadeTile tile, int appliedBonus) {
         int requiredAmount = tile.getBlockCount() - appliedBonus;
-        boolean[] selection = new boolean[this.diceCount];
+        boolean[] mask = new boolean[this.diceCount];
         for (int i = 0; i < this.diceCount; i++) {
             GameColor diceColor = this.diceArray[i].getColor();
             if ((diceColor == GameColor.WHITE || diceColor == tile.getColor()) && requiredAmount > 0) {
                 requiredAmount--;
-                selection[i] = true;
+                mask[i] = true;
             }
         }
         if (requiredAmount > 0)
             return false;
 
-        System.arraycopy(selection, 0, this.diceSelection, 0, this.diceCount);
+        System.arraycopy(mask, 0, this.diceSelection, 0, this.diceCount);
+        System.arraycopy(mask, 0, this.diceUsed, 0, this.diceCount);
         return true;
     }
 

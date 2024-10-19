@@ -34,7 +34,7 @@ public class Dice {
      * @return The randomly assigned color of the dice
      */
     public GameColor randomColor(Random randomizer) {
-        int colorCount = GameColor.values().length;
+        int colorCount = GameColor.values().length - 1;
         this.color = GameColor.values()[randomizer.nextInt(colorCount)];
         return this.color;
     }

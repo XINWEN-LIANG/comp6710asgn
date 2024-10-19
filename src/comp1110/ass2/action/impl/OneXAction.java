@@ -1,5 +1,8 @@
 package comp1110.ass2.action.impl;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import comp1110.ass2.Game;
 import comp1110.ass2.action.InstantActionLogic;
 import comp1110.ass2.action.UIContext;
@@ -24,9 +27,9 @@ public class OneXAction implements InstantActionLogic {
         player.getResource().getAbilityAmountMap().merge(AbilityType.ONE_X, 1, Functions.INT_MINUS);
         player.setBuildNoCost(true);
         player.setSelectedTile(FacadeTile.S1X);
-        context.availableTiles.getValue().get().clear();
-        context.availableTiles.getValue().get().add(FacadeTile.S1X);
-        context.availableTiles.setChanged();
+        List<FacadeTile> tileList = new ArrayList<>();
+        tileList.add(FacadeTile.S1X);
+        context.availableTiles.setValue(tileList);
         return true;
     }
 

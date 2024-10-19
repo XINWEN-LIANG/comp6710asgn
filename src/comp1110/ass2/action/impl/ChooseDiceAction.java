@@ -43,7 +43,7 @@ public class ChooseDiceAction implements ActionLogic {
     }
 
     @Override
-    public boolean isRunning(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+    public boolean isRunning(Game game) {
         return this.state == SimpleState.WAIT;
     }
 

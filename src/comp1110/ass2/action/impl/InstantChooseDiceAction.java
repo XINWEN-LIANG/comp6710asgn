@@ -35,7 +35,16 @@ public class InstantChooseDiceAction implements InstantActionLogic {
         }
         context.diceSelectionIndices.setUnchanged();
 
-        Map<GameColor, Integer> availableColors = playerSheet.getDiceRolls().applySelection(diceSelection);
+        playerSheet.getDiceRolls().setDiceSelection(diceSelection);
+        List<FacadeTile> availableTiles = InstantChooseDiceAction.getAvailableTilesFromDiceSelection(game, player, playerSheet);
+        player.setSelectedTile(null);
+        context.availableTiles.setValue(availableTiles);
+        context.availableTiles.setChanged();
+        return true;
+    }
+
+    public static List<FacadeTile> getAvailableTilesFromDiceSelection(Game game, Player player, PlayerSheet playerSheet){
+        Map<GameColor, Integer> availableColors = playerSheet.getDiceRolls().analyzeSelection();
         List<FacadeTile> allRemainTiles = new ArrayList<>();
         for (Map.Entry<GameColor, Integer> entry : availableColors.entrySet()) {
             int bonus = player.getAppliedBonusCount(entry.getKey());
@@ -45,9 +54,6 @@ public class InstantChooseDiceAction implements InstantActionLogic {
                     entry.getValue() + bonus);
             allRemainTiles.addAll(availableTiles);
         }
-        context.availableTiles.setValue(allRemainTiles);
-        context.availableTiles.setChanged();
-        return true;
+        return allRemainTiles;
     }
-
 }

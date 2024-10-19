@@ -16,6 +16,7 @@ public class ColorConnector {
         map.put(GameColor.GREEN, Colour.GREEN);
         map.put(GameColor.YELLOW, Colour.YELLOW);
         map.put(GameColor.WHITE, Colour.WHITE);
+        map.put(GameColor.GRAY, Colour.GRAY);
 
         return map;
     }

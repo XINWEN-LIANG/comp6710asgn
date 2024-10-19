@@ -1,5 +1,8 @@
 package comp1110.ass2.action.impl;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import comp1110.ass2.Game;
 import comp1110.ass2.action.InstantActionLogic;
 import comp1110.ass2.action.UIContext;
@@ -21,9 +24,9 @@ public class COAOneOAction implements InstantActionLogic {
         player.getResource().redeemCOACount--;
         player.setBuildNoCost(true);
         player.setSelectedTile(FacadeTile.S1O);
-        context.availableTiles.getValue().get().clear();
-        context.availableTiles.getValue().get().add(FacadeTile.S1O);
-        context.availableTiles.setChanged();
+        List<FacadeTile> tileList = new ArrayList<>();
+        tileList.add(FacadeTile.S1O);
+        context.availableTiles.setValue(tileList);
         return true;
     }
 }

@@ -28,26 +28,28 @@ public class Action {
 
     public static Action register(ActionType type, Supplier<ActionLogic> actionSupplier) {
         if (actionSupplier == null)
-            actionSupplier = EMPTY_SUPPLIER; 
+            actionSupplier = EMPTY_SUPPLIER;
         Action action = new Action(type, actionSupplier);
         Action.REGISTRY.put(ActionType.fullId(type), action);
         return action;
     }
 
     public static Action getAction(ActionType type) {
-        return Action.REGISTRY.getOrDefault(type, Action.NONE);
+        return Action.REGISTRY.getOrDefault(ActionType.fullId(type), Action.NONE);
     }
 
     public static Action NONE = Action.register(BasicActionType.NONE, NoneAction::new);
 
     public static Action PASS = Action.register(BasicActionType.PASS, PassAction::new);
-    public static Action NEXT = Action.register(BasicActionType.NEXT, PassAction::new);  
-    public static Action CANCEL = Action.register(BasicActionType.CANCEL, CancelAction::new);  
-    
+    public static Action NEXT = Action.register(BasicActionType.NEXT, PassAction::new);
+    public static Action CANCEL = Action.register(BasicActionType.CANCEL, CancelAction::new);
+
     public static Action ROLL_DICE = Action.register(BasicActionType.ROLL_DICE, null); // ?
 
-    public static Action CHOOSE_DICE = Action.register(BasicActionType.CHOOSE_DICE, InstantChooseDiceAction::new);  // this could probably be achieved by updating CHOOSE_FACADE
-    public static Action CHOOSE_FACADE = Action.register(BasicActionType.CHOOSE_FACADE, InstantChooseFacadeAction::new);   // this is useless since the GUI could call DRAW_FACADE directly
+    public static Action CHOOSE_DICE = Action.register(BasicActionType.CHOOSE_DICE, InstantChooseDiceAction::new); 
+    // this could probably be achieved by updating CHOOSE_FACADE
+    public static Action CHOOSE_FACADE = Action.register(BasicActionType.CHOOSE_FACADE, InstantChooseFacadeAction::new); 
+    // this is useless since the GUI could call DRAW_FACADE directly
     public static Action DRAW_FACADE = Action.register(BasicActionType.DRAW_FACADE, DrawFacadeAction::new);
 
     public static Action DICE_BONUS = Action.register(BasicActionType.DICE_BONUS, DiceBonusAction::new);
@@ -56,8 +58,10 @@ public class Action {
     public static Action COA_ONE_O = Action.register(BasicActionType.COA_ONE_O, COAOneOAction::new);
     public static Action COA_GAIN_ABILITY = Action.register(BasicActionType.COA_GAIN_ABILITY, COAGainAbility::new);
 
-    public static Action ABILITY_REROLL_DICE = Action.register(BasicActionType.ABILITY_REROLL_DICE, RerollDiceAction::new);
-    public static Action ABILITY_COLOR_CHANGE = Action.register(BasicActionType.ABILITY_COLOR_CHANGE, ColorChangeAction::new);
+    public static Action ABILITY_REROLL_DICE = Action.register(BasicActionType.ABILITY_REROLL_DICE,
+            RerollDiceAction::new);
+    public static Action ABILITY_COLOR_CHANGE = Action.register(BasicActionType.ABILITY_COLOR_CHANGE,
+            ColorChangeAction::new);
     public static Action ABILITY_NO_X = Action.register(BasicActionType.ABILITY_NO_X, null);
     public static Action ABILITY_USE_AGAIN = Action.register(BasicActionType.ABILITY_USE_AGAIN, UseAgainAction::new);
     public static Action ABILITY_ONE_X = Action.register(BasicActionType.ABILITY_ONE_X, OneXAction::new);
@@ -95,8 +99,11 @@ public class Action {
     }
 
     /* methods for non-instant actions */
-    public boolean isRunning(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
-        return this.actionLogic.isRunning(game, player, playerSheet, context);
+    // public boolean isRunning(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+    //     return this.actionLogic.isRunning(game, player, playerSheet, context);
+    // }
+    public boolean isRunning(Game game) {
+        return this.actionLogic.isRunning(game);
     }
 
     public boolean ableToStepNext(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
@@ -109,5 +116,17 @@ public class Action {
 
     public boolean abort(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
         return this.actionLogic.abort(game, player, playerSheet, context);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null || !(obj instanceof Action))
+            return false;
+
+        Action actionObj = (Action) obj;
+        if (this.getActionType() != actionObj.getActionType())
+            return false;
+
+        return this.actionSupplier == actionObj.actionSupplier;
     }
 }

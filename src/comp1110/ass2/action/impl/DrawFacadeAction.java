@@ -17,8 +17,13 @@ public class DrawFacadeAction implements InstantActionLogic {
         if (!context.buildContext.isChanged() || !context.buildContext.getValue().isPresent())
             return false;
 
+        if (!player.ableToBuild()) {
+            GameLogger.getLogger().error(player.toString() + " already placed facades.");
+            return false;
+        }
+
         BuildContext buildContext = context.buildContext.getValue().get();
-        if (playerSheet.getFacadeSheet().getRemainCount(buildContext.getTile()) == 0) {
+        if (!player.isBuildNoCost() && playerSheet.getFacadeSheet().getRemainCount(buildContext.getTile()) == 0) {
             GameLogger.getLogger().error(player.toString() + " selected a used up tile.");
             return false;
         }
@@ -50,14 +55,23 @@ public class DrawFacadeAction implements InstantActionLogic {
             // use NO_X abliity
             player.getResource().getAbilityAmountMap().merge(AbilityType.NO_X, 1, Functions.INT_MINUS);
 
-        int bonus = player.getAppliedBonusCount(buildContext.getTile().getColor());
-        if (!player.isBuildNoCost()
-                && !playerSheet.getDiceRolls().setSelectionByTile(buildContext.getTile(), bonus))
-            GameLogger.getLogger().error("Selected tile doesn't match dice roll");
+        if (!player.isBuildNoCost()) {
+            player.getResource().choseFacadeChance--;
+            int bonus = player.getAppliedBonusCount(buildContext.getTile().getColor());
+            if (!playerSheet.getDiceRolls().usedByTile(buildContext.getTile(), bonus))
+                GameLogger.getLogger().error("Selected tile doesn't match dice roll");
+        } else {
+            player.setBuildNoCost(false);
+        }
 
         ResourceTracker reward = playerSheet.getBuilding().draw(buildContext);
         player.getResource().add(reward);
+        player.setSelectedTile(null);
         context.buildContext.setUnchanged();
+
+        context.availableTiles.setValue(UIContext.EMPTY_TILES);
+        context.diceColor.setValue(playerSheet.getDiceRolls().getRemainColors());
+        context.diceColor.setChanged();
         return true;
     }
 }

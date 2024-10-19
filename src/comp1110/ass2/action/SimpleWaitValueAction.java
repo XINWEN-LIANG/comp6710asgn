@@ -27,11 +27,13 @@ public abstract class SimpleWaitValueAction implements ActionLogic {
         if (!this.act(game, player, playerSheet, context))
             return false;
         this.state = SimpleState.END;
+        context.selectedAction.setValue(Action.NONE);
         return true;
     }
 
     @Override
-    public boolean isRunning(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+    // public boolean isRunning(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+    public boolean isRunning(Game game) {
         return this.state == SimpleState.WAIT;
     }
 
@@ -54,6 +56,7 @@ public abstract class SimpleWaitValueAction implements ActionLogic {
 
     @Override
     public boolean abort(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
+        context.selectedAction.setValue(Action.NONE);
         return true; // nothing to abort
     }
 

@@ -15,6 +15,7 @@ public class ResourceTracker {
     public int score = 0; // Player's current score
     public int redeemCOACount = 0; // The number of coat of arms (CoA) that can be redeemed by the player
     public int choseFacadeChance = 0;
+    public int gainAbilityChance = 0;
 
     /**
      * Initializes the ability amount map with all ability types set to zero
@@ -37,7 +38,7 @@ public class ResourceTracker {
     private static Map<GameColor, Integer> initBonusMap() {
         Map<GameColor, Integer> map = new HashMap<>();
         for (GameColor color : GameColor.values()) {
-            if (color == GameColor.WHITE)
+            if (color == GameColor.WHITE || color == GameColor.GRAY)
                 continue;
             map.put(color, 0);
         }

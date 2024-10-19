@@ -1,8 +1,6 @@
 package comp1110.ass2;
 
-import java.io.ObjectInputFilter.Status;
 import java.util.ArrayList;
-import java.util.List;
 
 import comp1110.ass2.Game.Phase;
 import comp1110.ass2.GameLogger.Mode;
@@ -10,6 +8,7 @@ import comp1110.ass2.action.Action;
 import comp1110.ass2.action.ActionType;
 import comp1110.ass2.action.BasicActionType;
 import comp1110.ass2.action.UIContext;
+import comp1110.ass2.component.GameColor;
 import comp1110.ass2.configuration.GameConfiguration;
 import comp1110.ass2.configuration.Presents;
 import comp1110.ass2.connector.ActionConnector;
@@ -18,9 +17,9 @@ import comp1110.ass2.connector.PlacementConnector;
 import comp1110.ass2.connector.TileConnector;
 import comp1110.ass2.gui.Colour;
 import comp1110.ass2.gui.GameGUI;
+import comp1110.ass2.util.TrackedField;
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 public class GameTemplate extends Application {
@@ -43,14 +42,13 @@ public class GameTemplate extends Application {
     public void start(Stage stage) throws Exception {
         gui = new GameGUI();
         Scene scene = new Scene(gui, GameGUI.WINDOW_WIDTH, GameGUI.WINDOW_HEIGHT);
-
+        this.config.setInitialResource(Presents.richInitialResource()); // TODO: debug
         // This is where you should set up callbacks (or at least one
         // callback, for the start-of-game event).
 
         // The following are only provided as examples; you should
         // replace them with your own.
 
-        // preview tile list in client code?
         gui.setOnStartGame((np, isAI) -> {
             this.config.playerCount = np;
             // TODO: AI player
@@ -97,15 +95,22 @@ public class GameTemplate extends Application {
             if (this.game.getGamePhase() == Phase.DECIDE) {
                 ActionType onGoingAction = this.game.getActivePlayer().getActiveAction().getActionType();
                 if ((onGoingAction == BasicActionType.ABILITY_COLOR_CHANGE
-                        || onGoingAction == BasicActionType.ABILITY_REROLL_DICE)
-                        && limitDiceSelection(gui, 1))
-                    return;
-                this.uiContext.diceSelectionIndices.setValue(gui.getSelectedDice());
-                if (this.game.getControlPlayer().getResource().choseFacadeChance > 0)
+                        || onGoingAction == BasicActionType.ABILITY_REROLL_DICE)) {
+                    if (limitDiceSelection(gui, 1)){
+                        this.uiContext.diceSelectionIndices.setValue(UIContext.EMPTY_INT_LIST);
+                        return;
+                    }
+                    this.uiContext.diceSelectionIndices.setValue(gui.getSelectedDice());
+
+                } else if (this.game.getControlPlayer().getResource().choseFacadeChance > 0) {
+                    this.uiContext.diceSelectionIndices.setValue(gui.getSelectedDice());
                     this.game.performAction(Action.CHOOSE_DICE, uiContext);
+                }
             } else if (this.game.getGamePhase() == Phase.CHOOSE_ABILITY) {
-                if (limitDiceSelection(gui, 1))
+                if (limitDiceSelection(gui, 1)){
+                    this.uiContext.diceSelectionIndices.setValue(UIContext.EMPTY_INT_LIST);
                     return;
+                }
                 this.uiContext.diceSelectionIndices.setValue(gui.getSelectedDice());
             }
         });
@@ -113,6 +118,8 @@ public class GameTemplate extends Application {
         gui.setOnTrackSelectionChanged((i) -> {
             if (gui.getSelectedTracks().size() > 1) {
                 gui.clearTrackSelection();
+                this.uiContext.abilityTrackSelection.setValue(GameColor.WHITE);
+                this.uiContext.abilityTrackSelection.setUnchanged();
                 GameLogger.getLogger().log("Can't select more than one track.");
                 return;
             }
@@ -125,7 +132,15 @@ public class GameTemplate extends Application {
         gui.setOnGameAction((name) -> {
             if (this.game.getGameStatus() != Game.Status.ON_GOING)
                 return;
-            this.uiContext.selectedAction.setValue(ActionConnector.ui2GameAction(name));
+            Action action = ActionConnector.ui2GameAction(name);
+            if (action.isInstant()) {
+                this.game.performAction(action, this.uiContext);
+                this.uiContext.selectedAction.setValue(Action.NONE);
+                // this.uiContext.selectedAction.setUnchanged();
+            } else if (!action.isRunning(game)) {
+                this.uiContext.selectedAction.setValue(action);
+                this.game.performAction(action, this.uiContext);
+            }
         });
 
         gui.setOnConfirm((btnName) -> {
