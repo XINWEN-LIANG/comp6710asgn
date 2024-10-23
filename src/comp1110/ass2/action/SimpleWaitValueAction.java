@@ -57,6 +57,7 @@ public abstract class SimpleWaitValueAction implements ActionLogic {
     @Override
     public boolean abort(Game game, Player player, PlayerSheet playerSheet, UIContext context) {
         context.selectedAction.setValue(Action.NONE);
+        this.state = SimpleState.END;
         return true; // nothing to abort
     }
 

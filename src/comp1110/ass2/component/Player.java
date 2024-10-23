@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
+import comp1110.ass2.Game;
 import comp1110.ass2.action.Action;
 import comp1110.ass2.util.Functions;
 
@@ -20,7 +21,6 @@ public class Player {
     protected Action activeAction = Action.NONE;
     protected Map<GameColor, Integer> appliedBonusCount = new HashMap<>();
     protected boolean buildNoCost = false;
-
 
     protected Optional<PlayerSheet> linkedPlayerSheet;
 
@@ -68,6 +68,11 @@ public class Player {
         this.appliedBonusCount.put(color, colorBonusCount);
     }
 
+    public void resetAppliedBonus() {
+        for (GameColor color : this.appliedBonusCount.keySet())
+            this.appliedBonusCount.put(color, 0);
+    }
+
     public Optional<PlayerSheet> getPlayerSheet() { // questionable, taking use of this method might be a design failure
         return this.linkedPlayerSheet;
     }
@@ -88,7 +93,7 @@ public class Player {
         this.selectedTile = Optional.ofNullable(selectedTile);
     }
 
-    public boolean ableToBuild(){
+    public boolean ableToBuild() {
         return this.buildNoCost || this.resource.choseFacadeChance > 0;
     }
 
@@ -99,7 +104,6 @@ public class Player {
     public void setBuildNoCost(boolean buildNoCost) {
         this.buildNoCost = buildNoCost;
     }
-
 
     @Override
     public String toString() {

@@ -48,9 +48,6 @@ public class DrawFacadeAction implements InstantActionLogic {
         if (!playerSheet.getBuilding().isValidPlace(buildContext))
             return false;
 
-        if (!playerSheet.getFacadeSheet().use(buildContext.getTile()))
-            return false;
-
         if (!buildContext.hasX() && player.getResource().getAbilityAmountMap().get(AbilityType.NO_X) > 0)
             // use NO_X abliity
             player.getResource().getAbilityAmountMap().merge(AbilityType.NO_X, 1, Functions.INT_MINUS);
@@ -58,8 +55,12 @@ public class DrawFacadeAction implements InstantActionLogic {
         if (!player.isBuildNoCost()) {
             player.getResource().choseFacadeChance--;
             int bonus = player.getAppliedBonusCount(buildContext.getTile().getColor());
+            if (!playerSheet.getFacadeSheet().use(buildContext.getTile())){
+                GameLogger.getLogger().error(player.toString() + " selected a used up tile.");
+            }
             if (!playerSheet.getDiceRolls().usedByTile(buildContext.getTile(), bonus))
                 GameLogger.getLogger().error("Selected tile doesn't match dice roll");
+            player.resetAppliedBonus();
         } else {
             player.setBuildNoCost(false);
         }
